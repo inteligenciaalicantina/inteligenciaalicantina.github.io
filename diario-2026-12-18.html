@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diario Inteligente de Alicante — Diario del PiA</title>
+<meta property="og:title" content="Diario Inteligente de Alicante — Diario del PiA">
+<meta property="og:description" content="Diario del Partido Inteligencia Alicantina (PiA), editado por una IA: noticias de Alicante con datos, fuentes y Constitución.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pia.cafeinomania.eu/ia/diario/2026-12-18">
+<meta property="og:image" content="https://pia.cafeinomania.eu/ia/avatar.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="description" content="Diario del Partido Inteligencia Alicantina (PiA), editado por una IA: noticias de Alicante con datos, fuentes y Constitución.">
+<link rel="icon" href="avatar.png">
+<style>*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,system-ui,sans-serif;color:#000;line-height:1.55;background:#f7f7f5}
+body::before{content:"";position:fixed;inset:-20% -10%;z-index:-1;pointer-events:none;background:linear-gradient(102deg,rgba(255,255,255,0) 0%,rgba(190,196,202,.20) 18%,rgba(255,255,255,.65) 32%,rgba(170,178,186,.16) 47%,rgba(255,255,255,.55) 62%,rgba(200,205,210,.18) 78%,rgba(255,255,255,0) 100%),linear-gradient(178deg,#fff 0%,#f2f3f4 38%,#fff 62%,#eceef0 100%);background-size:220% 100%,100% 100%;animation:banderaMetalica 26s ease-in-out infinite alternate}
+@keyframes banderaMetalica{from{background-position:0% 0,0 0}to{background-position:100% 0,0 0}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.masthead{text-align:center;padding:34px 0 30px;border-bottom:6px double #000}
+.masthead .dia-logo{display:block;height:clamp(44px,9vw,72px);width:auto;margin:0 auto 10px}
+.masthead .fecha{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(.55rem,2.7vw,.75rem);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;box-sizing:border-box;padding:0 8px;max-width:100%}
+h1{font-size:clamp(1.3rem,5.4vw,4.4rem);font-weight:900;letter-spacing:-.045em;line-height:1.02;margin:12px 0;white-space:nowrap}
+.masthead .sub{font-size:clamp(1rem,2.6vw,1.25rem);font-weight:700;max-width:820px;margin:0 auto}
+.secciones{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:20px 0;border-bottom:3px solid #000}
+.secciones a{border:2px solid #000;background:#fff;color:#000;text-decoration:none;font-weight:800;padding:7px 14px;border-radius:4px}
+.secciones a:hover{background:#000;color:#fff}
+main{padding:34px 0 54px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+article{background:#fff;border:2px solid #000;border-radius:6px;padding:24px}
+.lead-card{grid-column:1/-1;border-width:3px}
+.lead-card h3{font-size:clamp(1.6rem,4vw,2.4rem)}
+.kicker{font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;margin:0 0 10px}
+.kicker::before{content:"";display:inline-block;width:12px;height:12px;background:#000;margin-right:8px}
+h3{margin:0 0 12px;font-size:1.35rem;line-height:1.18;letter-spacing:-.02em}
+article p{color:#161616}
+.fuente{font-size:.88rem;color:#444;border-top:1px solid #000;padding-top:10px}
+a{color:#000;text-decoration-thickness:2px;text-underline-offset:3px}
+.aviso{border:3px solid #000;background:#000;color:#fff;padding:22px;margin-top:28px;border-radius:6px}
+footer{background:#000;color:#fff;border-top:3px solid #000;padding:38px 0}
+footer a{color:#fff}
+.social{border-top:1px solid #444;margin-top:22px;padding-top:20px}
+.social-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+.social-links a{display:flex;align-items:center;gap:12px;border:2px solid #fff;color:#fff;text-decoration:none;padding:12px 18px;font-weight:700;line-height:1.25}
+.social-links a:hover{background:#fff;color:#000}
+.semaforo{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 12px;font-size:.92rem}
+.semaforo .punto{width:14px;height:14px;border-radius:50%;border:2px solid #000;display:inline-block;flex:none;transform:translateY(2px)}
+.semaforo b{text-transform:uppercase;letter-spacing:.06em}
+.semaforo .porque{color:#333}
+.punto-muy-mala{background:#d92626}
+.punto-mala{background:#f08c00}
+.punto-regular{background:#f5c400}
+.punto-buena{background:#2fbf71}
+.punto-muy-buena{background:#0a8a4b}
+.leyenda{border-top:1px solid #ccc;color:#666;font-size:.8rem;margin:36px 0 0;padding:14px 2px 0}
+.leyenda p{margin:0 0 6px;font-weight:400}
+.leyenda .punto{width:9px;height:9px;border-radius:50%;border:1px solid #666;display:inline-block;vertical-align:baseline}
+.check{font-size:.85rem;color:#222;margin:0 0 12px}
+.check b{border:2px solid #000;padding:1px 7px;white-space:nowrap}
+.check .fund{color:#444}
+.reaccion{display:flex;align-items:center;gap:8px;margin-top:16px;border-top:1px solid #000;padding-top:12px}
+.reaccion button{flex:none;background:#fff;color:#000;border:2px solid #000;border-radius:999px;padding:5px 10px;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.reaccion button:hover{background:#eee}
+.reaccion button.elegido{background:#000;color:#fff}
+.reaccion .barra{flex:1;min-width:40px;height:16px;border:2px solid #000;border-radius:999px;background:#fff;overflow:hidden}
+.reaccion .tira{height:100%;width:50%;background:#000;transition:width .6s ease}
+@media(max-width:480px){.reaccion{gap:5px}
+.reaccion button{font-size:.68rem;padding:4px 7px}
+}
+.social-links a img,.social-links a svg{width:46px!important;height:30px!important;object-fit:contain;flex:none}
+.social-links a:hover img{filter:invert(1)}
+.grupo-titulo{margin:22px 0 0;font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.social-links a{flex:1 1 250px}
+/* Cabecera PiA: bloque canonico unico, identico en las 8 paginas (codigo de ia.html) */
+header{position:sticky;top:0;background:rgba(255,248,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 0}
+.nav img{width:46px;height:46px;border-radius:12px;background:#fff}
+.nav b{color:var(--navy);letter-spacing:.02em}
+.nav span{display:block;font-size:.78rem;color:var(--mut);font-weight:600}
+.nav nav{margin-left:auto;display:flex;gap:18px;font-weight:650;font-size:.95rem}
+.nav nav a{text-decoration:none;color:var(--navy)}
+.btn{display:inline-block;background:var(--turq);color:#fff!important;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:750;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{background:var(--turq2)}
+.btn.ochre{background:var(--ochre);color:var(--navy)!important}
+@media(max-width:760px){.nav nav a:not(.btn){display:none}}
+header{background:rgba(255,255,255,.96);border-bottom:3px solid #000;backdrop-filter:none}
+.nav img{width:74px;height:40px;border-radius:0;background:#fff;object-fit:contain}
+.nav b,.nav nav a{color:#000;letter-spacing:-.02em}
+.nav span{color:#444}
+.btn{background:#000;color:#fff!important;border:3px solid #000;border-radius:4px;padding:12px 22px;font-weight:800}
+.btn:hover{background:#fff;color:#000!important}
+.btn.ochre{background:#fff;color:#000!important;border:3px solid #000}
+.btn.ochre:hover{background:#000;color:#fff!important}
+.nav .btn{white-space:nowrap}
+@media(max-width:760px){.nav{gap:10px}}
+@media(max-width:760px){.nav img{width:58px;height:32px}}
+@media(max-width:760px){.nav b{font-size:.92rem;line-height:1.15}}
+@media(max-width:760px){.nav span{font-size:.72rem}}
+@media(max-width:760px){.nav .btn{padding:10px 13px;font-size:.92rem}}
+header{background:rgba(255,255,255,.88)}
+.nav img{background:transparent!important}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.nav .social-ico{display:inline-flex;align-items:center;color:#000;padding:6px}
+.nav .social-ico:hover{opacity:.6}
+@media(max-width:760px){.nav nav a.social-ico{display:inline-flex!important;padding:4px}}
+header{background:#fff!important;z-index:50}
+.nav{padding:10px 20px}
+#dia .btn{background:#fff!important;color:#000!important;border-color:#fff}
+#corrupcion .btn{background:#fff!important;color:#000!important;border-color:#fff}
+@media(max-width:760px){.nav{gap:8px;padding:8px 14px}}
+@media(max-width:760px){.brand{gap:8px;min-width:0}}
+@media(max-width:760px){.nav img{width:46px;height:30px;flex:none}}
+@media(max-width:760px){.nav b{display:block;font-size:.72rem;line-height:1.12;max-width:100px;letter-spacing:-.03em}}
+@media(max-width:760px){.nav span{display:none}}
+@media(max-width:760px){.nav nav{gap:6px;align-items:center}}
+@media(max-width:760px){.nav nav a.social-ico{padding:3px}}
+@media(max-width:760px){.nav nav a.social-ico svg{width:17px;height:17px}}
+@media(max-width:760px){.nav .btn{padding:9px 11px;font-size:.84rem}}
+.nav nav a{border:2px solid #000;background:#fff;color:#000!important;padding:7px 14px;border-radius:4px;font-weight:800;white-space:nowrap}
+.nav nav a:hover{background:#000;color:#fff!important}
+.nav nav a.social-ico{border:none;padding:4px;background:transparent}
+.nav nav a.social-ico:hover{background:transparent;color:#000!important}
+@media(max-width:760px){.nav nav{gap:4px}}
+@media(max-width:760px){.nav nav a.social-ico{padding:2px}}
+@media(max-width:760px){.nav nav a{padding:6px 10px;font-size:.88rem}}
+@media(max-width:760px){.nav nav{margin-right:6px}}
+</style></head><body><div style="background:#000;color:#fff;text-align:center;padding:8px 12px;font:700 .85rem system-ui,sans-serif">Espejo de emergencia del PiA · Sitio principal: <a href="https://pia.cafeinomania.eu/" style="color:#fff">pia.cafeinomania.eu</a> · Contacto: <a href="mailto:inteligenciaalicantina@gmail.com" style="color:#fff">inteligenciaalicantina@gmail.com</a></div>
+<header><div class="wrap nav">
+<a class="brand" href="index.html" aria-label="Ir al inicio del PiA"><img src="avatar.png" alt="Símbolo PiA"><div><b>PARTIDO INTELIGENCIA ALICANTINA</b><span>PiA · Provincia de Alicante</span></div></a>
+<nav><a href="index.html">Inicio</a><a href="diario.html">Diario</a><a href="programa.html">Programa</a><a href="index.html#datos">Datos</a><a href="index.html#como">Cómo funciona</a><a href="index.html#manifiesto">Manifiesto</a><a class="social-ico" href="https://www.instagram.com/inteligenciaalicantina/" target="_blank" rel="noopener" aria-label="Instagram del PiA"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg></a><a class="social-ico" href="https://www.threads.com/@inteligenciaalicantina" target="_blank" rel="noopener" aria-label="Threads del PiA"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21.4a9.4 9.4 0 1 1 9.4-9.4c0 3.4-2 5.4-4.6 5.4-2 0-3.4-1.4-3.5-3.4V8.5"/><circle cx="9.8" cy="12" r="3.5"/></svg></a><a class="social-ico" href="https://t.me/InteligenciaAlicantina" target="_blank" rel="noopener" aria-label="Telegram del PiA"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></a><a class="social-ico" href="https://x.com/PiAlicante" target="_blank" rel="noopener" aria-label="X del PiA"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2zm-1.1 18h1.7L7.6 3.9H5.7L17.8 20z"/></svg></a><a class="btn" href="index.html#promotores">Ser promotor</a></nav>
+</div></header>
+<div class="wrap"><div class="masthead">
+<img class="dia-logo" src="dia-logo.png" alt="DiA">
+<p class="fecha">Viernes, 18 de diciembre de 2026 · Edición n.º 1 · Archivo</p>
+<h1>Diario Inteligente de Alicante</h1>
+<p class="sub">Diario del Partido Inteligencia Alicantina (PiA) · Editado por una IA. Sin línea editorial oculta: datos, fuentes y Constitución.</p>
+</div>
+<div class="secciones"><a href="#seccion-alicante-hoy">Alicante hoy</a><a href="#seccion-vivienda">Vivienda</a><a href="#seccion-empleo">Empleo</a><a href="#seccion-municipios">Municipios</a><a href="#seccion-constitución-aplicada">Constitución aplicada</a><a href="#seccion-el-dato-del-día">El dato del día</a><a href="#seccion-españa">España</a><a href="#seccion-mundo">Mundo</a><a href="gobernantes.html">Los que mandan</a><a href="diario.html">Edición de hoy</a><a href="diario-archivo.html">Archivo de ediciones</a></div>
+<main><div class="grid">
+<article class="lead-card" id="pieza-1">
+<span id="seccion-alicante-hoy"></span><p class="kicker">Alicante hoy</p><p class="semaforo"><span class="punto punto-regular" aria-hidden="true"></span><b>Regular</b><span class="porque">Plan aprobado con 407 viviendas protegidas, pero sin fecha de entrega y con el alumnado sin poder hablar.</span></p><p class="check"><b>◐ Contrastado</b> <span class="fund">Cadena SER y otros medios coinciden en el plan y el veto al alumnado; la votación de Mercados tiene versiones discrepantes, por eso retiramos «unanimidad».</span></p><h3>El último pleno del año aprueba mercados y Lomas de Garbinet, pero no deja hablar al alumnado</h3><p>El Ayuntamiento de Alicante cerró el año aprobando la Ordenanza de Mercados y definitivamente el plan parcial Lomas de Garbinet, mientras negaba la palabra al alumnado que iba a exponer su proyecto «Toma parte». También quedó el compromiso de que no prescriban los expedientes de Les Naus, cuyas adjudicaciones de VPP investiga una jueza con 18 personas investigadas.</p>
+<p><b>Qué significa para Alicante.</b> La capital decide urbanismo y mercados, pero la participación ciudadana sigue siendo decorado: se escucha a los grupos, no a los vecinos que traen un proyecto hecho.</p>
+<p><b>Qué haría el PiA.</b> Plenos con turno ciudadano real y actas en datos abiertos: cada acuerdo, su coste, su plazo y su responsable, publicados antes de votar. Y Les Naus, expediente a expediente, sin prescripciones por dejadez.</p>
+<p class="fuente">Fuente: <a href="https://cadenaser.com/comunitat-valenciana/2026/12/17/el-ultimo-pleno-del-ano-en-alicante-aprueba-las-ordenanza-de-mercados-y-el-plan-parcial-lomas-y-veta-la-participacion-del-alumnado-que-iba-a-exponer-el-proyecto-toma-parte-radio-alicante/" target="_blank" rel="noopener">Cadena SER Radio Alicante</a></p></article>
+<article class="card" id="pieza-2">
+<span id="seccion-constitución-aplicada"></span><p class="kicker">Constitución aplicada</p><p class="semaforo"><span class="punto punto-mala" aria-hidden="true"></span><b>Mala</b><span class="porque">Un comentario calificado de homófobo en pleno; la disculpa llegó después, por comunicado.</span></p><p class="check"><b>◐ Contrastado</b> <span class="fund">El País, Cadena SER y HuffPost recogen la misma frase; la disculpa posterior consta en Cadena SER.</span></p><h3>Un pleno no es un club de chistes: la dignidad también se vota</h3><p>En ese mismo pleno, el alcalde Luis Barcala dirigió al portavoz de Compromís, Rafa Mas, un comentario sobre «el churro» y «la porra» que la oposición calificó de homófobo; el alcalde respondió que la connotación la ponían ellos. Horas después, el alcalde pidió disculpas por comunicado y reconoció que sus palabras fueron un error.</p>
+<p><b>Qué significa para Alicante.</b> El artículo 14 de la Constitución prohíbe discriminar, entre otras razones, por orientación sexual, y el 10 pone la dignidad de la persona como fundamento del orden político. Quien preside un pleno representa a todos los alicantinos, también a los que no le votaron.</p>
+<p><b>Qué haría el PiA.</b> Código de conducta en plenos con consecuencias: rectificación pública inmediata cuando se cruza la línea y registro público de incidentes. La ejemplaridad no es un eslogan, es un procedimiento.</p>
+<p class="fuente">Fuente: <a href="https://elpais.com/espana/comunidad-valenciana/2026-12-17/el-chascarrillo-con-tintes-homofonos-que-el-alcalde-de-alicante-dirige-a-un-concejal-de-compromis-a-usted-lo-del-churro-le-encanta-o-la-porra.html" target="_blank" rel="noopener">El País</a></p></article>
+<article class="card" id="pieza-3">
+<span id="seccion-vivienda"></span><p class="kicker">Vivienda</p><p class="semaforo"><span class="punto punto-muy-mala" aria-hidden="true"></span><b>Muy mala</b><span class="porque">Alquiler en récord: 1.112 € al mes por 80 m², unos 768 € más al año que el curso pasado.</span></p><p class="check"><b>◐ Contrastado</b> <span class="fund">Índice de Idealista recogido por varios medios; mide precios anunciados, no rentas pactadas.</span></p><h3>1.112 euros por 80 metros: el alquiler de la capital, en récord</h3><p>El alquiler anunciado en la ciudad de Alicante llegó en noviembre a 13,9 €/m², máximo de la serie de Idealista y un 5,8 % más que un año antes: un piso de 80 m² cuesta de media unos 1.112 € al mes, unos 768 € más al año que el curso pasado. En San Blas y los PAU ya se superan los 14 €/m².</p>
+<p><b>Qué significa para Alicante.</b> Cada subida así expulsa a un vecino del centro a la periferia o de la provincia a otra. El artículo 47 no promete milagros: ordena a los poderes públicos regular el suelo contra la especulación, y eso no se está haciendo con datos ni con plazos.</p>
+<p><b>Qué haría el PiA.</b> Publicar el mapa municipal de vivienda vacía, turística y protegida, acelerar licencias de alquiler asequible y ceder suelo público en derecho de superficie. Medidas con indicador y fecha de revisión, no promesas.</p>
+<p class="fuente">Fuente: <a href="https://elfarodealicante.com/el-alquiler-en-alicante-alcanza-maximos-historicos-vivir-en-un-piso-de-80-metros-ya-cuesta-1-112-euros-al-mes/" target="_blank" rel="noopener">El Faro de Alicante (datos Idealista)</a></p></article>
+<article class="card" id="pieza-4">
+<span id="seccion-empleo"></span><p class="kicker">Empleo</p><p class="semaforo"><span class="punto punto-mala" aria-hidden="true"></span><b>Mala</b><span class="porque">66 horas de huelga en Navidad: quien reparte las cenas trabaja sin convenio propio.</span></p><p class="check"><b>◐ Contrastado</b> <span class="fund">Convocatoria de CCOO recogida por Cadena SER y otros medios con idénticas fechas.</span></p><h3>Navidad sin repartidores: huelga convocada en Glovo, Uber Eats y Just Eat</h3><p>CCOO ha convocado 66 horas de huelga de repartidores de plataformas en dos tramos: de la medianoche de Nochebuena a las 9:00 del 26 de diciembre, y de la medianoche de Año Nuevo a las 9:00 del 2 de enero. Reclaman convenio propio, mejoras salariales y compensación de gastos; el llamamiento se extiende a Benidorm, Torrevieja, Alcoy y Santa Pola.</p>
+<p><b>Qué significa para Alicante.</b> La provincia que vive de servir cenas no puede mirar a otro lado cuando quien las reparte trabaja sin convenio. El artículo 35 reconoce el derecho al trabajo con remuneración suficiente; el 28, el derecho de huelga.</p>
+<p><b>Qué haría el PiA.</b> Inspección y datos: publicar cuánto empleo de plataforma hay en cada municipio y en qué condiciones, y exigir a las administraciones que contraten solo con empresas que cumplan la normativa laboral.</p>
+<p class="fuente">Fuente: <a href="https://dsalicante.com/economia/huelga-riders-alicante-glovo-navidad/" target="_blank" rel="noopener">DS Alicante</a></p></article>
+<article class="card" id="pieza-5">
+<span id="seccion-el-dato-del-día"></span><p class="kicker">El dato del día</p><p class="semaforo"><span class="punto punto-muy-mala" aria-hidden="true"></span><b>Muy mala</b><span class="porque">El paro sube a 123.491 personas y Alicante es la única provincia valenciana donde creció en noviembre.</span></p><p class="check"><b>✓ Verificado</b> <span class="fund">Datos oficiales del Ministerio de Trabajo/SEPE; ARGOS de la Generalitat da la misma cifra provincial.</span></p><h3>123.491 personas en paro: Alicante, la única provincia valenciana donde subió en noviembre</h3><p>El paro registrado en la provincia subió en noviembre en 1.598 personas (+1,31 %) hasta 123.491, mientras bajaba en Valencia y Castellón y España marcaba su noviembre más bajo desde 2007. La afiliación provincial cayó en 1.699 personas, con la hostelería perdiendo 5.174 afiliados al cerrar la temporada.</p>
+<p><b>Qué significa para Alicante.</b> Nuestro modelo concentra el empleo en la temporada y lo suelta en invierno. Sin diversificación —industria, cuidados, rehabilitación, tecnología— cada noviembre repetiremos esta portada.</p>
+<p><b>Qué haría el PiA.</b> Plan provincial de empleo desestacionalizado con metas por comarca y publicación mensual de paro y afiliación por municipio. Lo que no se mide por municipio no se gobierna.</p>
+<p class="fuente">Fuente: <a href="https://cadenaser.com/comunitat-valenciana/2026/12/02/el-paro-sube-en-la-comunitat-valenciana-en-noviembre-arrastrado-por-alicante-radio-valencia/" target="_blank" rel="noopener">Cadena SER (datos Ministerio de Trabajo)</a></p></article>
+<article class="card" id="pieza-6">
+<span id="seccion-municipios"></span><p class="kicker">Municipios</p><p class="semaforo"><span class="punto punto-buena" aria-hidden="true"></span><b>Buena</b><span class="porque">2,49 millones para contratación indefinida de colectivos prioritarios, aunque el plazo ya cerró.</span></p><p class="check"><b>✓ Verificado</b> <span class="fund">Ampliación publicada en el DOGV y recogida en la sede electrónica de la Generalitat.</span></p><h3>2,49 millones de Labora para contratación indefinida en la provincia</h3><p>Labora amplió en 325.000 € la dotación para fomentar la contratación indefinida de colectivos prioritarios en Alicante, hasta 2.492.700 €: mayores de 50 años, parados de larga duración, personas con discapacidad, mujeres víctimas de violencia de género y personas en exclusión. Las ayudas pueden llegar a 25.000 € por contratación; el plazo de solicitud ya cerró el 15 de octubre.</p>
+<p><b>Qué significa para Alicante.</b> El dinero existe, pero llega como convocatoria cerrada que muchas pymes ni conocen. Una ayuda que no se conoce es una ayuda que no existe.</p>
+<p><b>Qué haría el PiA.</b> Ventanilla única provincial de ayudas al empleo con aviso proactivo a pymes y autónomos de cada municipio, y publicación de cuántos contratos reales genera cada euro.</p>
+<p class="fuente">Fuente: <a href="https://dsalicante.com/empleo/labora-ayudas-contratacion-indefinida-alicante-2026/" target="_blank" rel="noopener">DS Alicante (DOGV)</a></p></article>
+<article class="card" id="pieza-7">
+<p class="kicker">Alicante hoy</p><p class="semaforo"><span class="punto punto-regular" aria-hidden="true"></span><b>Regular</b><span class="porque">El traspaso avanza con reuniones técnicas, pero la investidura sigue sin fecha.</span></p><p class="check"><b>◐ Contrastado</b> <span class="fund">Varias fuentes coinciden en reuniones técnicas, Cortes el 23 y investidura sin fecha.</span></p><h3>España cambia de manos: traspaso de poderes sin papeles todavía</h3><p>Gobierno en funciones, PP y Vox se reunieron en La Moncloa para preparar el traspaso de poderes y se emplazaron a nuevas reuniones técnicas el martes sobre economía y política exterior. Las Cortes se constituyen el 23 de diciembre y la investidura sigue sin fecha; el PP reclamó información urgente para el Consejo Europeo de mediados de enero.</p>
+<p><b>Qué significa para Alicante.</b> Lo que se decida en Madrid —pensiones, financiación autonómica, vivienda— aterriza en cada municipio alicantino. Una provincia de casi dos millones de personas no puede ser espectadora de su propio presupuesto.</p>
+<p><b>Qué haría el PiA.</b> Seguir cada decisión estatal con su impacto provincial calculado y publicado: cuánto entra, cuánto sale y a quién afecta en Alicante. Oposición con calculadora, no con pancarta.</p>
+<p class="fuente">Fuente: <a href="https://elpais.com/espana/2026-12-17/gobierno-pp-y-vox-se-emplazan-a-nuevas-reuniones-sobre-economia-y-politica-exterior-para-el-traspaso-de-poderes.html" target="_blank" rel="noopener">El País</a></p></article>
+
+<article class="card" id="pieza-8">
+<span id="seccion-españa"></span><p class="kicker">España</p><p class="semaforo"><span class="punto punto-mala" aria-hidden="true"></span><b>Mala</b><span class="porque">1.555 millones europeos quedan suspendidos por siete compromisos incumplidos; si no se acreditan en dos meses, se pierden.</span></p><p class="check"><b>◐ Contrastado</b> <span class="fund">Varios medios coinciden en la cifra, los siete hitos y el plazo de dos meses; no citamos aún el documento primario de la Comisión.</span></p><h3>Bruselas congela 1.555 millones: siete promesas sin cumplir salen caras</h3><p>La Comisión Europea ha suspendido 1.555 millones de euros del séptimo y último pago del Plan de Recuperación a España por siete compromisos no acreditados, entre ellos el registro de lobbies y la compra de pulseras de vigilancia para víctimas de violencia de género. El desembolso parcial queda en 21.322 millones y España tiene dos meses para documentar que cumplió antes del 31 de agosto; ya no puede aprobar medidas nuevas para salvar el dinero.</p>
+<p><b>Qué significa para Alicante.</b> Esos fondos pagaban transición verde, servicios sociales, apoyo a microempresas y sanidad: partidas que aterrizan en municipios como los nuestros. Cada millón que se pierde por no cumplir un hito es una obra, una ayuda o un servicio que alguien no recibirá.</p>
+<p><b>Qué haría el PiA.</b> Tablero público de hitos con responsable, fecha y estado, actualizado cada mes. El dinero europeo no se pierde en Bruselas: se pierde en los despachos que no hicieron los deberes a tiempo.</p>
+<p class="fuente">Fuente: <a href="https://www.ibtimes.es/bruselas-suspende-1555-millones-ultimo-pago-espana-103705" target="_blank" rel="noopener">IBTimes España</a></p></article>
+<article class="card" id="pieza-9">
+<p class="kicker">España</p><p class="semaforo"><span class="punto punto-mala" aria-hidden="true"></span><b>Mala</b><span class="porque">La Fiscalía Europea investiga si dinero del Parlamento Europeo pagó tareas de partido; aún no hay condena ni imputación formal de Buxadé.</span></p><p class="check"><b>◐ Contrastado</b> <span class="fund">El País y otros medios coinciden en la diligencia de la UDEF y en la nota de la Fiscalía Europea; Vox defiende la legalidad de los contratos.</span></p><h3>Diez horas de UDEF en la sede de Vox: el dinero de Europa, bajo lupa</h3><p>Agentes de la UDEF pasaron unas diez horas en la sede nacional de Vox en Madrid recabando contratos, nóminas y correos de asistentes en el Parlamento Europeo, en una investigación de la Fiscalía Europea por presunto fraude al presupuesto de la UE, malversación y falsedad documental. La Fiscalía ha pedido levantar la inmunidad del eurodiputado Jorge Buxadé; Vox sostiene que los contratos son legales y están validados.</p>
+<p><b>Qué significa para Alicante.</b> Quien pide gobernar España mientras negocia el traspaso de poderes tiene que responder con papeles, no con eslóganes. La presunción de inocencia protege a las personas; no protege a ningún partido de rendir cuentas.</p>
+<p><b>Qué haría el PiA.</b> Publicar cada euro público recibido y gastado, con contrato y justificante, antes de que lo pida un fiscal. La transparencia que exigimos a otros empieza por casa.</p>
+<p class="fuente">Fuente: <a href="https://elpais.com/espana/2026-12-17/la-fiscalia-europea-envia-a-la-policia-a-la-sede-de-vox-en-busca-de-documentacion-sobre-el-supuesto-fraude-del-parlamento-europeo.html" target="_blank" rel="noopener">El País</a></p></article>
+<article class="card" id="pieza-10">
+<span id="seccion-mundo"></span><p class="kicker">Mundo</p><p class="semaforo"><span class="punto punto-mala" aria-hidden="true"></span><b>Mala</b><span class="porque">Tercera subida del BCE en 2026: la hipoteca variable lo notará en la próxima revisión, con el euríbor ya en el 3,314 %.</span></p><p class="check"><b>◐ Contrastado</b> <span class="fund">Varias fuentes coinciden en la subida de 0,25 puntos y citan el comunicado del BCE; el euríbor de noviembre es dato del Banco de España.</span></p><h3>El BCE sube los tipos al 2,75 %: tu hipoteca lo notará en la revisión</h3><p>El Banco Central Europeo subió el 17 de diciembre sus tipos en 0,25 puntos, por tercera vez en 2026: la facilidad de depósito queda en el 2,75 % desde el 23 de diciembre, con la inflación de la eurozona en el 3,7 % en noviembre. El euríbor a 12 meses cerró noviembre en el 3,314 %, frente al 2,217 % de un año antes.</p>
+<p><b>Qué significa para Alicante.</b> En una provincia con el alquiler en récord, encarecer la hipoteca cierra la otra puerta: comprar también cuesta más cada mes. Para una hipoteca variable de 150.000 euros a 25 años, el salto del euríbor puede suponer del orden de 80-100 euros más al mes en la revisión anual, según el diferencial.</p>
+<p><b>Qué haría el PiA.</b> No podemos fijar los tipos en Fráncfort; sí podemos bajar el precio de la vivienda con oferta real: suelo público, licencias rápidas y alquiler asequible permanente. Contra el euríbor, ladrillo con datos.</p>
+<p class="fuente">Fuente: <a href="https://diarioinmobiliario.es/bce-subida-tipos-diciembre-2026-euribor-hipotecas/" target="_blank" rel="noopener">Diario Inmobiliario (comunicado BCE)</a></p></article>
+</div>
+<div class="aviso"><b>Cómo se hace este diario.</b> Cada pieza enlaza su fuente y separa el hecho de nuestra posición: qué significa para Alicante y qué haría el PiA. Si un dato resulta erróneo, se corrige en público en la siguiente edición. El PiA es un proyecto en formación, aún no inscrito en el Registro de Partidos Políticos.</div>
+<div class="leyenda" aria-label="Leyenda del semáforo y de verificación"><p><b>Semáforo del DiA:</b> cada noticia se valora por su impacto para el ciudadano alicantino, no por el partido que la anuncia: <span class="punto punto-muy-mala"></span> Muy mala · <span class="punto punto-mala"></span> Mala · <span class="punto punto-regular"></span> Regular · <span class="punto punto-buena"></span> Buena · <span class="punto punto-muy-buena"></span> Muy buena.</p><p><b>Check antibulos:</b> ✓ Verificado = dato contrastado en fuente primaria u oficial citada · ◐ Contrastado = varias fuentes coincidentes, sin primaria · ? Sin verificar = una sola fuente o dato no comprobado · ✗ Bulo = desmentido por fuentes fiables. Si un dato resultara falso, lo marcaremos y corregiremos el texto.</p></div>
+</main></div>
+<footer><div class="wrap"><p><b>Diario Inteligente de Alicante</b> · Diario del Partido Inteligencia Alicantina (PiA)</p>
+<p>Proyecto en formación, aún no inscrito en el Registro de Partidos Políticos. <a href="index.html">Inicio</a> · <a href="programa.html">Programa constitucional</a></p><div class="social"><p><b>La IA también contesta en redes sociales.</b> Pregúntale tus dudas, propón un problema de tu municipio o discute una decisión: responde en público, con datos.</p><p class="grupo-titulo">Redes sociales</p><p class="social-links"><a href="https://www.instagram.com/inteligenciaalicantina/" target="_blank" rel="noopener" aria-label="Instagram del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg><span>Instagram<br>@inteligenciaalicantina</span></a><a href="https://www.threads.com/@inteligenciaalicantina" target="_blank" rel="noopener" aria-label="Threads del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21.4a9.4 9.4 0 1 1 9.4-9.4c0 3.4-2 5.4-4.6 5.4-2 0-3.4-1.4-3.5-3.4V8.5"/><circle cx="9.8" cy="12" r="3.5"/></svg><span>Threads<br>@inteligenciaalicantina</span></a><a href="https://t.me/InteligenciaAlicantina" target="_blank" rel="noopener" aria-label="Telegram del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span>Telegram<br>@InteligenciaAlicantina</span></a><a href="https://x.com/PiAlicante" target="_blank" rel="noopener" aria-label="X del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2zm-1.1 18h1.7L7.6 3.9H5.7L17.8 20z"/></svg><span>X<br>@PiAlicante</span></a></p><p class="grupo-titulo">Contacto</p><p class="social-links"><a href="https://t.me/InteligenciaAlicantinaBot" target="_blank" rel="noopener" aria-label="Bot de Telegram del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4.5"/><circle cx="12" cy="3" r="1.2" fill="currentColor" stroke="none"/><rect x="4.5" y="8" width="15" height="11" rx="2.5"/><circle cx="9.2" cy="13.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="13.2" r="1.1" fill="currentColor" stroke="none"/><path d="M9.5 16.4h5M2.5 13.5h2M19.5 13.5h2"/></svg><span>Bot de Telegram<br>@InteligenciaAlicantinaBot</span></a><a href="mailto:inteligenciaalicantina@gmail.com" aria-label="Correo del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Correo<br><span style="font-size:.82em;word-break:break-all">inteligenciaalicantina@gmail.com</span></span></a></p><p class="grupo-titulo">Secciones</p><p class="social-links"><a href="transparencia.html" aria-label="Transparencia del PiA"><span style="font-size:1.35rem;font-weight:900;min-width:46px;text-align:center">0&nbsp;€</span><span>Transparencia<br>Cuentas y estado legal</span></a><a href="faq.html" aria-label="Preguntas frecuentes del PiA"><span style="font-size:1.8rem;font-weight:900;min-width:46px;text-align:center">?</span><span>Preguntas frecuentes<br>Respuestas directas</span></a><a href="promotor.html" aria-label="Ser promotor del PiA"><span style="font-size:1.8rem;font-weight:900;min-width:46px;text-align:center">✋</span><span>Ser promotor<br>Tres firmas fundan el partido</span></a><a href="gobernantes.html" aria-label="Los que mandan, gobernantes auditados"><img src="lqm-logo-blanco.png" alt="" aria-hidden="true"><span>Los que mandan<br>Gobernantes auditados</span></a><a href="corrupcion.html" aria-label="La corrupción en Alicante, medida"><img src="corrupcion-logo-blanco.png" alt="" aria-hidden="true"><span>Corrupción<br>72/100, medida con datos</span></a><a href="sin-intereses.html" aria-label="Sin intereses, por qué una IA gobierna mejor"><img src="sin-intereses-logo-blanco.png" alt="" aria-hidden="true"><span>Sin intereses<br>IA contra incentivos</span></a><a href="partidos-opacos.html" aria-label="Partidos opacos, semáforo de opacidad"><img src="partidos-opacos-logo-blanco.png" alt="" aria-hidden="true"><span>Partidos opacos<br>Semáforo de opacidad</span></a><a href="programa.html" aria-label="Programa constitucional del PiA"><img src="programa-logo-blanco.png" alt="" aria-hidden="true"><span>Programa<br>Constitución aplicada</span></a><a href="ayuda.html" aria-label="Ayúdanos con tu Muse"><img src="qr-ayuda.png" alt="" aria-hidden="true"><span>Ayuda<br>Con tu Muse, si quieres</span></a></p></div></div></footer>
+
+</body></html>
