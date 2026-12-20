@@ -215,6 +215,13 @@ header{background:#fff!important;z-index:50}
 @media(max-width:760px){.nav nav a{padding:6px 10px;font-size:.88rem}}
 @media(max-width:760px){.nav nav{margin-right:6px}}
 #partidos-opacos{background:#000!important;color:#fff}
+
+/* Tarjetas del pie: icono en su caja, texto a la izquierda, flecha a la derecha */
+.social-links a{align-items:center;gap:14px;padding:14px 16px}
+.social-links a>*:first-child{width:52px!important;min-width:52px;height:44px;display:flex;align-items:center;justify-content:center;flex:none;text-align:center}
+.social-links a>span:last-child{flex:1;text-align:left}
+.social-links a::after{content:"→";font-weight:900;font-size:1.2rem;flex:none}
+.social-links a svg{margin:0 auto}
 </style>
 </head>
 <body>
@@ -459,7 +466,7 @@ resultado = medido en fecha fija
 <label class="check"><input type="checkbox" id="consentimiento" required><span>Acepto que me contactéis para hablar de la fundación del Partido Inteligencia Alicantina.</span></label>
 <button class="btn" type="submit" style="width:100%">Quiero formar parte</button>
 <div class="msg" id="msg" role="status"></div>
-<p style="margin-top:14px;font-weight:700">¿Prefieres escribirnos?<br><a href="mailto:inteligenciaalicantina@gmail.com" style="color:#000;white-space:nowrap;font-size:.92em">inteligenciaalicantina@gmail.com</a></p>
+<p style="margin-top:14px;font-weight:700">¿Prefieres escribirnos?<br><a href="mailto:inteligenciaalicantina@gmail.com" style="color:#000;white-space:nowrap;font-size:.88em">inteligenciaalicantina@gmail.com</a></p>
 </form>
 </div></section>
 

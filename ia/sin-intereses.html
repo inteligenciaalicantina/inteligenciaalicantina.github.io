@@ -172,6 +172,13 @@ header{background:#fff!important;z-index:50}
 @media(max-width:760px){.nav nav a.social-ico{padding:2px}}
 @media(max-width:760px){.nav nav a{padding:6px 10px;font-size:.88rem}}
 @media(max-width:760px){.nav nav{margin-right:6px}}
+
+/* Tarjetas del pie: icono en su caja, texto a la izquierda, flecha a la derecha */
+.social-links a{align-items:center;gap:14px;padding:14px 16px}
+.social-links a>*:first-child{width:52px!important;min-width:52px;height:44px;display:flex;align-items:center;justify-content:center;flex:none;text-align:center}
+.social-links a>span:last-child{flex:1;text-align:left}
+.social-links a::after{content:"→";font-weight:900;font-size:1.2rem;flex:none}
+.social-links a svg{margin:0 auto}
 </style></head>
 <body>
 <header><div class="wrap nav">
