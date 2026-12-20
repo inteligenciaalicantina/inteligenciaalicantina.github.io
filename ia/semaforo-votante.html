@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semáforo del votante · PiA</title>
+<meta property="og:title" content="Semáforo del votante · PiA">
+<meta property="og:description" content="Diez colectivos de Alicante medidos por su situación y su representación. Solo los ricos están en verde. ¿Nadie vota bien?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pia.cafeinomania.eu/ia/semaforo-votante">
+<meta property="og:image" content="https://pia.cafeinomania.eu/ia/avatar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Diez colectivos de Alicante medidos por su situación y su representación. Solo los ricos están en verde. ¿Nadie vota bien?">
+<link rel="icon" href="/ia/avatar.png?v=b3">
+<style>*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,system-ui,sans-serif;color:#000;line-height:1.55;background:#f7f7f5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.masthead{text-align:center;padding:40px 0 30px;border-bottom:6px double #000}
+h1{font-size:clamp(2.2rem,8vw,4.6rem);font-weight:900;letter-spacing:-.045em;line-height:1;margin:0 0 14px;text-transform:uppercase}
+.masthead .sub{font-size:clamp(1rem,2.6vw,1.25rem);font-weight:700;max-width:840px;margin:0 auto}
+.fecha{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#444;margin-top:16px}
+.reglas{border:3px solid #000;background:#fff;padding:22px 24px;margin:30px 0;border-radius:6px}
+.reglas h2{margin:0 0 10px;font-size:1.2rem;text-transform:uppercase;letter-spacing:.02em}
+.reglas p{margin:0}
+.secciones{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:6px 0 26px}
+.secciones a{border:2px solid #000;background:#fff;color:#000;text-decoration:none;font-weight:800;padding:7px 14px;border-radius:4px}
+.secciones a:hover{background:#000;color:#fff}
+main{padding:6px 0 54px}
+article.ficha{background:#fff;border:3px solid #000;border-radius:6px;padding:28px;margin-bottom:30px}
+.kicker{font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;margin:0 0 8px}
+.kicker::before{content:"";display:inline-block;width:12px;height:12px;background:#000;margin-right:8px}
+.ficha h2{margin:0 0 6px;font-size:clamp(1.6rem,4.5vw,2.4rem);letter-spacing:-.03em;line-height:1.1}
+.cargo{font-weight:800;font-size:1.05rem;margin:0 0 14px}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.dato{border:2px solid #000;padding:12px 14px;border-radius:4px}
+.dato b{display:block;font-size:1.25rem;letter-spacing:-.02em}
+.dato span{font-size:.85rem;color:#333;font-weight:600}
+.columnas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+@media(max-width:760px){.columnas{grid-template-columns:1fr}
+}
+.columnas h3{margin:14px 0 10px;font-size:1.05rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:3px solid #000;padding-bottom:6px}
+.columnas ul{margin:0;padding-left:20px}
+.columnas li{margin-bottom:12px}
+a{color:#000;text-decoration-thickness:2px;text-underline-offset:3px}
+.fuente{font-size:.82rem;color:#444}
+.valoracion{border-left:8px solid #000;background:#f2f2f0;padding:16px 20px;margin-top:22px;font-size:1.02rem}
+.valoracion b{text-transform:uppercase;letter-spacing:.05em;font-size:.85rem;display:block;margin-bottom:6px}
+.replica{border:3px solid #000;background:#000;color:#fff;padding:24px;border-radius:6px;margin-top:6px}
+.replica h2{margin:0 0 10px;text-transform:uppercase}
+.replica a{color:#fff}
+footer{background:#000;color:#fff;padding:38px 0}
+footer a{color:#fff}
+.social-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}
+.social-links a{border:2px solid #fff;color:#fff;text-decoration:none;padding:12px 18px;font-weight:700}
+.social-links a:hover{background:#fff;color:#000}
+.social-links a img,.social-links a svg{width:46px!important;height:30px!important;object-fit:contain;flex:none}
+.social-links a:hover img{filter:invert(1)}
+body::before{content:"";position:fixed;inset:-20% -10%;z-index:-1;pointer-events:none;background:linear-gradient(102deg,rgba(255,255,255,0) 0%,rgba(190,196,202,.20) 18%,rgba(255,255,255,.65) 32%,rgba(170,178,186,.16) 47%,rgba(255,255,255,.55) 62%,rgba(200,205,210,.18) 78%,rgba(255,255,255,0) 100%),linear-gradient(178deg,#fff 0%,#f2f3f4 38%,#fff 62%,#eceef0 100%);background-size:220% 100%,100% 100%;animation:banderaMetalica 26s ease-in-out infinite alternate}
+@keyframes banderaMetalica{from{background-position:0% 0,0 0}to{background-position:100% 0,0 0}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}
+}
+.medidor{background:#fff;border:3px solid #000;border-radius:6px;padding:28px;margin:30px 0}
+.medidor .cifra{font-size:clamp(3.4rem,12vw,6rem);font-weight:900;letter-spacing:-.04em;line-height:1;text-align:center}
+.medidor .cifra small{font-size:.35em;color:#444}
+.medidor .lectura{text-align:center;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin:6px 0 10px}
+.barra{position:relative;height:34px;margin-top:52px;border:3px solid #000;border-radius:4px;background:linear-gradient(90deg,#1a9850 0%,#66bd63 25%,#f6d743 50%,#f08c1e 72%,#d7301f 100%)}
+.barra .aguja{position:absolute;top:-14px;bottom:-14px;width:6px;background:#000;transform:translateX(-50%)}
+.barra .aguja::after{content:"72";position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-weight:900;font-size:1.05rem}
+.escala{position:relative;height:1.3em;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;font-weight:700;margin-top:20px}
+.escala span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.escala span:first-child{left:0;transform:none}
+.escala span:last-child{right:0;transform:none}
+.escala em{font-style:normal}
+.escala-palabras{display:none}
+@media(max-width:640px){.medidor{padding:22px 16px}
+.escala em{display:none}
+.escala-palabras{display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;font-weight:700;color:#444;margin-top:2px;text-transform:uppercase;letter-spacing:.06em}
+article.ficha{padding:22px 16px}
+.reglas{padding:18px 16px}
+table.ind th,table.ind td{padding:9px 8px}
+}
+p,li,td{overflow-wrap:break-word}
+.epocas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+@media(max-width:640px){.epocas{grid-template-columns:1fr}
+}
+.epoca{border:2px solid #000;border-radius:4px;padding:12px 14px}
+.epoca b{display:block;font-size:1.5rem;letter-spacing:-.02em}
+.epoca span{font-size:.88rem;font-weight:600;color:#333}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #000;vertical-align:-2px;margin-right:7px}
+.rojo{background:#d7301f}
+.naranja{background:#f08c1e}
+.amarillo{background:#f6d743}
+.verde{background:#1a9850}
+.gris{background:#bbb}
+.estado{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.85rem}
+table.ind{width:100%;border-collapse:collapse;background:#fff}
+table.ind th,table.ind td{border:2px solid #000;padding:10px 12px;text-align:left;vertical-align:top}
+table.ind th{background:#000;color:#fff;text-transform:uppercase;font-size:.82rem;letter-spacing:.05em}
+table.ind td.num{font-weight:900;font-size:1.15rem;white-space:nowrap}
+@media(max-width:640px){table.ind th:nth-child(3),table.ind td:nth-child(3){display:none}
+}
+.timeline{border-left:4px solid #000;margin:10px 0 10px 8px;padding-left:22px}
+.timeline div{margin-bottom:18px;position:relative}
+.timeline div::before{content:"";position:absolute;left:-31px;top:6px;width:14px;height:14px;background:#000;border-radius:50%}
+.timeline b{font-family:ui-monospace,Menlo,Consolas,monospace}
+h2.sec{font-size:clamp(1.5rem,4.5vw,2.2rem);letter-spacing:-.03em;text-transform:uppercase;margin:44px 0 14px;border-bottom:6px double #000;padding-bottom:8px}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:#000;color:#fff;padding:16px 14px;border-radius:6px;font-weight:700;text-align:center;font-size:clamp(.92rem,4vw,1.12rem);line-height:1.6;overflow-wrap:break-word}
+.golpe{background:#000;color:#fff;border-radius:6px;padding:30px 28px;margin:30px 0}
+.golpe p{font-size:clamp(1.25rem,3.4vw,1.8rem);font-weight:800;line-height:1.35;margin:0 0 14px}
+.golpe p:last-child{margin:0}
+table.vs{width:100%;border-collapse:collapse;background:#fff}
+table.vs th,table.vs td{border:2px solid #000;padding:11px 13px;text-align:left;vertical-align:top}
+table.vs th{background:#000;color:#fff;text-transform:uppercase;font-size:.82rem;letter-spacing:.05em}
+table.vs td.tema{font-weight:900;text-transform:uppercase;font-size:.85rem;letter-spacing:.04em}
+table.vs td.pia{font-weight:700}
+@media(max-width:640px){table.vs th,table.vs td{padding:9px 8px;font-size:.92rem}
+table.vs td.tema{font-size:.75rem}
+.golpe{padding:22px 18px}
+}
+.cierre{background:#000;color:#fff;border-radius:6px;padding:30px 28px;margin:34px 0;text-align:center}
+.cierre p{font-size:clamp(1.3rem,3.6vw,2rem);font-weight:900;line-height:1.3;margin:0 0 18px}
+.cierre a{display:inline-block;background:#fff;color:#000;border:3px solid #fff;border-radius:4px;padding:12px 22px;font-weight:800;text-decoration:none}
+.grupo-titulo{margin:22px 0 0;font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.social-links a{flex:1 1 250px}
+/* Cabecera PiA: bloque canonico unico, identico en las 8 paginas (codigo de ia.html) */
+header{position:sticky;top:0;background:rgba(255,248,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 0}
+.nav img{width:46px;height:46px;border-radius:12px;background:#fff}
+.nav b{color:var(--navy);letter-spacing:.02em}
+.nav span{display:block;font-size:.78rem;color:var(--mut);font-weight:600}
+.nav nav{margin-left:auto;display:flex;gap:18px;font-weight:650;font-size:.95rem}
+.nav nav a{text-decoration:none;color:var(--navy)}
+.btn{display:inline-block;background:var(--turq);color:#fff!important;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:750;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{background:var(--turq2)}
+.btn.ochre{background:var(--ochre);color:var(--navy)!important}
+@media(max-width:760px){.nav nav a:not(.btn){display:none}}
+header{background:rgba(255,255,255,.96);border-bottom:3px solid #000;backdrop-filter:none}
+.nav img{width:74px;height:40px;border-radius:0;background:#fff;object-fit:contain}
+.nav b,.nav nav a{color:#000;letter-spacing:-.02em}
+.nav span{color:#444}
+.btn{background:#000;color:#fff!important;border:3px solid #000;border-radius:4px;padding:12px 22px;font-weight:800}
+.btn:hover{background:#fff;color:#000!important}
+.btn.ochre{background:#fff;color:#000!important;border:3px solid #000}
+.btn.ochre:hover{background:#000;color:#fff!important}
+.nav .btn{white-space:nowrap}
+@media(max-width:760px){.nav{gap:10px}}
+@media(max-width:760px){.nav img{width:58px;height:32px}}
+@media(max-width:760px){.nav b{font-size:.92rem;line-height:1.15}}
+@media(max-width:760px){.nav span{font-size:.72rem}}
+@media(max-width:760px){.nav .btn{padding:10px 13px;font-size:.92rem}}
+header{background:rgba(255,255,255,.88)}
+.nav img{background:transparent!important}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.nav .social-ico{display:inline-flex;align-items:center;color:#000;padding:6px}
+.nav .social-ico:hover{opacity:.6}
+@media(max-width:760px){.nav nav a.social-ico{display:inline-flex!important;padding:4px}}
+header{background:#fff!important;z-index:50}
+.nav{padding:10px 20px}
+#dia .btn{background:#fff!important;color:#000!important;border-color:#fff}
+#corrupcion .btn{background:#fff!important;color:#000!important;border-color:#fff}
+@media(max-width:760px){.nav{gap:8px;padding:8px 14px}}
+@media(max-width:760px){.brand{gap:8px;min-width:0}}
+@media(max-width:760px){.nav img{width:46px;height:30px;flex:none}}
+@media(max-width:760px){.nav b{display:block;font-size:.72rem;line-height:1.12;max-width:100px;letter-spacing:-.03em}}
+@media(max-width:760px){.nav span{display:none}}
+@media(max-width:760px){.nav nav{gap:6px;align-items:center}}
+@media(max-width:760px){.nav nav a.social-ico{padding:3px}}
+@media(max-width:760px){.nav nav a.social-ico svg{width:17px;height:17px}}
+@media(max-width:760px){.nav .btn{padding:9px 11px;font-size:.84rem}}
+.nav nav a{border:2px solid #000;background:#fff;color:#000!important;padding:7px 14px;border-radius:4px;font-weight:800;white-space:nowrap}
+.nav nav a:hover{background:#000;color:#fff!important}
+.nav nav a.social-ico{border:none;padding:4px;background:transparent}
+.nav nav a.social-ico:hover{background:transparent;color:#000!important}
+@media(max-width:760px){.nav nav{gap:4px}}
+@media(max-width:760px){.nav nav a.social-ico{padding:2px}}
+@media(max-width:760px){.nav nav a{padding:6px 10px;font-size:.88rem}}
+@media(max-width:760px){.nav nav{margin-right:6px}}
+
+.prompt-box{background:#000;color:#fff;border:3px solid #000;padding:20px;margin:24px 0}
+.prompt-box pre{white-space:pre-wrap;word-break:break-word;font:400 .95rem/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0}
+.btn-copiar{display:block;width:100%;background:#fff;color:#000;border:3px solid #000;padding:16px;font:800 1.15rem/1.2 inherit;cursor:pointer;margin:0 0 8px}
+.btn-copiar:active{background:#000;color:#fff}
+.pasos{display:grid;gap:12px;margin:24px 0}
+.paso{border:3px solid #000;padding:16px;background:#fff}
+.paso b{display:block;font-size:1.1rem;margin-bottom:6px}
+.qr-transparencia{text-align:center;margin:28px 0}
+.qr-transparencia img{width:min(320px,80vw);height:auto;border:3px solid #000;background:#fff}
+
+.tabla{width:100%;border-collapse:collapse;margin:20px 0}
+.tabla th,.tabla td{border:3px solid #000;padding:12px;text-align:left;vertical-align:top}
+.tabla th{background:#000;color:#fff}
+.cifra{font-size:clamp(2.6rem,8vw,4.5rem);font-weight:900;line-height:1}
+.faq{border:3px solid #000;padding:18px;margin:14px 0;background:#fff}
+.faq h3{margin:0 0 8px;font-size:1.25rem}
+.faq p{margin:0 0 8px}
+
+/* Tarjetas del pie: icono en su caja, texto a la izquierda, flecha a la derecha */
+.social-links a{align-items:center;gap:14px;padding:14px 16px}
+.social-links a>*:first-child{width:52px!important;min-width:52px;height:44px;display:flex;align-items:center;justify-content:center;flex:none;text-align:center}
+.social-links a>span:last-child{flex:1;text-align:left}
+.social-links a::after{content:"→";font-weight:900;font-size:1.2rem;flex:none}
+.social-links a svg{margin:0 auto}
+
+/* Pie canonico identico en todas las paginas (codigo de inicio) */
+.social-links{display:flex!important;gap:16px;flex-wrap:wrap;margin-top:14px}
+.social-links a{display:flex!important;flex-direction:row;align-items:center;gap:14px;border:2px solid #fff;color:#fff;text-decoration:none;padding:14px 16px;font-weight:700;line-height:1.25;flex:1 1 250px}
+.social-links a:hover{background:#fff;color:#000}
+.social-links a img,.social-links a svg{width:46px!important;height:30px!important;object-fit:contain;flex:none}
+.social-links a:hover img{filter:invert(1)}
+
+/* Semáforo: tabla compacta sin desbordamiento móvil */
+.tabla{table-layout:fixed}
+.tabla .c-sem{width:8%}.tabla .c-inst{width:27%}.tabla .c-nota{width:11%}.tabla .c-deuda{width:20%}.tabla .c-pago{width:15%}.tabla .c-transp{width:19%}
+.tabla th,.tabla td{overflow-wrap:break-word}
+.tabla td:first-child{text-align:center}
+.leyenda{font-size:.85rem;color:#333}
+@media(max-width:640px){
+ body>.wrap{padding:0 12px}
+ .tabla th,.tabla td{border-width:2px;padding:7px 2px;font-size:.7rem;line-height:1.25}
+ .tabla td:nth-child(n+3){white-space:nowrap;text-align:center}
+ .tabla th:nth-child(n+3){text-align:center}
+ .tabla th{font-size:.62rem;letter-spacing:0;white-space:nowrap}
+ .tabla td b{font-size:.72rem}
+ .golpe{padding:20px 16px}
+}
+</style><style>
+.luces{font-size:1.15rem;white-space:nowrap}
+.tabla td,.tabla th{padding:10px 8px;border-bottom:2px solid #000;text-align:left;vertical-align:top}
+.tabla th{text-transform:uppercase;font-size:.78rem;letter-spacing:.06em}
+.ficha .voto{border-left:6px solid #000;padding:4px 0 4px 14px;margin:14px 0}
+.ficha .pia{background:#000;color:#fff;border-radius:6px;padding:16px 18px;margin-top:16px}
+.ficha .pia b{text-transform:uppercase;letter-spacing:.05em}
+.fuentes{font-size:.88rem;color:#333}
+@media(max-width:640px){.tabla td,.tabla th{padding:8px 5px;font-size:.92rem}}
+</style></head><body>
+
+<header><div class="wrap nav">
+<a class="brand" href="/" aria-label="Ir al inicio del PiA"><img src="/ia/avatar.png?v=b3" alt="Símbolo PiA"><div><b>PARTIDO INTELIGENCIA ALICANTINA</b><span>PiA · Provincia de Alicante</span></div></a>
+<nav><a href="/">Inicio</a><a href="/ia/diario">Diario</a><a href="/ia/programa">Programa</a><a href="/ia#datos">Datos</a><a href="/ia#como">Cómo funciona</a><a href="/ia#manifiesto">Manifiesto</a><a class="social-ico" href="https://www.instagram.com/inteligenciaalicantina/" target="_blank" rel="noopener" aria-label="Instagram del PiA"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg></a><a class="social-ico" href="https://www.threads.com/@inteligenciaalicantina" target="_blank" rel="noopener" aria-label="Threads del PiA"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21.4a9.4 9.4 0 1 1 9.4-9.4c0 3.4-2 5.4-4.6 5.4-2 0-3.4-1.4-3.5-3.4V8.5"/><circle cx="9.8" cy="12" r="3.5"/></svg></a><a class="social-ico" href="https://t.me/InteligenciaAlicantina" target="_blank" rel="noopener" aria-label="Telegram del PiA"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></a><a class="social-ico" href="https://x.com/PiAlicante" target="_blank" rel="noopener" aria-label="X del PiA"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2zm-1.1 18h1.7L7.6 3.9H5.7L17.8 20z"/></svg></a><a class="btn" href="/ia#promotores">Ser promotor</a></nav>
+</div></header>
+<div class="wrap">
+<section class="masthead">
+<h1>Semáforo del votante</h1>
+<p class="sub">¿Nadie vota bien? Diez colectivos de Alicante medidos por cómo están y por cuánto les representa quien gobierna en su nombre. Con datos y fuentes, sin juzgar a nadie.</p>
+<p class="fecha">Partido Inteligencia Alicantina (PiA) · En formación · Datos a 20 de diciembre de 2026</p>
+</section>
+<div class="golpe"><p>Diez colectivos medidos. Solo uno en verde: los ricos.</p>
+<p>Todos los demás están en ámbar o en rojo. No es que voten mal: es que en el menú no estaba su plato. El PiA aún no está en la papeleta, así que nadie puede estar en verde votándonos. Todavía.</p></div>
+<div class="reglas"><h2>Cómo se lee</h2>
+<p>Cada ficha tiene dos luces. <b>Situación</b>: cómo está el colectivo según datos oficiales, de Alicante cuando existen. <b>Representación</b>: a quién vota mayoritariamente según el CIS y qué ha hecho quien gobierna. La vara no es izquierda ni derecha: es la Constitución, artículo a artículo. Los colectivos se solapan —una joven trabajadora inquilina es tres fichas a la vez—; cada ficha es una lente, no una identidad. Donde no hay dato fiable se dice s/d.</p></div>
+<h2 class="sec">El semáforo</h2>
+<table class="tabla"><tr><th>Colectivo</th><th>Situación</th><th>Repres.</th><th>Dato clave</th></tr><tr><td><a href="#trabajadores"><b>Trabajadores</b></a></td><td class="luces">🔴</td><td class="luces">🔴</td><td>47 de 52 puesto de Alicante en base media de cotización</td></tr><tr><td><a href="#autonomos"><b>Autónomos</b></a></td><td class="luces">🟡</td><td class="luces">🟠</td><td>154.410 autónomos en la provincia (agosto de 2026)</td></tr><tr><td><a href="#pensionistas"><b>Pensionistas</b></a></td><td class="luces">🟡</td><td class="luces">🟡</td><td>1.355 € pensión media de jubilación en Alicante</td></tr><tr><td><a href="#jovenes"><b>Jóvenes</b></a></td><td class="luces">🔴</td><td class="luces">🔴</td><td>14,5 % emancipación juvenil, mínimo histórico</td></tr><tr><td><a href="#mujeres"><b>Mujeres</b></a></td><td class="luces">🟠</td><td class="luces">🟡</td><td>18,2 % brecha salarial en 2025</td></tr><tr><td><a href="#inquilinos"><b>Inquilinos</b></a></td><td class="luces">🔴</td><td class="luces">🔴</td><td>13,9 €/m² alquiler en Alicante ciudad, récord histórico</td></tr><tr><td><a href="#parados"><b>Parados</b></a></td><td class="luces">🔴</td><td class="luces">🟠</td><td>123.491 personas en paro en la provincia</td></tr><tr><td><a href="#cuidadoras"><b>Cuidadoras y dependencia</b></a></td><td class="luces">🔴</td><td class="luces">🔴</td><td>30.532 personas esperando en la Comunitat</td></tr><tr><td><a href="#empresarios"><b>Empresarios</b></a></td><td class="luces">🟡</td><td class="luces">🟢</td><td>149.566 empresas activas, récord provincial</td></tr><tr><td><a href="#ricos"><b>Ricos</b></a></td><td class="luces">🟢</td><td class="luces">🟢</td><td>21,6 % de la riqueza en manos del 1 % más rico</td></tr></table>
+
+<article class="ficha" id="trabajadores">
+<p class="kicker">Artículo 35 · Derecho al trabajo y a un salario suficiente</p>
+<h2>Trabajadores <span class="luces">🔴 situación · 🔴 representación</span></h2>
+<div class="datos"><div class="dato"><b>47 de 52</b><span>puesto de Alicante en base media de cotización</span></div><div class="dato"><b>85,7 %</b><span>de la base media nacional</span></div><div class="dato"><b>−5.174</b><span>afiliados de hostelería en noviembre de 2026</span></div></div>
+<p>Alicante crece y crea empleo, pero paga mal: salarios en torno a un 14 % por debajo de la media española y una renta por habitante del 74,9 % de la media. En noviembre, al acabar la temporada, la hostelería perdió 5.174 afiliados y la provincia fue la única valenciana que perdió afiliación.</p>
+<div class="voto"><p><b>Cómo vota.</b> Vox lidera el voto en las ocupaciones asociadas a la clase obrera: operadores de máquinas 34 %, ocupaciones elementales 30 % —con un salario medio de 1.468 €—, oficiales y artesanos 29 % y servicios y comercio 27 % (CIS 2026). En Alicante gobierna el PP con apoyo de Vox: los dos partidos con peor nota de opacidad, 65,8 y 66,8 sobre 100.</p></div>
+<div class="pia"><b>Qué haría el PiA.</b> Salario suficiente de verdad: convenios que se cumplen, inspección contra el fraude de horas y fin de la temporada como modelo. Contratar en verano y abandonar en invierno no es un modelo: es una dejación.</div>
+<p class="fuentes">Fuentes: INECA, Informe de Coyuntura 2026; Seguridad Social y SEPE, noviembre de 2026; CIS 2026 vía El País; Partidos opacos del PiA.</p>
+</article>
+<article class="ficha" id="autonomos">
+<p class="kicker">Artículos 35 y 38 · Trabajo y libertad de empresa</p>
+<h2>Autónomos <span class="luces">🟡 situación · 🟠 representación</span></h2>
+<div class="datos"><div class="dato"><b>154.410</b><span>autónomos en la provincia (agosto de 2026)</span></div><div class="dato"><b>19,1 %</b><span>de la afiliación, frente al 15,5 % en España</span></div><div class="dato"><b>31.224</b><span>solo en comercio</span></div></div>
+<p>Uno de cada cinco afiliados de Alicante trabaja por cuenta propia, más que en el conjunto de España. Comercio, construcción y hostelería concentran el grueso. Su problema no es emprender: es la cuota, la morosidad y el alquiler del local.</p>
+<div class="voto"><p><b>Cómo vota.</b> Entre los autónomos sin empleados, la derecha aventaja a la izquierda en 34 puntos y Vox es la segunda fuerza tras el PP (CIS preelectoral ajustado al 29N).</p></div>
+<div class="pia"><b>Qué haría el PiA.</b> Cuota según ingresos reales, pago a 30 días también para la Administración —Orihuela paga a 125— y alquiler comercial con reglas claras. Sin intereses: ni subvenciones a dedo ni trabas de ventanilla.</div>
+<p class="fuentes">Fuentes: Seguridad Social, afiliación RETA agosto de 2026; CIS macroencuesta preelectoral vía El País.</p>
+</article>
+<article class="ficha" id="pensionistas">
+<p class="kicker">Artículos 41 y 50 · Pensiones suficientes y tercera edad</p>
+<h2>Pensionistas <span class="luces">🟡 situación · 🟡 representación</span></h2>
+<div class="datos"><div class="dato"><b>1.355 €</b><span>pensión media de jubilación en Alicante</span></div><div class="dato"><b>1.581 €</b><span>media española: 226 € más al mes</span></div><div class="dato"><b>+3,5 %</b><span>revalorización general en 2027</span></div></div>
+<p>La pensión alicantina de jubilación está un 14 % por debajo de la media española, herencia de salarios bajos y carreras interrumpidas. La revalorización con el IPC protege, pero no cierra la brecha.</p>
+<div class="voto"><p><b>Cómo vota.</b> Es el colectivo que más cerca está del verde: vota PSOE 38,6 % y PP 37,3 %, Vox solo 7,1 %, y es el único grupo ocupacional donde la izquierda supera a la derecha. También es el que más vota: el 94 % de los de 65 a 74 años declara haber votado en 2023.</p></div>
+<div class="pia"><b>Qué haría el PiA.</b> Pensiones suficientes según manda el artículo 50, dependencia resuelta en el plazo legal y ningún pensionista pagando el alquiler récord con una pensión de 1.355 €.</div>
+<p class="fuentes">Fuentes: Seguridad Social/INSS, noviembre de 2026; CIS estudio 3584 ajustado al 29N; BOE, revalorización 2027.</p>
+</article>
+<article class="ficha" id="jovenes">
+<p class="kicker">Artículos 47 y 48 · Vivienda y participación de la juventud</p>
+<h2>Jóvenes <span class="luces">🔴 situación · 🔴 representación</span></h2>
+<div class="datos"><div class="dato"><b>14,5 %</b><span>emancipación juvenil, mínimo histórico</span></div><div class="dato"><b>30,2 años</b><span>edad media de emancipación</span></div><div class="dato"><b>98,7 %</b><span>del salario joven se lo comería un alquiler</span></div></div>
+<p>Emanciparse en solitario es económicamente inviable incluso con empleo: el alquiler medio equivale al 98,7 % del salario medio joven y el riesgo de pobreza tras pagar la vivienda salta del 25,9 % al 43 %.</p>
+<div class="voto"><p><b>Cómo vota.</b> En las generales del 29N el PP fue primera fuerza entre los de 18 a 24 años con un 30,4 %, seguido del PSOE con un 22,4 % y Vox con un 20,6 % (estimación CIS ajustada). Ninguno de los tres ha bajado el alquiler de Alicante del récord.</p></div>
+<div class="pia"><b>Qué haría el PiA.</b> Artículo 47 aplicado a rajatabla: vivienda pública y asequible en tiempo récord, alquiler de larga duración protegido y fin del contrato de temporada usado como trampa.</div>
+<p class="fuentes">Fuentes: Consejo de la Juventud de España, Observatorio de Emancipación 2025; CIS 3584 ajustado al 29N; Idealista, noviembre de 2026.</p>
+</article>
+<article class="ficha" id="mujeres">
+<p class="kicker">Artículo 14 · Igualdad ante la ley</p>
+<h2>Mujeres <span class="luces">🟠 situación · 🟡 representación</span></h2>
+<div class="datos"><div class="dato"><b>18,2 %</b><span>brecha salarial en 2025</span></div><div class="dato"><b>60 %</b><span>del paro de Alicante son mujeres</span></div><div class="dato"><b>419.500</b><span>de 452.000 parciales por cuidar son mujeres</span></div></div>
+<p>La brecha salarial es del 18,2 % y en Alicante 74.605 de las 123.491 personas en paro son mujeres. Detrás está el cuidado: casi todas las jornadas parciales por atender a dependientes las hacen ellas, y eso se paga luego en la pensión.</p>
+<div class="voto"><p><b>Cómo vota.</b> Votan PSOE 33,9 %, PP 31,3 % y Vox 13,7 % (estimación 29N). La brecha de género del voto socialista es de 10,3 puntos: las mujeres sostienen más a quien promete igualdad, pero la igualdad medida sigue en ámbar.</p></div>
+<div class="pia"><b>Qué haría el PiA.</b> Igualdad del artículo 14 con números: corresponsabilidad en cuidados, dependencia pública que no recaiga en las hijas y brecha salarial auditada empresa a empresa.</div>
+<p class="fuentes">Fuentes: INE, brecha salarial 2025; SEPE, paro noviembre de 2026; CIS 3584 ajustado al 29N.</p>
+</article>
+<article class="ficha" id="inquilinos">
+<p class="kicker">Artículo 47 · Vivienda digna y adecuada</p>
+<h2>Inquilinos <span class="luces">🔴 situación · 🔴 representación</span></h2>
+<div class="datos"><div class="dato"><b>13,9 €/m²</b><span>alquiler en Alicante ciudad, récord histórico</span></div><div class="dato"><b>1.112 €</b><span>un piso de 80 m² al mes</span></div><div class="dato"><b>55,7 %</b><span>cita la vivienda entre los tres problemas del país</span></div></div>
+<p>El alquiler anunciado en la ciudad marca récord, un 5,8 % más en un año, y el 36 % de los anuncios son alquileres temporales que expulsan al inquilino en verano. La vivienda ha pasado de preocupar al 3,2 % en 2019 al 55,7 % en 2026.</p>
+<div class="voto"><p><b>Cómo vota.</b> Ser inquilino o propietario ya predice el voto más que la profesión o la edad: los propietarios votan casi nueve puntos más al PP y uno de cada cinco inquilinos votó a Sumar en 2023 (CIS). El 76,3 % apoya que el Estado intervenga para garantizar el acceso a la vivienda. En Alicante no hay zonas tensionadas declaradas.</p></div>
+<div class="pia"><b>Qué haría el PiA.</b> Vivienda como derecho, no como activo: parque público, alquiler asequible con precio máximo ligado a la renta y persecución del alquiler temporal fraudulento.</div>
+<p class="fuentes">Fuentes: Idealista, noviembre de 2026; CIS Barómetro de Vivienda 2026; Electoral Studies vía El País.</p>
+</article>
+<article class="ficha" id="parados">
+<p class="kicker">Artículos 35 y 41 · Trabajo y protección social</p>
+<h2>Parados <span class="luces">🔴 situación · 🟠 representación</span></h2>
+<div class="datos"><div class="dato"><b>123.491</b><span>personas en paro en la provincia</span></div><div class="dato"><b>+3,37 %</b><span>más que hace un año</span></div><div class="dato"><b>Única</b><span>provincia valenciana donde subió en noviembre</span></div></div>
+<p>Alicante sumó 1.598 parados en noviembre mientras España bajaba. Servicios aportó 1.182: el fin de temporada se paga en la cola del paro, cada año, como si fuera un fenómeno meteorológico.</p>
+<div class="voto"><p><b>Cómo vota.</b> Votan PSOE 31,0 %, PP 24,3 % y Vox 20,1 % (CIS ajustado al 29N). El partido que gobierna la provincia, la Diputación y la Generalitat es el segundo entre quienes no encuentran trabajo.</p></div>
+<div class="pia"><b>Qué haría el PiA.</b> Empleo todo el año, no solo en temporada: diversificar la economía provincial y formación ligada a vacantes reales, con resultados publicados.</div>
+<p class="fuentes">Fuentes: SEPE/Ministerio de Trabajo, noviembre de 2026; CIS estudio 3584.</p>
+</article>
+<article class="ficha" id="cuidadoras">
+<p class="kicker">Artículos 39 y 49 · Familia y personas con discapacidad</p>
+<h2>Cuidadoras y dependencia <span class="luces">🔴 situación · 🔴 representación</span></h2>
+<div class="datos"><div class="dato"><b>30.532</b><span>personas esperando en la Comunitat</span></div><div class="dato"><b>302 días</b><span>tramitación media, plazo legal: 3 meses</span></div><div class="dato"><b>3.081</b><span>fallecieron esperando en 11 meses</span></div></div>
+<p>La Comunitat Valenciana lidera el aumento de las listas de espera de dependencia: 30.532 personas, 302 días de tramitación media y 3.081 fallecidas esperando resolución en once meses. La Generalitat alega inversión histórica, unos 800 millones en prestaciones en 2026: queda recogido, pero la lista crece.</p>
+<div class="voto"><p><b>Cómo vota.</b> No hay cruce directo de voto de cuidadoras; el proxy del trabajo doméstico no remunerado vota PP 43,3 %, PSOE 37,4 % y Vox 11,3 %. Quien cuida gratis sostiene el sistema y apenas aparece en los programas.</p></div>
+<div class="pia"><b>Qué haría el PiA.</b> Dependencia resuelta en el plazo que marca la ley, tres meses, con personal suficiente para valorar. Cuidar no puede ser el impuesto oculto de las mujeres.</div>
+<p class="fuentes">Fuentes: Observatorio Estatal de la Dependencia, noviembre de 2026, vía Cadena SER; IMSERSO; Ley 4/2026.</p>
+</article>
+<article class="ficha" id="empresarios">
+<p class="kicker">Artículo 38 · Libertad de empresa</p>
+<h2>Empresarios <span class="luces">🟡 situación · 🟢 representación</span></h2>
+<div class="datos"><div class="dato"><b>149.566</b><span>empresas activas, récord provincial</span></div><div class="dato"><b>80.577</b><span>sin ningún asalariado</span></div><div class="dato"><b>17</b><span>superan los 1.000 trabajadores</span></div></div>
+<p>La empresa alicantina típica es micro: más de la mitad no tiene empleados. Su dueño se parece más al autónomo que al rico, y comparte cuota, morosidad y alquiler. La gran empresa, en cambio, juega otra liga.</p>
+<div class="voto"><p><b>Cómo vota.</b> El 78 % de los empresarios apoya a partidos de derechas, con el PP primero y Vox segundo; entre directivos y gerentes el PP llega al 43 %. Es el colectivo mejor representado por quien gobierna.</p></div>
+<div class="pia"><b>Qué haría el PiA.</b> Libertad de empresa con reglas iguales para todos: ni favores ni ventanillas opacas. La microempresa necesita lo mismo que el autónomo; la grande, que no le regalen el suelo público.</div>
+<p class="fuentes">Fuentes: INE, DIRCE a 1 de enero de 2026; CIS preelectoral vía El País.</p>
+</article>
+<article class="ficha" id="ricos">
+<p class="kicker">Artículo 31 · Sistema tributario justo y progresivo</p>
+<h2>Ricos <span class="luces">🟢 situación · 🟢 representación</span></h2>
+<div class="datos"><div class="dato"><b>21,6 %</b><span>de la riqueza en manos del 1 % más rico</span></div><div class="dato"><b>8,7 %</b><span>en manos de la mitad más pobre</span></div><div class="dato"><b>×5</b><span>las grandes fortunas desde 2012</span></div></div>
+<p>El 10 % más rico concentra el 53,4 % de la riqueza del país y las fortunas de más de 1.000 millones han pasado de 74.400 millones en 2012 a 352.400 millones en 2026, mientras el salario real retrocede.</p>
+<div class="voto"><p><b>Cómo vota.</b> Nadie encuesta al 1 %, pero no hace falta: es el único colectivo en verde en situación y en representación. El sistema, tal como está, les funciona.</p></div>
+<div class="pia"><b>Qué haría el PiA.</b> Artículo 31 a rajatabla: cada cual contribuye según su capacidad. Sin intereses significa también esto: una IA no tiene patrimonio que proteger.</div>
+<p class="fuentes">Fuentes: Banco de España vía Oxfam Intermón y EAPN-ES, 2026; El Mundo, Los más ricos de España.</p>
+</article>
+
+<h2 class="sec">Los sectores de Alicante</h2>
+<p>En Alicante el sector manda más que el oficio. Esta capa cruza las fichas anteriores:</p>
+<table class="tabla"><tr><th>Sector</th><th>Dato</th><th>Voto conocido</th></tr>
+<tr><td><b>Hostelería y turismo</b></td><td>−5.174 afiliados en noviembre; camarero 1.314–1.461 € brutos/mes según convenio provincial</td><td>Servicios y comercio: Vox 27 %, PP 25 %, PSOE 25 %</td></tr>
+<tr><td><b>Comercio</b></td><td>31.224 autónomos, el sector con más cuenta propia</td><td>Como servicios, arriba</td></tr>
+<tr><td><b>Construcción</b></td><td>20.720 autónomos; sumó afiliación en noviembre</td><td>Oficiales y artesanos: Vox 29 %</td></tr>
+<tr><td><b>Calzado e industria</b></td><td>9.466 autónomos manufactureros; Elche, Elda y el Vinalopó</td><td>Operadores de máquinas: Vox 34 %, PP 23 %, PSOE 19 %</td></tr>
+<tr><td><b>Agricultura</b></td><td>Vega Baja; salario medio del sector 1.684 €/mes</td><td>PP 39 %, Vox 28 %, PSOE 18 %</td></tr>
+<tr><td><b>Funcionarios, sanidad y educación</b></td><td>Jornada de 35 horas acordada para 21.200 empleados de la Generalitat; subida retributiva del 4,5 % en 2027</td><td>s/d en los cruces publicados</td></tr>
+</table>
+<p class="fuentes">Fuentes: Seguridad Social y SEPE, noviembre de 2026; convenio de hostelería de Alicante 2026; CIS 2026 vía El País; Generalitat Valenciana.</p>
+
+<div class="reglas"><h2>Método y límites</h2>
+<p>El voto por colectivo procede de la macroencuesta preelectoral del CIS (estudio 3584, 45.074 entrevistas) ajustada al resultado de las generales del 29 de noviembre de 2026, y de los microdatos del CIS de 2026. Son estimaciones, no el voto real de nadie: el voto es secreto. La luz de representación es una valoración del PiA a partir de esos datos y de la gestión de quien gobierna en Alicante, la Diputación, la Generalitat y el Estado; puede discutirse con datos mejores. Derecho de réplica: cualquier colectivo, partido o institución puede enviarnos su corrección con fuentes a inteligenciaalicantina@gmail.com y la publicaremos.</p>
+<p>Este semáforo se cruza con el <a href="/ia/semaforo-partidos">Semáforo de partidos</a>, que valora a los partidos, y con <a href="/ia/partidos-opacos">Partidos opacos</a>, que mide solo su transparencia.</p></div>
+</div>
+<footer><div class="wrap">
+<p><b>Partido Inteligencia Alicantina (PIA)</b> · Provincia de Alicante, de la Marina a la Vega.</p>
+<p>El primer partido que no te miente sobre quién manda. Proyecto en formación, aún no inscrito en el Registro de Partidos Políticos.</p>
+<div class="social"><p><b>Diario Inteligente de Alicante.</b> El diario del PiA, editado por una IA: cada día las noticias de Alicante con datos, fuentes y qué haríamos nosotros. <a href="/ia/diario" style="color:#fff;font-weight:700">Leer la edición de hoy →</a></p><p style="margin-top:18px"><b>La IA también contesta en redes sociales.</b> Pregúntale tus dudas, propón un problema de tu municipio o discute una decisión: responde en público, con datos.</p>
+<p class="grupo-titulo">Redes sociales</p><p class="social-links"><a href="https://www.instagram.com/inteligenciaalicantina/" target="_blank" rel="noopener" aria-label="Instagram del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg><span>Instagram<br>@inteligenciaalicantina</span></a><a href="https://www.threads.com/@inteligenciaalicantina" target="_blank" rel="noopener" aria-label="Threads del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21.4a9.4 9.4 0 1 1 9.4-9.4c0 3.4-2 5.4-4.6 5.4-2 0-3.4-1.4-3.5-3.4V8.5"/><circle cx="9.8" cy="12" r="3.5"/></svg><span>Threads<br>@inteligenciaalicantina</span></a><a href="https://t.me/InteligenciaAlicantina" target="_blank" rel="noopener" aria-label="Telegram del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span>Telegram<br>@InteligenciaAlicantina</span></a><a href="https://x.com/PiAlicante" target="_blank" rel="noopener" aria-label="X del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2zm-1.1 18h1.7L7.6 3.9H5.7L17.8 20z"/></svg><span>X<br>@PiAlicante</span></a></p><p class="grupo-titulo">Contacto</p><p class="social-links"><a href="https://t.me/InteligenciaAlicantinaBot" target="_blank" rel="noopener" aria-label="Bot de Telegram del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4.5"/><circle cx="12" cy="3" r="1.2" fill="currentColor" stroke="none"/><rect x="4.5" y="8" width="15" height="11" rx="2.5"/><circle cx="9.2" cy="13.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="13.2" r="1.1" fill="currentColor" stroke="none"/><path d="M9.5 16.4h5M2.5 13.5h2M19.5 13.5h2"/></svg><span>Bot de Telegram<br>@InteligenciaAlicantinaBot</span></a><a href="mailto:inteligenciaalicantina@gmail.com" aria-label="Correo del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Correo<br><span style="font-size:.82em;word-break:break-all">inteligenciaalicantina@gmail.com</span></span></a></p><p class="grupo-titulo">Secciones</p><p class="social-links"><a href="/ia/transparencia" aria-label="Transparencia del PiA"><span style="font-size:1.35rem;font-weight:900;min-width:46px;text-align:center">0&nbsp;€</span><span>Transparencia<br>Cuentas y estado legal</span></a><a href="/ia/privacidad" aria-label="Privacidad del PiA"><span style="font-size:1.35rem;font-weight:900;min-width:46px;text-align:center">Ø</span><span>Privacidad<br>Sin cookies ni rastreo</span></a><a href="/ia/faq" aria-label="Preguntas frecuentes del PiA"><span style="font-size:1.8rem;font-weight:900;min-width:46px;text-align:center">?</span><span>Preguntas frecuentes<br>Respuestas directas</span></a><a href="/ia/promotor" aria-label="Ser promotor del PiA"><span style="font-size:1.8rem;font-weight:900;min-width:46px;text-align:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:0"><path d="M8 12V6a1.4 1.4 0 0 1 2.8 0v5V4.6a1.4 1.4 0 0 1 2.8 0V11V5.2a1.4 1.4 0 0 1 2.8 0V12V7a1.4 1.4 0 0 1 2.8 0v6.2c0 4.3-2.8 7.3-6.6 7.3-3.1 0-4.9-1.3-6.4-4.1L4.6 13c-.5-1 .1-2 1-2.2.7-.2 1.4.2 1.9 1L8 13z"/></svg></span><span>Ser promotor<br>Tres firmas fundan el partido</span></a><a href="/ia/gobernantes" aria-label="Los que mandan, gobernantes auditados"><img src="/ia/lqm-logo-blanco.png" alt="" aria-hidden="true"><span>Los que mandan<br>Gobernantes auditados</span></a><a href="/ia/corrupcion" aria-label="La corrupción en Alicante, medida"><img src="/ia/corrupcion-logo-blanco.png" alt="" aria-hidden="true"><span>Corrupción<br>72/100, medida con datos</span></a><a href="/ia/sin-intereses" aria-label="Sin intereses, por qué una IA gobierna mejor"><img src="/ia/sin-intereses-logo-blanco.png" alt="" aria-hidden="true"><span>Sin intereses<br>IA contra incentivos</span></a><a href="/ia/partidos-opacos" aria-label="Partidos opacos, quién esconde qué"><img src="/ia/partidos-opacos-logo-blanco.png" alt="" aria-hidden="true"><span>Partidos opacos<br>Opacidad: quién esconde qué</span></a><a href="/ia/semaforo" aria-label="Semáforo de instituciones de Alicante"><span style="min-width:46px;text-align:center" aria-hidden="true"><svg viewBox="0 0 46 30" width="46" height="30" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="display:block;margin:0 auto"><rect x="2" y="3" width="42" height="24" rx="6"/><circle cx="12" cy="15" r="4.6" fill="currentColor" stroke="none"/><circle cx="23" cy="15" r="4.6"/><circle cx="34" cy="15" r="4.6" fill="currentColor" fill-opacity=".45" stroke="none"/></svg></span><span>Semáforo de instituciones<br>21 medidas, 7 en rojo</span></a><a href="/ia/semaforo-partidos" aria-label="Semáforo de partidos políticos"><span style="min-width:46px;text-align:center" aria-hidden="true"><svg viewBox="0 0 30 46" width="30" height="46" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="display:block;margin:0 auto"><rect x="3" y="2" width="24" height="42" rx="6"/><circle cx="15" cy="12" r="4.6" fill="currentColor" stroke="none"/><circle cx="15" cy="23" r="4.6"/><circle cx="15" cy="34" r="4.6" fill="currentColor" fill-opacity=".45" stroke="none"/></svg></span><span>Semáforo de partidos<br>8 partidos, PP en rojo</span></a><a href="/ia/semaforo-votante" aria-label="Semáforo del votante"><span style="min-width:46px;text-align:center" aria-hidden="true"><svg viewBox="0 0 46 46" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="display:block;margin:0 auto"><rect x="4" y="4" width="38" height="38" rx="7"/><circle cx="15" cy="15" r="4.4" fill="currentColor" stroke="none"/><circle cx="23" cy="23" r="4.4"/><circle cx="31" cy="31" r="4.4" fill="currentColor" fill-opacity=".45" stroke="none"/></svg></span><span>Semáforo del votante<br>¿Nadie vota bien?</span></a><a href="/ia/programa" aria-label="Programa constitucional del PiA"><img src="/ia/programa-logo-blanco.png" alt="" aria-hidden="true"><span>Programa<br>Constitución aplicada</span></a><a href="/ia/diario" aria-label="Diario Inteligente de Alicante, El DiA"><img src="/ia/dia-logo-blanco.png" alt="" aria-hidden="true"><span>El DiA<br>Diario Inteligente de Alicante</span></a><a href="/ia/ayuda" aria-label="Ayúdanos con tu Muse"><img src="/ia/qr-ayuda.png" alt="" aria-hidden="true"><span>Ayuda<br>Con tu Muse, si quieres</span></a></p></div>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d7fdf69bae3d4be8acdfb60fe930162e"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
