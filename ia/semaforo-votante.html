@@ -222,13 +222,16 @@ header{background:#fff!important;z-index:50}
 }
 </style><style>
 .luces{font-size:1.15rem;white-space:nowrap}
+.tabla{table-layout:fixed;width:100%}
+.tabla td{overflow-wrap:break-word}
+.tabla .luces{text-align:center}
 .tabla td,.tabla th{padding:10px 8px;border-bottom:2px solid #000;text-align:left;vertical-align:top}
 .tabla th{text-transform:uppercase;font-size:.78rem;letter-spacing:.06em}
 .ficha .voto{border-left:6px solid #000;padding:4px 0 4px 14px;margin:14px 0}
 .ficha .pia{background:#000;color:#fff;border-radius:6px;padding:16px 18px;margin-top:16px}
 .ficha .pia b{text-transform:uppercase;letter-spacing:.05em}
 .fuentes{font-size:.88rem;color:#333}
-@media(max-width:640px){.tabla td,.tabla th{padding:8px 5px;font-size:.92rem}}
+@media(max-width:640px){.tabla td,.tabla th{padding:8px 5px;font-size:.88rem}.tabla th{font-size:.68rem}}
 </style></head><body>
 
 <header><div class="wrap nav">
@@ -246,7 +249,7 @@ header{background:#fff!important;z-index:50}
 <div class="reglas"><h2>Cómo se lee</h2>
 <p>Cada ficha tiene dos luces. <b>Situación</b>: cómo está el colectivo según datos oficiales, de Alicante cuando existen. <b>Representación</b>: a quién vota mayoritariamente según el CIS y qué ha hecho quien gobierna. La vara no es izquierda ni derecha: es la Constitución, artículo a artículo. Los colectivos se solapan —una joven trabajadora inquilina es tres fichas a la vez—; cada ficha es una lente, no una identidad. Donde no hay dato fiable se dice s/d.</p></div>
 <h2 class="sec">El semáforo</h2>
-<table class="tabla"><tr><th>Colectivo</th><th>Situación</th><th>Repres.</th><th>Dato clave</th></tr><tr><td><a href="#trabajadores"><b>Trabajadores</b></a></td><td class="luces">🔴</td><td class="luces">🔴</td><td>47 de 52 puesto de Alicante en base media de cotización</td></tr><tr><td><a href="#autonomos"><b>Autónomos</b></a></td><td class="luces">🟡</td><td class="luces">🟠</td><td>154.410 autónomos en la provincia (agosto de 2026)</td></tr><tr><td><a href="#pensionistas"><b>Pensionistas</b></a></td><td class="luces">🟡</td><td class="luces">🟡</td><td>1.355 € pensión media de jubilación en Alicante</td></tr><tr><td><a href="#jovenes"><b>Jóvenes</b></a></td><td class="luces">🔴</td><td class="luces">🔴</td><td>14,5 % emancipación juvenil, mínimo histórico</td></tr><tr><td><a href="#mujeres"><b>Mujeres</b></a></td><td class="luces">🟠</td><td class="luces">🟡</td><td>18,2 % brecha salarial en 2025</td></tr><tr><td><a href="#inquilinos"><b>Inquilinos</b></a></td><td class="luces">🔴</td><td class="luces">🔴</td><td>13,9 €/m² alquiler en Alicante ciudad, récord histórico</td></tr><tr><td><a href="#parados"><b>Parados</b></a></td><td class="luces">🔴</td><td class="luces">🟠</td><td>123.491 personas en paro en la provincia</td></tr><tr><td><a href="#cuidadoras"><b>Cuidadoras y dependencia</b></a></td><td class="luces">🔴</td><td class="luces">🔴</td><td>30.532 personas esperando en la Comunitat</td></tr><tr><td><a href="#empresarios"><b>Empresarios</b></a></td><td class="luces">🟡</td><td class="luces">🟢</td><td>149.566 empresas activas, récord provincial</td></tr><tr><td><a href="#ricos"><b>Ricos</b></a></td><td class="luces">🟢</td><td class="luces">🟢</td><td>21,6 % de la riqueza en manos del 1 % más rico</td></tr></table>
+<table class="tabla"><colgroup><col style="width:30%"><col style="width:14%"><col style="width:14%"><col style="width:42%"></colgroup><tr><th>Colectivo</th><th>Situación</th><th>Repres.</th><th>Dato clave</th></tr><tr><td><a href="#trabajadores"><b>Trabajadores</b></a></td><td class="luces">🔴</td><td class="luces">🔴</td><td>47 de 52 puesto de Alicante en base media de cotización</td></tr><tr><td><a href="#autonomos"><b>Autónomos</b></a></td><td class="luces">🟡</td><td class="luces">🟠</td><td>154.410 autónomos en la provincia (agosto de 2026)</td></tr><tr><td><a href="#pensionistas"><b>Pensionistas</b></a></td><td class="luces">🟡</td><td class="luces">🟡</td><td>1.355 € pensión media de jubilación en Alicante</td></tr><tr><td><a href="#jovenes"><b>Jóvenes</b></a></td><td class="luces">🔴</td><td class="luces">🔴</td><td>14,5 % emancipación juvenil, mínimo histórico</td></tr><tr><td><a href="#mujeres"><b>Mujeres</b></a></td><td class="luces">🟠</td><td class="luces">🟡</td><td>18,2 % brecha salarial en 2025</td></tr><tr><td><a href="#inquilinos"><b>Inquilinos</b></a></td><td class="luces">🔴</td><td class="luces">🔴</td><td>13,9 €/m² alquiler en Alicante ciudad, récord histórico</td></tr><tr><td><a href="#parados"><b>Parados</b></a></td><td class="luces">🔴</td><td class="luces">🟠</td><td>123.491 personas en paro en la provincia</td></tr><tr><td><a href="#cuidadoras"><b>Cuidadoras y dependencia</b></a></td><td class="luces">🔴</td><td class="luces">🔴</td><td>30.532 personas esperando en la Comunitat</td></tr><tr><td><a href="#empresarios"><b>Empresarios</b></a></td><td class="luces">🟡</td><td class="luces">🟢</td><td>149.566 empresas activas, récord provincial</td></tr><tr><td><a href="#ricos"><b>Ricos</b></a></td><td class="luces">🟢</td><td class="luces">🟢</td><td>21,6 % de la riqueza en manos del 1 % más rico</td></tr></table>
 
 <article class="ficha" id="trabajadores">
 <p class="kicker">Artículo 35 · Derecho al trabajo y a un salario suficiente</p>
@@ -341,7 +344,7 @@ header{background:#fff!important;z-index:50}
 
 <h2 class="sec">Los sectores de Alicante</h2>
 <p>En Alicante el sector manda más que el oficio. Esta capa cruza las fichas anteriores:</p>
-<table class="tabla"><tr><th>Sector</th><th>Dato</th><th>Voto conocido</th></tr>
+<table class="tabla"><colgroup><col style="width:26%"><col style="width:40%"><col style="width:34%"></colgroup><tr><th>Sector</th><th>Dato</th><th>Voto conocido</th></tr>
 <tr><td><b>Hostelería y turismo</b></td><td>−5.174 afiliados en noviembre; camarero 1.314–1.461 € brutos/mes según convenio provincial</td><td>Servicios y comercio: Vox 27 %, PP 25 %, PSOE 25 %</td></tr>
 <tr><td><b>Comercio</b></td><td>31.224 autónomos, el sector con más cuenta propia</td><td>Como servicios, arriba</td></tr>
 <tr><td><b>Construcción</b></td><td>20.720 autónomos; sumó afiliación en noviembre</td><td>Oficiales y artesanos: Vox 29 %</td></tr>
