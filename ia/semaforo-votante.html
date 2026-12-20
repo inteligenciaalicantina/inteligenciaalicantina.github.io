@@ -231,6 +231,14 @@ header{background:#fff!important;z-index:50}
 .ficha .pia{background:#000;color:#fff;border-radius:6px;padding:16px 18px;margin-top:16px}
 .ficha .pia b{text-transform:uppercase;letter-spacing:.05em}
 .fuentes{font-size:.88rem;color:#333}
+.resumen{display:grid;gap:10px;margin:20px 0}
+.fila{border:3px solid #000;border-radius:6px;background:#fff;padding:14px 16px}
+.fila .cab{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.fila .nom{font-weight:900;font-size:1.15rem;color:#000}
+.fila .luces2{font-weight:700;font-size:.92rem}
+.fila .dato-clave{margin:6px 0 0;color:#222}
+.sector{border:3px solid #000;border-radius:6px;background:#fff;padding:14px 16px;margin-bottom:10px}
+.sector p{margin:6px 0 0}
 @media(max-width:640px){.tabla td,.tabla th{padding:8px 5px;font-size:.88rem}.tabla th{font-size:.68rem}}
 </style></head><body>
 
@@ -249,7 +257,7 @@ header{background:#fff!important;z-index:50}
 <div class="reglas"><h2>Cómo se lee</h2>
 <p>Cada ficha tiene dos luces. <b>Situación</b>: cómo está el colectivo según datos oficiales, de Alicante cuando existen. <b>Representación</b>: a quién vota mayoritariamente según el CIS y qué ha hecho quien gobierna. La vara no es izquierda ni derecha: es la Constitución, artículo a artículo. Los colectivos se solapan —una joven trabajadora inquilina es tres fichas a la vez—; cada ficha es una lente, no una identidad. Donde no hay dato fiable se dice s/d.</p></div>
 <h2 class="sec">El semáforo</h2>
-<table class="tabla"><colgroup><col style="width:30%"><col style="width:14%"><col style="width:14%"><col style="width:42%"></colgroup><tr><th>Colectivo</th><th>Situación</th><th>Repres.</th><th>Dato clave</th></tr><tr><td><a href="#trabajadores"><b>Trabajadores</b></a></td><td class="luces">🔴</td><td class="luces">🔴</td><td>47 de 52 puesto de Alicante en base media de cotización</td></tr><tr><td><a href="#autonomos"><b>Autónomos</b></a></td><td class="luces">🟡</td><td class="luces">🟠</td><td>154.410 autónomos en la provincia (agosto de 2026)</td></tr><tr><td><a href="#pensionistas"><b>Pensionistas</b></a></td><td class="luces">🟡</td><td class="luces">🟡</td><td>1.355 € pensión media de jubilación en Alicante</td></tr><tr><td><a href="#jovenes"><b>Jóvenes</b></a></td><td class="luces">🔴</td><td class="luces">🔴</td><td>14,5 % emancipación juvenil, mínimo histórico</td></tr><tr><td><a href="#mujeres"><b>Mujeres</b></a></td><td class="luces">🟠</td><td class="luces">🟡</td><td>18,2 % brecha salarial en 2025</td></tr><tr><td><a href="#inquilinos"><b>Inquilinos</b></a></td><td class="luces">🔴</td><td class="luces">🔴</td><td>13,9 €/m² alquiler en Alicante ciudad, récord histórico</td></tr><tr><td><a href="#parados"><b>Parados</b></a></td><td class="luces">🔴</td><td class="luces">🟠</td><td>123.491 personas en paro en la provincia</td></tr><tr><td><a href="#cuidadoras"><b>Cuidadoras y dependencia</b></a></td><td class="luces">🔴</td><td class="luces">🔴</td><td>30.532 personas esperando en la Comunitat</td></tr><tr><td><a href="#empresarios"><b>Empresarios</b></a></td><td class="luces">🟡</td><td class="luces">🟢</td><td>149.566 empresas activas, récord provincial</td></tr><tr><td><a href="#ricos"><b>Ricos</b></a></td><td class="luces">🟢</td><td class="luces">🟢</td><td>21,6 % de la riqueza en manos del 1 % más rico</td></tr></table>
+<div class="resumen"><div class="fila"><div class="cab"><a class="nom" href="#trabajadores">Trabajadores</a><span class="luces2">🔴 situación &nbsp; 🔴 representación</span></div><p class="dato-clave"><b>47 de 52</b> puesto de Alicante en base media de cotización</p></div><div class="fila"><div class="cab"><a class="nom" href="#autonomos">Autónomos</a><span class="luces2">🟡 situación &nbsp; 🟠 representación</span></div><p class="dato-clave"><b>154.410</b> autónomos en la provincia (agosto de 2026)</p></div><div class="fila"><div class="cab"><a class="nom" href="#pensionistas">Pensionistas</a><span class="luces2">🟡 situación &nbsp; 🟡 representación</span></div><p class="dato-clave"><b>1.355 €</b> pensión media de jubilación en Alicante</p></div><div class="fila"><div class="cab"><a class="nom" href="#jovenes">Jóvenes</a><span class="luces2">🔴 situación &nbsp; 🔴 representación</span></div><p class="dato-clave"><b>14,5 %</b> emancipación juvenil, mínimo histórico</p></div><div class="fila"><div class="cab"><a class="nom" href="#mujeres">Mujeres</a><span class="luces2">🟠 situación &nbsp; 🟡 representación</span></div><p class="dato-clave"><b>18,2 %</b> brecha salarial en 2025</p></div><div class="fila"><div class="cab"><a class="nom" href="#inquilinos">Inquilinos</a><span class="luces2">🔴 situación &nbsp; 🔴 representación</span></div><p class="dato-clave"><b>13,9 €/m²</b> alquiler en Alicante ciudad, récord histórico</p></div><div class="fila"><div class="cab"><a class="nom" href="#parados">Parados</a><span class="luces2">🔴 situación &nbsp; 🟠 representación</span></div><p class="dato-clave"><b>123.491</b> personas en paro en la provincia</p></div><div class="fila"><div class="cab"><a class="nom" href="#cuidadoras">Cuidadoras y dependencia</a><span class="luces2">🔴 situación &nbsp; 🔴 representación</span></div><p class="dato-clave"><b>30.532</b> personas esperando en la Comunitat</p></div><div class="fila"><div class="cab"><a class="nom" href="#empresarios">Empresarios</a><span class="luces2">🟡 situación &nbsp; 🟢 representación</span></div><p class="dato-clave"><b>149.566</b> empresas activas, récord provincial</p></div><div class="fila"><div class="cab"><a class="nom" href="#ricos">Ricos</a><span class="luces2">🟢 situación &nbsp; 🟢 representación</span></div><p class="dato-clave"><b>21,6 %</b> de la riqueza en manos del 1 % más rico</p></div></div>
 
 <article class="ficha" id="trabajadores">
 <p class="kicker">Artículo 35 · Derecho al trabajo y a un salario suficiente</p>
@@ -344,14 +352,12 @@ header{background:#fff!important;z-index:50}
 
 <h2 class="sec">Los sectores de Alicante</h2>
 <p>En Alicante el sector manda más que el oficio. Esta capa cruza las fichas anteriores:</p>
-<table class="tabla"><colgroup><col style="width:26%"><col style="width:40%"><col style="width:34%"></colgroup><tr><th>Sector</th><th>Dato</th><th>Voto conocido</th></tr>
-<tr><td><b>Hostelería y turismo</b></td><td>−5.174 afiliados en noviembre; camarero 1.314–1.461 € brutos/mes según convenio provincial</td><td>Servicios y comercio: Vox 27 %, PP 25 %, PSOE 25 %</td></tr>
-<tr><td><b>Comercio</b></td><td>31.224 autónomos, el sector con más cuenta propia</td><td>Como servicios, arriba</td></tr>
-<tr><td><b>Construcción</b></td><td>20.720 autónomos; sumó afiliación en noviembre</td><td>Oficiales y artesanos: Vox 29 %</td></tr>
-<tr><td><b>Calzado e industria</b></td><td>9.466 autónomos manufactureros; Elche, Elda y el Vinalopó</td><td>Operadores de máquinas: Vox 34 %, PP 23 %, PSOE 19 %</td></tr>
-<tr><td><b>Agricultura</b></td><td>Vega Baja; salario medio del sector 1.684 €/mes</td><td>PP 39 %, Vox 28 %, PSOE 18 %</td></tr>
-<tr><td><b>Funcionarios, sanidad y educación</b></td><td>Jornada de 35 horas acordada para 21.200 empleados de la Generalitat; subida retributiva del 4,5 % en 2027</td><td>s/d en los cruces publicados</td></tr>
-</table>
+<div class="sector"><b>Hostelería y turismo</b><p>−5.174 afiliados en noviembre; camarero 1.314–1.461 € brutos/mes según convenio provincial.</p><p><b>Voto:</b> servicios y comercio, Vox 27 %, PP 25 %, PSOE 25 %.</p></div>
+<div class="sector"><b>Comercio</b><p>31.224 autónomos, el sector con más cuenta propia.</p><p><b>Voto:</b> como servicios, arriba.</p></div>
+<div class="sector"><b>Construcción</b><p>20.720 autónomos; sumó afiliación en noviembre.</p><p><b>Voto:</b> oficiales y artesanos, Vox 29 %.</p></div>
+<div class="sector"><b>Calzado e industria</b><p>9.466 autónomos manufactureros; Elche, Elda y el Vinalopó.</p><p><b>Voto:</b> operadores de máquinas, Vox 34 %, PP 23 %, PSOE 19 %.</p></div>
+<div class="sector"><b>Agricultura</b><p>Vega Baja; salario medio del sector 1.684 €/mes.</p><p><b>Voto:</b> PP 39 %, Vox 28 %, PSOE 18 %.</p></div>
+<div class="sector"><b>Funcionarios, sanidad y educación</b><p>Jornada de 35 horas acordada para 21.200 empleados de la Generalitat; subida retributiva del 4,5 % en 2027.</p><p><b>Voto:</b> s/d en los cruces publicados.</p></div>
 <p class="fuentes">Fuentes: Seguridad Social y SEPE, noviembre de 2026; convenio de hostelería de Alicante 2026; CIS 2026 vía El País; Generalitat Valenciana.</p>
 
 <div class="reglas"><h2>Método y límites</h2>
