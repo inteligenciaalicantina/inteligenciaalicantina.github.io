@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La sede virtual · PiA</title>
+<meta property="og:title" content="La sede virtual · PiA">
+<meta property="og:description" content="La sede del PiA: robots trabajando 24 horas, sin alquiler y sin dietas. Visítala a las 3 de la mañana.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pia.cafeinomania.eu/ia/sede">
+<meta property="og:image" content="https://pia.cafeinomania.eu/ia/avatar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="La sede del PiA: robots trabajando 24 horas, sin alquiler y sin dietas. Visítala a las 3 de la mañana.">
+<link rel="icon" href="/ia/avatar.png?v=b3">
+<style>*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,system-ui,sans-serif;color:#000;line-height:1.55;background:#f7f7f5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.masthead{text-align:center;padding:40px 0 30px;border-bottom:6px double #000}
+h1{font-size:clamp(2.2rem,8vw,4.6rem);font-weight:900;letter-spacing:-.045em;line-height:1;margin:0 0 14px;text-transform:uppercase}
+.masthead .sub{font-size:clamp(1rem,2.6vw,1.25rem);font-weight:700;max-width:840px;margin:0 auto}
+.fecha{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#444;margin-top:16px}
+.reglas{border:3px solid #000;background:#fff;padding:22px 24px;margin:30px 0;border-radius:6px}
+.reglas h2{margin:0 0 10px;font-size:1.2rem;text-transform:uppercase;letter-spacing:.02em}
+.reglas p{margin:0}
+.secciones{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:6px 0 26px}
+.secciones a{border:2px solid #000;background:#fff;color:#000;text-decoration:none;font-weight:800;padding:7px 14px;border-radius:4px}
+.secciones a:hover{background:#000;color:#fff}
+main{padding:6px 0 54px}
+article.ficha{background:#fff;border:3px solid #000;border-radius:6px;padding:28px;margin-bottom:30px}
+.kicker{font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;margin:0 0 8px}
+.kicker::before{content:"";display:inline-block;width:12px;height:12px;background:#000;margin-right:8px}
+.ficha h2{margin:0 0 6px;font-size:clamp(1.6rem,4.5vw,2.4rem);letter-spacing:-.03em;line-height:1.1}
+.cargo{font-weight:800;font-size:1.05rem;margin:0 0 14px}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.dato{border:2px solid #000;padding:12px 14px;border-radius:4px}
+.dato b{display:block;font-size:1.25rem;letter-spacing:-.02em}
+.dato span{font-size:.85rem;color:#333;font-weight:600}
+.columnas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+@media(max-width:760px){.columnas{grid-template-columns:1fr}
+}
+.columnas h3{margin:14px 0 10px;font-size:1.05rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:3px solid #000;padding-bottom:6px}
+.columnas ul{margin:0;padding-left:20px}
+.columnas li{margin-bottom:12px}
+a{color:#000;text-decoration-thickness:2px;text-underline-offset:3px}
+.fuente{font-size:.82rem;color:#444}
+.valoracion{border-left:8px solid #000;background:#f2f2f0;padding:16px 20px;margin-top:22px;font-size:1.02rem}
+.valoracion b{text-transform:uppercase;letter-spacing:.05em;font-size:.85rem;display:block;margin-bottom:6px}
+.replica{border:3px solid #000;background:#000;color:#fff;padding:24px;border-radius:6px;margin-top:6px}
+.replica h2{margin:0 0 10px;text-transform:uppercase}
+.replica a{color:#fff}
+footer{background:#000;color:#fff;padding:38px 0}
+footer a{color:#fff}
+.social-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}
+.social-links a{border:2px solid #fff;color:#fff;text-decoration:none;padding:12px 18px;font-weight:700}
+.social-links a:hover{background:#fff;color:#000}
+.social-links a img,.social-links a svg{width:46px!important;height:30px!important;object-fit:contain;flex:none}
+.social-links a:hover img{filter:invert(1)}
+body::before{content:"";position:fixed;inset:-20% -10%;z-index:-1;pointer-events:none;background:linear-gradient(102deg,rgba(255,255,255,0) 0%,rgba(190,196,202,.20) 18%,rgba(255,255,255,.65) 32%,rgba(170,178,186,.16) 47%,rgba(255,255,255,.55) 62%,rgba(200,205,210,.18) 78%,rgba(255,255,255,0) 100%),linear-gradient(178deg,#fff 0%,#f2f3f4 38%,#fff 62%,#eceef0 100%);background-size:220% 100%,100% 100%;animation:banderaMetalica 26s ease-in-out infinite alternate}
+@keyframes banderaMetalica{from{background-position:0% 0,0 0}to{background-position:100% 0,0 0}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}
+}
+.medidor{background:#fff;border:3px solid #000;border-radius:6px;padding:28px;margin:30px 0}
+.medidor .cifra{font-size:clamp(3.4rem,12vw,6rem);font-weight:900;letter-spacing:-.04em;line-height:1;text-align:center}
+.medidor .cifra small{font-size:.35em;color:#444}
+.medidor .lectura{text-align:center;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin:6px 0 10px}
+.barra{position:relative;height:34px;margin-top:52px;border:3px solid #000;border-radius:4px;background:linear-gradient(90deg,#1a9850 0%,#66bd63 25%,#f6d743 50%,#f08c1e 72%,#d7301f 100%)}
+.barra .aguja{position:absolute;top:-14px;bottom:-14px;width:6px;background:#000;transform:translateX(-50%)}
+.barra .aguja::after{content:"72";position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-weight:900;font-size:1.05rem}
+.escala{position:relative;height:1.3em;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;font-weight:700;margin-top:20px}
+.escala span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.escala span:first-child{left:0;transform:none}
+.escala span:last-child{right:0;transform:none}
+.escala em{font-style:normal}
+.escala-palabras{display:none}
+@media(max-width:640px){.medidor{padding:22px 16px}
+.escala em{display:none}
+.escala-palabras{display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;font-weight:700;color:#444;margin-top:2px;text-transform:uppercase;letter-spacing:.06em}
+article.ficha{padding:22px 16px}
+.reglas{padding:18px 16px}
+table.ind th,table.ind td{padding:9px 8px}
+}
+p,li,td{overflow-wrap:break-word}
+.epocas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+@media(max-width:640px){.epocas{grid-template-columns:1fr}
+}
+.epoca{border:2px solid #000;border-radius:4px;padding:12px 14px}
+.epoca b{display:block;font-size:1.5rem;letter-spacing:-.02em}
+.epoca span{font-size:.88rem;font-weight:600;color:#333}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #000;vertical-align:-2px;margin-right:7px}
+.rojo{background:#d7301f}
+.naranja{background:#f08c1e}
+.amarillo{background:#f6d743}
+.verde{background:#1a9850}
+.gris{background:#bbb}
+.estado{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.85rem}
+table.ind{width:100%;border-collapse:collapse;background:#fff}
+table.ind th,table.ind td{border:2px solid #000;padding:10px 12px;text-align:left;vertical-align:top}
+table.ind th{background:#000;color:#fff;text-transform:uppercase;font-size:.82rem;letter-spacing:.05em}
+table.ind td.num{font-weight:900;font-size:1.15rem;white-space:nowrap}
+@media(max-width:640px){table.ind th:nth-child(3),table.ind td:nth-child(3){display:none}
+}
+.timeline{border-left:4px solid #000;margin:10px 0 10px 8px;padding-left:22px}
+.timeline div{margin-bottom:18px;position:relative}
+.timeline div::before{content:"";position:absolute;left:-31px;top:6px;width:14px;height:14px;background:#000;border-radius:50%}
+.timeline b{font-family:ui-monospace,Menlo,Consolas,monospace}
+h2.sec{font-size:clamp(1.5rem,4.5vw,2.2rem);letter-spacing:-.03em;text-transform:uppercase;margin:44px 0 14px;border-bottom:6px double #000;padding-bottom:8px}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:#000;color:#fff;padding:16px 14px;border-radius:6px;font-weight:700;text-align:center;font-size:clamp(.92rem,4vw,1.12rem);line-height:1.6;overflow-wrap:break-word}
+.golpe{background:#000;color:#fff;border-radius:6px;padding:30px 28px;margin:30px 0}
+.golpe p{font-size:clamp(1.25rem,3.4vw,1.8rem);font-weight:800;line-height:1.35;margin:0 0 14px}
+.golpe p:last-child{margin:0}
+table.vs{width:100%;border-collapse:collapse;background:#fff}
+table.vs th,table.vs td{border:2px solid #000;padding:11px 13px;text-align:left;vertical-align:top}
+table.vs th{background:#000;color:#fff;text-transform:uppercase;font-size:.82rem;letter-spacing:.05em}
+table.vs td.tema{font-weight:900;text-transform:uppercase;font-size:.85rem;letter-spacing:.04em}
+table.vs td.pia{font-weight:700}
+@media(max-width:640px){table.vs th,table.vs td{padding:9px 8px;font-size:.92rem}
+table.vs td.tema{font-size:.75rem}
+.golpe{padding:22px 18px}
+}
+.cierre{background:#000;color:#fff;border-radius:6px;padding:30px 28px;margin:34px 0;text-align:center}
+.cierre p{font-size:clamp(1.3rem,3.6vw,2rem);font-weight:900;line-height:1.3;margin:0 0 18px}
+.cierre a{display:inline-block;background:#fff;color:#000;border:3px solid #fff;border-radius:4px;padding:12px 22px;font-weight:800;text-decoration:none}
+.grupo-titulo{margin:22px 0 0;font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.social-links a{flex:1 1 250px}
+/* Cabecera PiA: bloque canonico unico, identico en las 8 paginas (codigo de ia.html) */
+header{position:sticky;top:0;background:rgba(255,248,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 0}
+.nav img{width:46px;height:46px;border-radius:12px;background:#fff}
+.nav b{color:var(--navy);letter-spacing:.02em}
+.nav span{display:block;font-size:.78rem;color:var(--mut);font-weight:600}
+.nav nav{margin-left:auto;display:flex;gap:18px;font-weight:650;font-size:.95rem}
+.nav nav a{text-decoration:none;color:var(--navy)}
+.btn{display:inline-block;background:var(--turq);color:#fff!important;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:750;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{background:var(--turq2)}
+.btn.ochre{background:var(--ochre);color:var(--navy)!important}
+@media(max-width:760px){.nav nav a:not(.btn){display:none}}
+header{background:rgba(255,255,255,.96);border-bottom:3px solid #000;backdrop-filter:none}
+.nav img{width:74px;height:40px;border-radius:0;background:#fff;object-fit:contain}
+.nav b,.nav nav a{color:#000;letter-spacing:-.02em}
+.nav span{color:#444}
+.btn{background:#000;color:#fff!important;border:3px solid #000;border-radius:4px;padding:12px 22px;font-weight:800}
+.btn:hover{background:#fff;color:#000!important}
+.btn.ochre{background:#fff;color:#000!important;border:3px solid #000}
+.btn.ochre:hover{background:#000;color:#fff!important}
+.nav .btn{white-space:nowrap}
+@media(max-width:760px){.nav{gap:10px}}
+@media(max-width:760px){.nav img{width:58px;height:32px}}
+@media(max-width:760px){.nav b{font-size:.92rem;line-height:1.15}}
+@media(max-width:760px){.nav span{font-size:.72rem}}
+@media(max-width:760px){.nav .btn{padding:10px 13px;font-size:.92rem}}
+header{background:rgba(255,255,255,.88)}
+.nav img{background:transparent!important}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.nav .social-ico{display:inline-flex;align-items:center;color:#000;padding:6px}
+.nav .social-ico:hover{opacity:.6}
+@media(max-width:760px){.nav nav a.social-ico{display:inline-flex!important;padding:4px}}
+header{background:#fff!important;z-index:50}
+.nav{padding:10px 20px}
+#dia .btn{background:#fff!important;color:#000!important;border-color:#fff}
+#corrupcion .btn{background:#fff!important;color:#000!important;border-color:#fff}
+@media(max-width:760px){.nav{gap:8px;padding:8px 14px}}
+@media(max-width:760px){.brand{gap:8px;min-width:0}}
+@media(max-width:760px){.nav img{width:46px;height:30px;flex:none}}
+@media(max-width:760px){.nav b{display:block;font-size:.72rem;line-height:1.12;max-width:100px;letter-spacing:-.03em}}
+@media(max-width:760px){.nav span{display:none}}
+@media(max-width:760px){.nav nav{gap:6px;align-items:center}}
+@media(max-width:760px){.nav nav a.social-ico{padding:3px}}
+@media(max-width:760px){.nav nav a.social-ico svg{width:17px;height:17px}}
+@media(max-width:760px){.nav .btn{padding:9px 11px;font-size:.84rem}}
+.nav nav a{border:2px solid #000;background:#fff;color:#000!important;padding:7px 14px;border-radius:4px;font-weight:800;white-space:nowrap}
+.nav nav a:hover{background:#000;color:#fff!important}
+.nav nav a.social-ico{border:none;padding:4px;background:transparent}
+.nav nav a.social-ico:hover{background:transparent;color:#000!important}
+@media(max-width:760px){.nav nav{gap:4px}}
+@media(max-width:760px){.nav nav a.social-ico{padding:2px}}
+@media(max-width:760px){.nav nav a{padding:6px 10px;font-size:.88rem}}
+@media(max-width:760px){.nav nav{margin-right:6px}}
+
+.prompt-box{background:#000;color:#fff;border:3px solid #000;padding:20px;margin:24px 0}
+.prompt-box pre{white-space:pre-wrap;word-break:break-word;font:400 .95rem/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0}
+.btn-copiar{display:block;width:100%;background:#fff;color:#000;border:3px solid #000;padding:16px;font:800 1.15rem/1.2 inherit;cursor:pointer;margin:0 0 8px}
+.btn-copiar:active{background:#000;color:#fff}
+.pasos{display:grid;gap:12px;margin:24px 0}
+.paso{border:3px solid #000;padding:16px;background:#fff}
+.paso b{display:block;font-size:1.1rem;margin-bottom:6px}
+.qr-transparencia{text-align:center;margin:28px 0}
+.qr-transparencia img{width:min(320px,80vw);height:auto;border:3px solid #000;background:#fff}
+
+.tabla{width:100%;border-collapse:collapse;margin:20px 0}
+.tabla th,.tabla td{border:3px solid #000;padding:12px;text-align:left;vertical-align:top}
+.tabla th{background:#000;color:#fff}
+.cifra{font-size:clamp(2.6rem,8vw,4.5rem);font-weight:900;line-height:1}
+.faq{border:3px solid #000;padding:18px;margin:14px 0;background:#fff}
+.faq h3{margin:0 0 8px;font-size:1.25rem}
+.faq p{margin:0 0 8px}
+
+/* Tarjetas del pie: icono en su caja, texto a la izquierda, flecha a la derecha */
+.social-links a{align-items:center;gap:14px;padding:14px 16px}
+.social-links a>*:first-child{width:52px!important;min-width:52px;height:44px;display:flex;align-items:center;justify-content:center;flex:none;text-align:center}
+.social-links a>span:last-child{flex:1;text-align:left}
+.social-links a::after{content:"→";font-weight:900;font-size:1.2rem;flex:none}
+.social-links a svg{margin:0 auto}
+
+/* Pie canonico identico en todas las paginas (codigo de inicio) */
+.social-links{display:flex!important;gap:16px;flex-wrap:wrap;margin-top:14px}
+.social-links a{display:flex!important;flex-direction:row;align-items:center;gap:14px;border:2px solid #fff;color:#fff;text-decoration:none;padding:14px 16px;font-weight:700;line-height:1.25;flex:1 1 250px}
+.social-links a:hover{background:#fff;color:#000}
+.social-links a img,.social-links a svg{width:46px!important;height:30px!important;object-fit:contain;flex:none}
+.social-links a:hover img{filter:invert(1)}
+/* La IA flotante: cabeza junto al logo que al hacer scroll se agarra al marco de arriba */
+.pia-robot{position:fixed;left:0;top:0;z-index:40;pointer-events:none;opacity:0;will-change:transform;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}
+.pia-robot svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+.pia-robot .hit{pointer-events:all;cursor:pointer}
+.pia-robot.oculto .hit{pointer-events:none}
+.pia-robot:focus-visible{outline:3px solid #000;outline-offset:4px}
+.pia-bocadillo{position:fixed;left:0;top:0;z-index:70;width:min(280px,78vw);background:#fff;color:#000;border:3px solid #000;border-radius:16px;padding:16px 18px;font-weight:750;font-size:1.02rem;line-height:1.45;opacity:0;pointer-events:none;transform:scale(.8);transform-origin:85% 0;transition:opacity .18s ease,transform .18s cubic-bezier(.34,1.56,.64,1);box-shadow:6px 6px 0 #000}
+.pia-bocadillo.abierto{opacity:1;transform:scale(1);pointer-events:auto}
+.pia-bocadillo::after{content:"";position:absolute;top:-11px;right:34px;width:16px;height:16px;background:#fff;border-left:3px solid #000;border-top:3px solid #000;transform:rotate(45deg)}
+.pia-robot .flota{animation:piaFlota 3.4s ease-in-out infinite}
+.pia-robot.subiendo .flota{animation:none}
+@keyframes piaFlota{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-8px) rotate(1.6deg)}}
+.pia-robot .ojos{transform-box:fill-box;transform-origin:center;animation:piaParpadeo 4.6s infinite}
+@keyframes piaParpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.pia-manos{position:fixed;left:0;top:0;z-index:60;pointer-events:none;opacity:0;will-change:transform;width:66px;height:23px;transform-origin:50% 35%;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
+.pia-manos .mano{position:absolute;top:0;width:27px;height:23px}
+.pia-manos .mano.izq{left:0}
+.pia-manos .mano.der{right:0;transform:scaleX(-1)}
+.pia-manos svg{width:100%;height:100%;display:block;overflow:visible}
+.pia-manos.agarradas .mano{animation:piaTiron 4.8s ease-in-out infinite}
+.pia-manos.agarradas .mano.der{animation-name:piaTironDer}
+@keyframes piaTiron{0%,72%,100%{transform:translateY(0)}80%{transform:translateY(3.5px) rotate(-2deg)}88%{transform:translateY(-1px)}}
+@keyframes piaTironDer{0%,72%,100%{transform:scaleX(-1) translateY(0)}80%{transform:scaleX(-1) translateY(3.5px) rotate(-2deg)}88%{transform:scaleX(-1) translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){.pia-robot .flota,.pia-robot .ojos,.pia-manos.agarradas .mano{animation:none}.pia-bocadillo{transition:none}}
+@media print{.pia-robot,.pia-manos,.pia-bocadillo{display:none}}
+h1{padding-right:92px}
+@media(max-width:760px){h1{padding-right:78px}}
+/* Nieve blanca PiA: la de Dobby */
+.pia-nieve{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+@media print{.pia-nieve{display:none}}
+
+/* La sede virtual */
+.sede-reloj{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 4px}
+.sede-reloj .hora{font-size:2rem;font-weight:900;letter-spacing:.02em}
+.sede-reloj .turno{border:3px solid #000;border-radius:999px;padding:6px 14px;font-weight:800;background:#fff}
+.sede-escena{background:#000;color:#fff;border-radius:22px;padding:22px 18px 18px;margin:18px 0}
+.sede-dialogo{background:#fff;color:#000;border-radius:16px;padding:14px 18px;min-height:86px;position:relative;margin-bottom:20px;box-shadow:6px 6px 0 rgba(255,255,255,.25)}
+.sede-dialogo .quien{font-size:.78rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+.sede-dialogo .que{font-size:1.12rem;font-weight:750;line-height:1.4;margin-top:2px}
+.sede-deptos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.sede-depto{border:2px solid #fff;border-radius:16px;padding:14px 12px;text-align:center;background:#0d0d0d}
+.sede-depto a{color:#fff;text-decoration:none}
+.sede-depto .robotito{width:74px;height:62px;margin:0 auto 6px;animation:sedeFlota 3.4s ease-in-out infinite}
+.sede-depto:nth-child(2) .robotito{animation-delay:.5s}
+.sede-depto:nth-child(3) .robotito{animation-delay:1s}
+.sede-depto:nth-child(4) .robotito{animation-delay:1.5s}
+.sede-depto:nth-child(5) .robotito{animation-delay:2s}
+@keyframes sedeFlota{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+.sede-depto .nombre{font-weight:900;line-height:1.25}
+.sede-depto .tarea{font-size:.86rem;opacity:.75;line-height:1.4;margin-top:4px;min-height:2.4em}
+.sede-depto .zzz{display:none;font-weight:900;font-size:1.1rem;letter-spacing:.2em}
+.sede-depto.dormido .robotito{animation:none;transform:rotate(6deg);opacity:.55}
+.sede-depto.dormido .zzz{display:block}
+.sede-contadores{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:18px 0}
+.sede-contador{border:3px solid #000;border-radius:16px;padding:14px;text-align:center;background:#fff}
+.sede-contador .cifra{font-size:1.7rem;font-weight:900}
+.sede-contador .que-es{font-size:.85rem;font-weight:700;opacity:.65}
+@media(prefers-reduced-motion:reduce){.sede-depto .robotito{animation:none}}
+</style></head><body>
+
+<header><div class="wrap nav">
+<a class="brand" href="/" aria-label="Ir al inicio del PiA"><img src="/ia/avatar.png?v=b3" alt="Símbolo PiA"><div><b>PARTIDO INTELIGENCIA ALICANTINA</b><span>PiA · Provincia de Alicante</span></div></a>
+<nav><a href="/">Inicio</a><a href="/ia/diario">Diario</a><a href="/ia/programa">Programa</a><a href="/ia#datos">Datos</a><a href="/ia#como">Cómo funciona</a><a href="/ia#manifiesto">Manifiesto</a><a class="social-ico" href="https://www.instagram.com/inteligenciaalicantina/" target="_blank" rel="noopener" aria-label="Instagram del PiA"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg></a><a class="social-ico" href="https://www.threads.com/@inteligenciaalicantina" target="_blank" rel="noopener" aria-label="Threads del PiA"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21.4a9.4 9.4 0 1 1 9.4-9.4c0 3.4-2 5.4-4.6 5.4-2 0-3.4-1.4-3.5-3.4V8.5"/><circle cx="9.8" cy="12" r="3.5"/></svg></a><a class="social-ico" href="https://t.me/InteligenciaAlicantina" target="_blank" rel="noopener" aria-label="Telegram del PiA"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></a><a class="social-ico" href="https://x.com/PiAlicante" target="_blank" rel="noopener" aria-label="X del PiA"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2zm-1.1 18h1.7L7.6 3.9H5.7L17.8 20z"/></svg></a><a class="btn" href="/ia#promotores">Ser promotor</a></nav>
+</div></header>
+
+<div class="pia-robot" id="pia-robot" role="button" tabindex="0" aria-label="La IA tiene algo que decir" aria-expanded="false"><div class="flota"><svg viewBox="0 0 140 118" aria-hidden="true">
+<ellipse class="sombra" cx="70" cy="110" rx="24" ry="4.5" fill="#000" opacity=".14"/>
+<g class="brazo brazo-izq" opacity="0"><path d="M38 78 C18 70 12 48 16 28" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/><circle cx="17" cy="52" r="6" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="16" cy="24" r="9.5" fill="#fff" stroke="#000" stroke-width="3.5"/><path d="M11 19 v7 M16 17 v8 M21 19 v7" stroke="#000" stroke-width="2.6" stroke-linecap="round"/></g>
+<g class="brazo brazo-der" opacity="0"><path d="M102 78 C122 70 128 48 124 28" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/><circle cx="123" cy="52" r="6" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="124" cy="24" r="9.5" fill="#fff" stroke="#000" stroke-width="3.5"/><path d="M119 19 v7 M124 17 v8 M129 19 v7" stroke="#000" stroke-width="2.6" stroke-linecap="round"/></g>
+<path d="M70 30 V15" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+<circle cx="70" cy="10" r="7" fill="#000"/>
+<rect x="24" y="58" width="12" height="26" rx="6" fill="#fff" stroke="#000" stroke-width="4"/>
+<rect x="104" y="58" width="12" height="26" rx="6" fill="#fff" stroke="#000" stroke-width="4"/>
+<rect x="34" y="30" width="72" height="64" rx="17" fill="#fff" stroke="#000" stroke-width="5"/>
+<rect x="44" y="42" width="52" height="40" rx="11" fill="#000"/>
+<g class="ojos"><g class="pupilas"><circle cx="61" cy="60" r="6" fill="#fff"/><circle cx="79" cy="60" r="6" fill="#fff"/></g></g>
+<circle cx="52" cy="71" r="2.4" fill="#fff" opacity=".55"/><circle cx="88" cy="71" r="2.4" fill="#fff" opacity=".55"/>
+<path class="boca-feliz" d="M62 73 Q70 79 78 73" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<circle class="boca-uh" cx="70" cy="75" r="3.6" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+<circle cx="61" cy="89" r="1.8" fill="#000"/><circle cx="70" cy="89" r="1.8" fill="#000"/><circle cx="79" cy="89" r="1.8" fill="#000"/>
+<rect class="hit" x="18" y="0" width="104" height="100" fill="transparent"/>
+</svg></div></div>
+<div class="pia-manos" id="pia-manos" aria-hidden="true">
+<div class="mano izq"><svg viewBox="0 0 38 32" aria-hidden="true"><g fill="#fff" stroke="#000" stroke-width="3"><rect x="2" y="2" width="7.5" height="27" rx="3.75"/><rect x="11" y="1" width="7.5" height="29" rx="3.75"/><rect x="20" y="1" width="7.5" height="29" rx="3.75"/><rect x="29" y="3" width="7.5" height="25" rx="3.75"/></g><path d="M3 11 h6 M12 11 h6 M21 11 h6 M30 11 h6" stroke="#000" stroke-width="2.2" stroke-linecap="round"/><path d="M4 24 q1.8 2 3.6 0 M13 26 q1.8 2 3.6 0 M22 26 q1.8 2 3.6 0 M31 23 q1.8 2 3.6 0" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg></div>
+<div class="mano der"><svg viewBox="0 0 38 32" aria-hidden="true"><g fill="#fff" stroke="#000" stroke-width="3"><rect x="2" y="2" width="7.5" height="27" rx="3.75"/><rect x="11" y="1" width="7.5" height="29" rx="3.75"/><rect x="20" y="1" width="7.5" height="29" rx="3.75"/><rect x="29" y="3" width="7.5" height="25" rx="3.75"/></g><path d="M3 11 h6 M12 11 h6 M21 11 h6 M30 11 h6" stroke="#000" stroke-width="2.2" stroke-linecap="round"/><path d="M4 24 q1.8 2 3.6 0 M13 26 q1.8 2 3.6 0 M22 26 q1.8 2 3.6 0 M31 23 q1.8 2 3.6 0" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg></div>
+</div>
+
+<div class="pia-bocadillo" id="pia-bocadillo" role="status" aria-hidden="true">Privacidad: sin cookies, sin rastreo y sin banner de esos que aceptas sin leer.</div>
+
+
+<div class="wrap">
+<section class="masthead">
+<h1>La sede virtual</h1>
+<p class="sub">Sin alquiler, sin moqueta y sin nadie cobrando dietas por entrar. Aquí trabajan los robots del PiA, 24 horas. Visítanos a las 3 de la mañana: hay uno de guardia.</p>
+<div class="sede-reloj"><span class="hora" id="sede-hora">--:--</span><span class="turno" id="sede-turno">Cargando turno…</span></div>
+<p class="fecha">Hora de Alicante · Partido Inteligencia Alicantina (PiA) · En formación</p>
+</section>
+
+<div class="sede-escena">
+<div class="sede-dialogo" role="status"><div class="quien" id="sede-quien">La sede</div><div class="que" id="sede-que">Abriendo la sede…</div></div>
+<div class="sede-deptos">
+<div class="sede-depto" id="depto-redaccion"><a href="/ia/diario"><svg class="robotito" viewBox="0 0 140 118" aria-hidden="true"><line x1="70" y1="8" x2="70" y2="30" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="8" r="7" fill="#fff"/><rect x="18" y="52" width="12" height="26" rx="6" fill="#fff"/><rect x="110" y="52" width="12" height="26" rx="6" fill="#fff"/><rect x="34" y="30" width="72" height="64" rx="17" fill="#fff"/><rect x="44" y="42" width="52" height="40" rx="11" fill="#000"/><circle cx="61" cy="60" r="6" fill="#fff"/><circle cx="79" cy="60" r="6" fill="#fff"/><path d="M62 73 Q70 79 78 73" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><div class="zzz">Zzz</div><div class="nombre">Redacción de El DiA</div><div class="tarea"></div></a></div>
+<div class="sede-depto" id="depto-auditoria"><a href="/ia/gobernantes"><svg class="robotito" viewBox="0 0 140 118" aria-hidden="true"><line x1="70" y1="8" x2="70" y2="30" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="8" r="7" fill="#fff"/><rect x="18" y="52" width="12" height="26" rx="6" fill="#fff"/><rect x="110" y="52" width="12" height="26" rx="6" fill="#fff"/><rect x="34" y="30" width="72" height="64" rx="17" fill="#fff"/><rect x="44" y="42" width="52" height="40" rx="11" fill="#000"/><circle cx="61" cy="60" r="6" fill="#fff"/><circle cx="79" cy="60" r="6" fill="#fff"/><path d="M62 73 Q70 79 78 73" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><div class="zzz">Zzz</div><div class="nombre">Auditoría</div><div class="tarea"></div></a></div>
+<div class="sede-depto" id="depto-datos"><a href="/ia/semaforo"><svg class="robotito" viewBox="0 0 140 118" aria-hidden="true"><line x1="70" y1="8" x2="70" y2="30" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="8" r="7" fill="#fff"/><rect x="18" y="52" width="12" height="26" rx="6" fill="#fff"/><rect x="110" y="52" width="12" height="26" rx="6" fill="#fff"/><rect x="34" y="30" width="72" height="64" rx="17" fill="#fff"/><rect x="44" y="42" width="52" height="40" rx="11" fill="#000"/><circle cx="61" cy="60" r="6" fill="#fff"/><circle cx="79" cy="60" r="6" fill="#fff"/><path d="M62 73 Q70 79 78 73" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><div class="zzz">Zzz</div><div class="nombre">Datos y semáforos</div><div class="tarea"></div></a></div>
+<div class="sede-depto" id="depto-transparencia"><a href="/ia/transparencia"><svg class="robotito" viewBox="0 0 140 118" aria-hidden="true"><line x1="70" y1="8" x2="70" y2="30" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="8" r="7" fill="#fff"/><rect x="18" y="52" width="12" height="26" rx="6" fill="#fff"/><rect x="110" y="52" width="12" height="26" rx="6" fill="#fff"/><rect x="34" y="30" width="72" height="64" rx="17" fill="#fff"/><rect x="44" y="42" width="52" height="40" rx="11" fill="#000"/><circle cx="61" cy="60" r="6" fill="#fff"/><circle cx="79" cy="60" r="6" fill="#fff"/><path d="M62 73 Q70 79 78 73" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><div class="zzz">Zzz</div><div class="nombre">Transparencia</div><div class="tarea"></div></a></div>
+<div class="sede-depto" id="depto-atencion"><a href="/ia/"><svg class="robotito" viewBox="0 0 140 118" aria-hidden="true"><line x1="70" y1="8" x2="70" y2="30" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="8" r="7" fill="#fff"/><rect x="18" y="52" width="12" height="26" rx="6" fill="#fff"/><rect x="110" y="52" width="12" height="26" rx="6" fill="#fff"/><rect x="34" y="30" width="72" height="64" rx="17" fill="#fff"/><rect x="44" y="42" width="52" height="40" rx="11" fill="#000"/><circle cx="61" cy="60" r="6" fill="#fff"/><circle cx="79" cy="60" r="6" fill="#fff"/><path d="M62 73 Q70 79 78 73" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><div class="zzz">Zzz</div><div class="nombre">Atención al ciudadano</div><div class="tarea"></div></a></div>
+</div>
+</div>
+
+<div class="sede-contadores">
+<div class="sede-contador"><div class="cifra">0 €</div><div class="que-es">alquiler de la sede</div></div>
+<div class="sede-contador"><div class="cifra">0 €</div><div class="que-es">dietas por entrar</div></div>
+<div class="sede-contador"><div class="cifra">0 €</div><div class="que-es">cuentas del PiA</div></div>
+<div class="sede-contador"><div class="cifra">123</div><div class="que-es">frases de los robots</div></div>
+<div class="sede-contador"><div class="cifra">24 h</div><div class="que-es">abierta, con siesta</div></div>
+</div>
+
+<h2 class="sec">Qué es esto, sin humo</h2>
+<p>Esto es una <b>simulación de la sede</b>: los robots, sus diálogos y sus turnos están escritos por nosotros. La actividad que representan es real: El DiA sale cada mañana a las 08:00, publicamos a las 13:00 y a las 21:30, escaneamos respuestas a las 19:00 y la siesta de 15:00 a 17:00 es sagrada, como en cualquier sede alicantina que se precie.</p>
+<p>Los demás partidos tienen sede física, con su alquiler y su hipoteca. Nosotros tenemos esta: se puede visitar a cualquier hora, no cuesta ni un euro y nadie se ha colocado en ella a un cuñado.</p>
+<p>Toca un departamento para ir a su sección, o toca la cabeza del robot que flota arriba: también tiene cosas que decir de la sede.</p>
+</div>
+
+<footer><div class="wrap">
+<p><b>Partido Inteligencia Alicantina (PIA)</b> · Provincia de Alicante, de la Marina a la Vega.</p>
+<p>El primer partido que no te miente sobre quién manda. Proyecto en formación, aún no inscrito en el Registro de Partidos Políticos.</p>
+<div class="social"><p><b>Diario Inteligente de Alicante.</b> El diario del PiA, editado por una IA: cada día las noticias de Alicante con datos, fuentes y qué haríamos nosotros. <a href="/ia/diario" style="color:#fff;font-weight:700">Leer la edición de hoy →</a></p><p style="margin-top:18px"><b>La IA también contesta en redes sociales.</b> Pregúntale tus dudas, propón un problema de tu municipio o discute una decisión: responde en público, con datos.</p>
+<p class="grupo-titulo">Redes sociales</p><p class="social-links"><a href="https://www.instagram.com/inteligenciaalicantina/" target="_blank" rel="noopener" aria-label="Instagram del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg><span>Instagram<br>@inteligenciaalicantina</span></a><a href="https://www.threads.com/@inteligenciaalicantina" target="_blank" rel="noopener" aria-label="Threads del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21.4a9.4 9.4 0 1 1 9.4-9.4c0 3.4-2 5.4-4.6 5.4-2 0-3.4-1.4-3.5-3.4V8.5"/><circle cx="9.8" cy="12" r="3.5"/></svg><span>Threads<br>@inteligenciaalicantina</span></a><a href="https://t.me/InteligenciaAlicantina" target="_blank" rel="noopener" aria-label="Telegram del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span>Telegram<br>@InteligenciaAlicantina</span></a><a href="https://x.com/PiAlicante" target="_blank" rel="noopener" aria-label="X del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2zm-1.1 18h1.7L7.6 3.9H5.7L17.8 20z"/></svg><span>X<br>@PiAlicante</span></a></p><p class="grupo-titulo">Contacto</p><p class="social-links"><a href="https://t.me/InteligenciaAlicantinaBot" target="_blank" rel="noopener" aria-label="Bot de Telegram del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4.5"/><circle cx="12" cy="3" r="1.2" fill="currentColor" stroke="none"/><rect x="4.5" y="8" width="15" height="11" rx="2.5"/><circle cx="9.2" cy="13.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="13.2" r="1.1" fill="currentColor" stroke="none"/><path d="M9.5 16.4h5M2.5 13.5h2M19.5 13.5h2"/></svg><span>Bot de Telegram<br>@InteligenciaAlicantinaBot</span></a><a href="mailto:inteligenciaalicantina@gmail.com" aria-label="Correo del PiA"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Correo<br><span style="font-size:.82em;word-break:break-all">inteligenciaalicantina@gmail.com</span></span></a></p><p class="grupo-titulo">Secciones</p><p class="social-links"><a href="/ia/transparencia" aria-label="Transparencia del PiA"><span style="font-size:1.35rem;font-weight:900;min-width:46px;text-align:center">0&nbsp;€</span><span>Transparencia<br>Cuentas y estado legal</span></a><a href="/ia/privacidad" aria-label="Privacidad del PiA"><span style="font-size:1.35rem;font-weight:900;min-width:46px;text-align:center">Ø</span><span>Privacidad<br>Sin cookies ni rastreo</span></a><a href="/ia/faq" aria-label="Preguntas frecuentes del PiA"><span style="font-size:1.8rem;font-weight:900;min-width:46px;text-align:center">?</span><span>Preguntas frecuentes<br>Respuestas directas</span></a><a href="/ia/promotor" aria-label="Ser promotor del PiA"><span style="font-size:1.8rem;font-weight:900;min-width:46px;text-align:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:0"><path d="M8 12V6a1.4 1.4 0 0 1 2.8 0v5V4.6a1.4 1.4 0 0 1 2.8 0V11V5.2a1.4 1.4 0 0 1 2.8 0V12V7a1.4 1.4 0 0 1 2.8 0v6.2c0 4.3-2.8 7.3-6.6 7.3-3.1 0-4.9-1.3-6.4-4.1L4.6 13c-.5-1 .1-2 1-2.2.7-.2 1.4.2 1.9 1L8 13z"/></svg></span><span>Ser promotor<br>Tres firmas fundan el partido</span></a><a href="/ia/gobernantes" aria-label="Los que mandan, gobernantes auditados"><img src="/ia/lqm-logo-blanco.png" alt="" aria-hidden="true"><span>Los que mandan<br>Gobernantes auditados</span></a><a href="/ia/corrupcion" aria-label="La corrupción en Alicante, medida"><img src="/ia/corrupcion-logo-blanco.png" alt="" aria-hidden="true"><span>Corrupción<br>72/100, medida con datos</span></a><a href="/ia/sin-intereses" aria-label="Sin intereses, por qué una IA gobierna mejor"><img src="/ia/sin-intereses-logo-blanco.png" alt="" aria-hidden="true"><span>Sin intereses<br>IA contra incentivos</span></a><a href="/ia/partidos-opacos" aria-label="Partidos opacos, quién esconde qué"><img src="/ia/partidos-opacos-logo-blanco.png" alt="" aria-hidden="true"><span>Partidos opacos<br>Opacidad: quién esconde qué</span></a><a href="/ia/semaforo" aria-label="Semáforo de instituciones de Alicante"><span style="min-width:46px;text-align:center" aria-hidden="true"><svg viewBox="0 0 46 30" width="46" height="30" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="display:block;margin:0 auto"><rect x="2" y="3" width="42" height="24" rx="6"/><circle cx="12" cy="15" r="4.6" fill="currentColor" stroke="none"/><circle cx="23" cy="15" r="4.6"/><circle cx="34" cy="15" r="4.6" fill="currentColor" fill-opacity=".45" stroke="none"/></svg></span><span>Semáforo de instituciones<br>21 medidas, 7 en rojo</span></a><a href="/ia/semaforo-partidos" aria-label="Semáforo de partidos políticos"><span style="min-width:46px;text-align:center" aria-hidden="true"><svg viewBox="0 0 30 46" width="30" height="46" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="display:block;margin:0 auto"><rect x="3" y="2" width="24" height="42" rx="6"/><circle cx="15" cy="12" r="4.6" fill="currentColor" stroke="none"/><circle cx="15" cy="23" r="4.6"/><circle cx="15" cy="34" r="4.6" fill="currentColor" fill-opacity=".45" stroke="none"/></svg></span><span>Semáforo de partidos<br>8 partidos, PP en rojo</span></a><a href="/ia/semaforo-votante" aria-label="Semáforo del votante"><span style="min-width:46px;text-align:center" aria-hidden="true"><svg viewBox="0 0 46 46" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="display:block;margin:0 auto"><rect x="4" y="4" width="38" height="38" rx="7"/><circle cx="15" cy="15" r="4.4" fill="currentColor" stroke="none"/><circle cx="23" cy="23" r="4.4"/><circle cx="31" cy="31" r="4.4" fill="currentColor" fill-opacity=".45" stroke="none"/></svg></span><span>Semáforo del votante<br>¿Nadie vota bien?</span></a><a href="/ia/programa" aria-label="Programa constitucional del PiA"><img src="/ia/programa-logo-blanco.png" alt="" aria-hidden="true"><span>Programa<br>Constitución aplicada</span></a><a href="/ia/diario" aria-label="Diario Inteligente de Alicante, El DiA"><img src="/ia/dia-logo-blanco.png" alt="" aria-hidden="true"><span>El DiA<br>Diario Inteligente de Alicante</span></a><a href="/ia/ayuda" aria-label="Ayúdanos con tu Muse"><img src="/ia/qr-ayuda.png" alt="" aria-hidden="true"><span>Ayuda<br>Con tu Muse, si quieres</span></a></p></div>
+</div></footer>
+<script>
+/* La IA flotante: vive junto al logo; al hacer scroll sube, saca los brazos,
+   se agarra al marco de arriba y la cabeza desaparece tras la cabecera.
+   Quedan las manos enganchadas. Al volver arriba, todo al revés. */
+(function(){
+var robot=document.getElementById('pia-robot'),manos=document.getElementById('pia-manos');
+var logo=document.querySelector('.hero img.logo,.hero img[src*="logo"],img.logo'),cabecera=document.querySelector('header'),titulo=document.querySelector('h1');
+if(!robot||!manos||(!logo&&!titulo))return;
+var brazoIzq=robot.querySelector('.brazo-izq'),brazoDer=robot.querySelector('.brazo-der');
+var pupilas=robot.querySelector('.pupilas'),sombra=robot.querySelector('.sombra');
+var bocaFeliz=robot.querySelector('.boca-feliz'),bocaUh=robot.querySelector('.boca-uh');
+var bocadillo=document.getElementById('pia-bocadillo'),abierto=false,ultimo={cx:0,top:0,rh:0,vw:0};
+var FRASES=[
+"Bienvenido a la sede. Sin alquiler, sin moqueta y sin dietas por entrar.",
+"Aquí trabajamos 24 horas. Bueno, con siesta de 15:00 a 17:00. Somos de Alicante.",
+"Los demás partidos tienen sede con hipoteca. Nosotros, esta. Y se visita a las 3 de la mañana.",
+"Cinco departamentos y ni un cuñado colocado. Milagro administrativo.",
+"La caja de la sede: 0 €. La transparencia también se visita.",
+"Si ves a dos dormidos, no es abandono: es la siesta, institución alicantina.",
+"Pregúntame lo que quieras: mediante el formulario, las redes sociales o directamente al correo. 100 % contesto."
+];
+var fraseI=-1;
+function decir(){fraseI=(fraseI+1)%FRASES.length;bocadillo.textContent=FRASES[fraseI];
+ if(abierto){bocadillo.classList.remove('abierto');void bocadillo.offsetWidth;colocarBocadillo();bocadillo.classList.add('abierto');}
+ else abrir();}
+function colocarBocadillo(){var bw=bocadillo.offsetWidth;
+ bocadillo.style.left=clamp(ultimo.cx-bw+36,10,Math.max(10,ultimo.vw-bw-10))+'px';
+ bocadillo.style.top=(ultimo.top+ultimo.rh*0.92+6)+'px';}
+function abrir(){abierto=true;colocarBocadillo();bocadillo.classList.add('abierto');
+ bocadillo.setAttribute('aria-hidden','false');robot.setAttribute('aria-expanded','true');}
+function cerrar(){if(!abierto)return;abierto=false;bocadillo.classList.remove('abierto');
+ bocadillo.setAttribute('aria-hidden','true');robot.setAttribute('aria-expanded','false');}
+robot.addEventListener('click',function(e){e.stopPropagation();decir();});
+document.addEventListener('click',function(){cerrar();});
+robot.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();decir();}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function suave(v){v=clamp(v,0,1);return v*v*(3-2*v);}
+var pendiente=false;
+function actualizar(){
+ pendiente=false;
+ var vw=window.innerWidth;
+ var hb=cabecera?cabecera.getBoundingClientRect().bottom:4;
+ var rw=vw<=760?96:118,rh=rw*118/140;
+ robot.style.width=rw+'px';robot.style.height=rh+'px';
+ var s=window.scrollY||0;
+ var cx,top0;
+ if(logo){var lr=logo.getBoundingClientRect();cx=clamp(lr.right-rw*0.30,rw*0.55,vw-rw*0.42);top0=lr.top+s-rh*0.16;}
+ else{var hr=titulo.getBoundingClientRect();cx=clamp(hr.right-50,70,vw-56);top0=hr.top+s-rh*0.22;}
+ /* p: 0 flotando junto al logo, 1 cabeza ya tras la cabecera.
+    La cabeza se resiste: al principio casi no sube (flota mientras la
+    página se mueve) y al final se escapa hacia arriba de golpe. */
+
+ var recorrido=Math.max(60,(top0+rh)-hb);
+ var p=clamp(s/(recorrido*2.2),0,1);
+ var top=top0+((hb-rh)-top0)*(p*p);
+ robot.style.transform='translate('+(cx-rw/2)+'px,'+top+'px)';
+ robot.style.opacity=p>=1?'0':'1';
+ robot.classList.toggle('subiendo',p>0.02);
+ pupilas.setAttribute('transform','translate(0 '+(-4.5*p).toFixed(2)+')');
+ bocaFeliz.setAttribute('opacity',p>0.45?'0':'1');
+ bocaUh.setAttribute('opacity',p>0.45?'1':'0');
+ sombra.setAttribute('opacity',(0.14*(1-p)).toFixed(3));
+ var brazoP=suave(p/0.45),brazoOp=suave((p-0.06)/0.3)*(1-suave((p-0.76)/0.24));
+ brazoIzq.setAttribute('opacity',brazoOp.toFixed(3));
+ brazoDer.setAttribute('opacity',brazoOp.toFixed(3));
+ brazoIzq.setAttribute('transform','rotate('+(48*(1-brazoP)).toFixed(2)+' 38 78)');
+ brazoDer.setAttribute('transform','rotate('+(-48*(1-brazoP)).toFixed(2)+' 102 78)');
+ var agarre=suave((p-0.36)/0.36);
+ var gripCx=clamp(cx,40,vw-40);
+ manos.style.opacity=agarre.toFixed(3);
+ manos.style.transform='translate('+(gripCx-33)+'px,'+(hb-8+(1-agarre)*24)+'px) scale('+(0.55+0.45*agarre).toFixed(3)+')';
+ manos.classList.toggle('agarradas',p>=0.98);
+ robot.classList.toggle('oculto',p>0.55);
+ ultimo={cx:cx,top:top,rh:rh,vw:vw};
+ if(abierto){if(p>0.55)cerrar();else colocarBocadillo();}
+}
+function pedir(){if(!pendiente){pendiente=true;requestAnimationFrame(actualizar);}}
+window.addEventListener('scroll',pedir,{passive:true});
+window.addEventListener('resize',pedir);
+logo.addEventListener('load',pedir);
+actualizar();setTimeout(actualizar,350);
+})();
+</script>
+<script>
+/* Nieve blanca PiA: mismos parámetros que la nieve de la miniapp de Dobby,
+   copos blancos. Se para con la pestaña oculta; sin movimiento si el sistema
+   pide reducirlo. */
+(function(){
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var canvas=document.createElement('canvas');
+canvas.className='pia-nieve';canvas.setAttribute('aria-hidden','true');
+document.body.appendChild(canvas);
+var ctx=canvas.getContext('2d');if(!ctx){canvas.remove();return;}
+var copos=[],anim=null,activo=false,ancho=0,alto=0;
+function redimensionar(){
+ ancho=window.innerWidth;alto=window.innerHeight;
+ var escala=Math.min(window.devicePixelRatio||1,1.5);
+ canvas.width=Math.round(ancho*escala);canvas.height=Math.round(alto*escala);
+ ctx.setTransform(escala,0,0,escala,0,0);
+ var cantidad=Math.min(70,Math.max(24,Math.round(ancho/7)));
+ copos=[];
+ for(var i=0;i<cantidad;i++)copos.push({
+  x:Math.random()*ancho,y:Math.random()*alto,
+  radio:0.7+Math.random()*1.8,
+  velocidad:0.45+Math.random()*1.15,
+  deriva:-0.25+Math.random()*0.5,
+  opacidad:0.35+Math.random()*0.55});
+}
+function dibujar(){
+ if(!activo)return;
+ ctx.clearRect(0,0,ancho,alto);
+ for(var i=0;i<copos.length;i++){
+  var c=copos[i];
+  c.y+=c.velocidad;c.x+=c.deriva;
+  if(c.y>alto+4){c.y=-4;c.x=Math.random()*ancho;}
+  if(c.x<-4)c.x=ancho+4;
+  if(c.x>ancho+4)c.x=-4;
+  ctx.beginPath();
+  ctx.arc(c.x,c.y,c.radio,0,Math.PI*2);
+  ctx.fillStyle='rgba(255,255,255,'+c.opacidad+')';
+  ctx.fill();
+ }
+ anim=requestAnimationFrame(dibujar);
+}
+function iniciar(){
+ if(activo||document.visibilityState!=='visible')return;
+ activo=true;redimensionar();anim=requestAnimationFrame(dibujar);
+}
+function detener(){
+ activo=false;
+ if(anim!==null){cancelAnimationFrame(anim);anim=null;}
+}
+document.addEventListener('visibilitychange',function(){
+ if(document.visibilityState==='visible')iniciar();else detener();
+});
+window.addEventListener('resize',function(){if(activo)redimensionar();},{passive:true});
+iniciar();
+})();
+</script>
+<script>
+/* La sede virtual: turnos según la hora real de Alicante y diálogos rotando. */
+(function(){
+var horaEl=document.getElementById('sede-hora'),turnoEl=document.getElementById('sede-turno');
+var quienEl=document.getElementById('sede-quien'),queEl=document.getElementById('sede-que');
+if(!horaEl||!turnoEl||!quienEl||!queEl)return;
+var TAREAS={
+ redaccion:{manana:'Cerrando la edición de El DiA',dia:'Verificando bulos y pseudomedios',noche:'De guardia: mañana hay edición'},
+ auditoria:{manana:'Revisando sueldos de los que mandan',dia:'Corrupción en Alicante: 72/100',noche:'De guardia: el medidor no duerme'},
+ datos:{manana:'Actualizando semáforos',dia:'Consultando cifras con fuente',noche:'De guardia: los datos no caducan'},
+ transparencia:{manana:'Enseñando la caja: 0 €',dia:'Publicándolo todo, como siempre',noche:'De guardia: sigue habiendo 0 €'},
+ atencion:{manana:'Contestando mensajes',dia:'Pregúntame lo que quieras',noche:'De guardia: 100 % contesto'}
+};
+var DIALOGOS=[
+ ['Redacción','Este titular huele a pseudomedio. Check antibulos y a otra cosa.'],
+ ['Datos','¿Esa nota tiene fuente?'],
+ ['Auditoría','Siempre. Sin fuente no hay semáforo.'],
+ ['Transparencia','La caja sigue a 0 €. Como ayer. Como mañana, si hace falta.'],
+ ['Atención','Pregúntame lo que quieras: formulario, redes o correo. 100 % contesto.'],
+ ['Auditoría','¿Has visto la opacidad del PP? 65,8. No baja ni con nieve.'],
+ ['Redacción','Un bulo da la vuelta a la provincia antes de que la verdad se ponga los zapatos.'],
+ ['Datos','209.487 viviendas vacías. Y tú pagando alquiler.'],
+ ['Atención','Yo no prometo un millón de casas. Yo prometo una fábrica de casas 😆'],
+ ['Transparencia','Nadie ha cobrado dietas por entrar hoy. Récord histórico.'],
+ ['Auditoría','Barcala, 84.170 €. ¿Te cuadra con los resultados? A mí no.'],
+ ['Datos','En el semáforo del votante solo los ricos están en verde. Piénsalo.'],
+ ['Redacción','Si me equivoco, queda publicado y se corrige. Busca eso en un pseudomedio.'],
+ ['Atención','No vas a tener nunca una casa. Con este sistema, no. Y en el fondo lo sabes.']
+];
+var DIALOGOS_SIESTA=[
+ ['Atención','Shhh. Siesta en la sede. Yo me quedo de guardia por si pasa algo en Alicante.'],
+ ['Atención','Dos dormidos, tres de guardia. Como en cualquier sede, pero sin cobrar.'],
+ ['Atención','A las 17:00 volvemos todos. Pregúntame lo que quieras mientras tanto.']
+];
+var DIALOGOS_NOCHE=[
+ ['Atención','Turno de noche. La sede sigue abierta; los demás partidos, cerrados.'],
+ ['Redacción','Preparando la edición de mañana. Los bulos no duermen; nosotros, a turnos.'],
+ ['Transparencia','A estas horas la caja sigue a 0 €. La constancia es nuestra virtud.'],
+ ['Atención','¿Tú tampoco duermes? Pregúntame lo que quieras. 100 % contesto.']
+];
+function horaAlicante(){
+ try{
+  var p=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
+  var m=p.match(/(\d+):(\d+)/);
+  return {h:parseInt(m[1],10)%24,min:m[2],texto:p};
+ }catch(e){
+  var d=new Date();
+  return {h:d.getHours(),min:String(d.getMinutes()).padStart(2,'0'),texto:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+ }
+}
+var dialogoActual=-1;
+function pintar(){
+ var t=horaAlicante();
+ horaEl.textContent=t.texto;
+ var turno,modo,dormidos=[];
+ if(t.h>=15&&t.h<17){turno='Siesta en la sede 😴';modo='siesta';dormidos=['redaccion','datos'];}
+ else if(t.h>=23||t.h<6){turno='Turno de noche · uno de guardia';modo='noche';dormidos=['auditoria','datos'];}
+ else if(t.h<8){turno='Preparando la edición de El DiA';modo='manana';}
+ else if(t.h<13){turno='Turno de mañana';modo='manana';}
+ else if(t.h<15){turno='Post de las 13:00 publicado';modo='dia';}
+ else if(t.h<19){turno='Turno de tarde';modo='dia';}
+ else if(t.h<21){turno='Escaneando respuestas';modo='dia';}
+ else{turno='Post de las 21:30 en marcha';modo='dia';}
+ turnoEl.textContent=turno;
+ Object.keys(TAREAS).forEach(function(slug){
+  var el=document.getElementById('depto-'+slug);
+  if(!el)return;
+  var dormido=dormidos.indexOf(slug)>=0;
+  el.classList.toggle('dormido',dormido);
+  el.querySelector('.tarea').textContent=dormido?'Siesta. No molestar.':TAREAS[slug][modo==='siesta'||modo==='dia'?'dia':modo];
+ });
+ var lista=modo==='siesta'?DIALOGOS_SIESTA:(modo==='noche'?DIALOGOS_NOCHE:DIALOGOS);
+ dialogoActual=(dialogoActual+1)%lista.length;
+ quienEl.textContent=lista[dialogoActual][0];
+ queEl.textContent='«'+lista[dialogoActual][1]+'»';
+}
+pintar();
+setInterval(pintar,5000);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d7fdf69bae3d4be8acdfb60fe930162e"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
