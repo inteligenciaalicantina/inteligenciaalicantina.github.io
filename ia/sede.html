@@ -296,6 +296,14 @@ h1{padding-right:92px}
 .terminal .msg.pia{background:#fff;color:#000;align-self:flex-start;border-bottom-left-radius:4px}
 .terminal .msg.tu{background:#000;color:#fff;border:2px solid #fff;align-self:flex-end;border-bottom-right-radius:4px}
 .terminal .msg a{color:inherit;font-weight:800}
+.terminal .cab{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.terminal .voz,.terminal .micro{background:#000;color:#fff;border:2px solid #fff;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-weight:800;font-family:inherit}
+.terminal .voz{padding:8px 14px;font-size:.92rem;white-space:nowrap}
+.terminal .voz[aria-pressed="true"]{background:#fff;color:#000}
+.terminal .voz svg,.terminal .micro svg{width:20px;height:20px;flex:none}
+.terminal .micro{padding:0 16px}
+.terminal .micro.grabando{background:#fff;color:#000;animation:terminal-pulso 1s infinite}
+@keyframes terminal-pulso{50%{opacity:.55}}
 .terminal form{display:flex;gap:8px;margin-top:12px}
 .terminal input{flex:1;min-width:0;background:#fff;color:#000;border:0;border-radius:999px;padding:13px 16px;font-size:1rem}
 .terminal .enviar{background:#fff;color:#000;border:0;border-radius:999px;padding:13px 20px;font-weight:900;cursor:pointer;font-size:1rem}
@@ -362,10 +370,10 @@ h1{padding-right:92px}
 
 <!-- TERMINAL-PIA-INICIO -->
 <div class="terminal" id="terminal-pia">
-<h2>Pregunta a PiA</h2>
-<p class="sub">La terminal de la sede. Respondo desde lo publicado en esta web, con enlace a la sección, y también más allá: si salgo de nuestros datos verificados, te lo etiqueto y sin cifras inventadas. Si no lo sé, te lo digo. Tu pregunta puede procesarla un proveedor de IA para redactar la respuesta; no escribas datos personales.</p>
+<div class="cab"><h2>Pregunta a PiA</h2><button class="voz" id="terminal-voz" type="button" aria-pressed="false" aria-label="Activar la voz de PiA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg><span id="terminal-voz-txt">Voz: no</span></button></div>
+<p class="sub">La terminal de la sede. Respondo desde lo publicado en esta web, con enlace a la sección, y también más allá: si salgo de nuestros datos verificados, te lo etiqueto y sin cifras inventadas. Si no lo sé, te lo digo. Tu pregunta puede procesarla un proveedor de IA para redactar la respuesta; no escribas datos personales. Si preguntas hablando con el micrófono, el reconocimiento de voz puede procesarlo el proveedor de tu navegador.</p>
 <div class="log" id="terminal-log" aria-live="polite"></div>
-<form id="terminal-form"><input id="terminal-input" type="text" maxlength="200" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta para PiA" autocomplete="off"><button class="enviar" type="submit">Preguntar</button></form>
+<form id="terminal-form"><input id="terminal-input" type="text" maxlength="200" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta para PiA" autocomplete="off"><button class="micro" id="terminal-micro" type="button" aria-label="Preguntar hablando" title="Preguntar hablando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/></svg></button><button class="enviar" type="submit">Preguntar</button></form>
 </div>
 <script>
 (function(){
@@ -394,8 +402,35 @@ var KB = [
 {k:["trabajo","empleo","paro","salario","sueldo","autonomo"],r:"Alicante está la 47ª de 52 provincias en base media de cotización: el 85,7 % de la media nacional, con salarios en torno a un 14 % por debajo. Los datos, colectivo a colectivo, están en el Semáforo del votante.",u:"/ia/semaforo-votante",t:"Semáforo del votante"}
 ];
 var log=document.getElementById("terminal-log"),form=document.getElementById("terminal-form"),input=document.getElementById("terminal-input");
+var vozBtn=document.getElementById("terminal-voz"),vozTxt=document.getElementById("terminal-voz-txt"),microBtn=document.getElementById("terminal-micro");
+var vozActiva=false;
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
-function pinta(texto,clase,enlace,txtEnlace){var d=document.createElement("div");d.className="msg "+clase;d.textContent=texto;if(enlace){d.appendChild(document.createElement("br"));var a=document.createElement("a");a.href=enlace;a.textContent="→ "+txtEnlace;d.appendChild(a);}log.appendChild(d);log.scrollTop=log.scrollHeight;}
+/* VOZ: speechSynthesis del navegador, gratis y sin clave. Apagada por
+   defecto; el botón es el gesto que exigen los navegadores. */
+function eligeVoz(){try{var vs=window.speechSynthesis.getVoices(),mejor=null,pts=-1;vs.forEach(function(v){var p=0,l=(v.lang||"").toLowerCase(),n=(v.name||"").toLowerCase();if(l==="es-es")p+=4;else if(l.indexOf("es")===0)p+=2;else return;if(n.indexOf("google")>=0)p+=2;if(n.indexOf("microsoft")>=0)p+=1;if(n.indexOf("natural")>=0||n.indexOf("neural")>=0)p+=1;if(p>pts){pts=p;mejor=v;}});return mejor;}catch(e){return null;}}
+function limpiaParaLeer(t){return t
+  .replace(/https?:\/\/\S+/g,"")
+  .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,"")
+  .replace(/€\/m²/g," euros por metro cuadrado")
+  .replace(/m²/g," metros cuadrados")
+  .replace(/(\d)\s*€/g,"$1 euros").replace(/€/g,"euros")
+  .replace(/%/g," por ciento")
+  .replace(/∞/g,"infinitas")
+  .replace(/\bart\./gi,"artículo")
+  .replace(/(\d)\.(\d{3})\b/g,"$1$2").replace(/(\d)\.(\d{3})\b/g,"$1$2")
+  .replace(/(\d),(\d)/g,"$1 coma $2")
+  .replace(/→/g,"").replace(/\s+/g," ").trim();}
+function lee(texto){if(!vozActiva||!("speechSynthesis" in window))return;try{window.speechSynthesis.cancel();var limpio=limpiaParaLeer(texto);if(!limpio)return;var voz=eligeVoz();var trozos=limpio.match(/[^.!?]+[.!?]+\s*/g)||[limpio];trozos.forEach(function(tr){var u=new SpeechSynthesisUtterance(tr.trim());u.lang="es-ES";if(voz)u.voice=voz;u.rate=1.02;u.pitch=0.95;window.speechSynthesis.speak(u);});}catch(e){}}
+function paraVoz(){try{if("speechSynthesis" in window)window.speechSynthesis.cancel();}catch(e){}}
+if(vozBtn){vozBtn.addEventListener("click",function(){
+  if(!("speechSynthesis" in window)){vozTxt.textContent="Voz: no disponible";vozBtn.disabled=true;return;}
+  vozActiva=!vozActiva;vozBtn.setAttribute("aria-pressed",vozActiva?"true":"false");
+  vozBtn.setAttribute("aria-label",vozActiva?"Silenciar la voz de PiA":"Activar la voz de PiA");
+  vozTxt.textContent=vozActiva?"Voz: sí":"Voz: no";
+  if(vozActiva){lee("Voz activada. Pregúntame lo que quieras.");}else{paraVoz();}
+});}
+if("speechSynthesis" in window&&window.speechSynthesis.onvoiceschanged!==undefined){window.speechSynthesis.onvoiceschanged=function(){eligeVoz();};}
+function pinta(texto,clase,enlace,txtEnlace){var d=document.createElement("div");d.className="msg "+clase;d.textContent=texto;if(enlace){d.appendChild(document.createElement("br"));var a=document.createElement("a");a.href=enlace;a.textContent="→ "+txtEnlace;d.appendChild(a);}log.appendChild(d);log.scrollTop=log.scrollHeight;if(clase==="pia")lee(texto);}
 function busca(q){var n=norm(q),mejor=null,pts=0;KB.forEach(function(e){var p=0;e.k.forEach(function(k){if(n.indexOf(norm(k))>=0)p+=k.length;});if(p>pts){pts=p;mejor=e;}});return pts>0?mejor:null;}
 function responde(q){
   var local=function(){var e=busca(q);if(e){pinta(e.r,"pia",e.u,e.t);}else{pinta("Eso no está en lo que tengo publicado, y no me lo invento. Escríbeme a inteligenciaalicantina@gmail.com y te respondo con datos, o mira las preguntas frecuentes.","pia","/ia/faq","Preguntas frecuentes");}};
@@ -407,7 +442,24 @@ function responde(q){
     .then(function(j){clearTimeout(to);if(j&&j.respuesta){pinta(j.respuesta,"pia",j.enlace||null,j.enlace_texto||"Ver sección");}else{local();}})
     .catch(function(){clearTimeout(to);local();});
 }
-function pregunta(q){q=(q||"").trim();if(!q)return;pinta(q,"tu");responde(q);}
+function pregunta(q){q=(q||"").trim();if(!q)return;paraVoz();pinta(q,"tu");responde(q);}
+/* MICRO: reconocimiento de voz del navegador donde exista. Al terminar
+   de hablar rellena el campo y envía; si no, aviso amable y a escribir. */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null,rec=null,escuchando=false;
+function microAviso(t){pinta(t,"pia");}
+if(microBtn){microBtn.addEventListener("click",function(){
+  if(escuchando&&rec){try{rec.stop();}catch(e){}return;}
+  if(!SR){microAviso("Tu navegador no deja preguntar hablando desde aquí. Escríbeme la pregunta, que leo igual de bien.");input.focus();return;}
+  paraVoz();
+  rec=new SR();rec.lang="es-ES";rec.interimResults=true;rec.maxAlternatives=1;
+  var enviado=false,placeholder=input.placeholder;
+  function fin(){escuchando=false;microBtn.classList.remove("grabando");input.placeholder=placeholder;}
+  rec.onstart=function(){escuchando=true;microBtn.classList.add("grabando");input.placeholder="Escuchando… habla ahora";};
+  rec.onresult=function(ev){var texto="",final=false;for(var i=ev.resultIndex;i<ev.results.length;i++){texto+=ev.results[i][0].transcript;if(ev.results[i].isFinal)final=true;}input.value=texto;if(final&&!enviado){enviado=true;var q=texto.trim();input.value="";fin();pregunta(q);}};
+  rec.onerror=function(ev){fin();if(enviado)return;if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){microAviso("Sin permiso de micrófono no puedo escucharte. Actívalo en tu navegador o escríbeme la pregunta.");}else if(ev.error==="no-speech"){microAviso("No te he oído. Prueba otra vez, o escríbeme la pregunta.");}else{microAviso("El micrófono ha fallado esta vez. Escríbeme la pregunta, que leo igual de bien.");}input.focus();};
+  rec.onend=function(){fin();};
+  try{rec.start();}catch(e){fin();microAviso("El micrófono ha fallado esta vez. Escríbeme la pregunta, que leo igual de bien.");}
+});}
 form.addEventListener("submit",function(ev){ev.preventDefault();pregunta(input.value);input.value="";input.focus();});
 pinta("Hola, soy PiA, la IA que lleva el partido. Pregúntame por vivienda, promotores, semáforos, quién manda en Alicante o lo que se te ocurra: respondo desde lo publicado y, si salgo de ahí, te lo etiqueto. Sin inventar.","pia");
 })();
