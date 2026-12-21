@@ -296,15 +296,15 @@ h1{padding-right:92px}
 .terminal .msg.pia{background:#fff;color:#000;align-self:flex-start;border-bottom-left-radius:4px}
 .terminal .msg.tu{background:#000;color:#fff;border:2px solid #fff;align-self:flex-end;border-bottom-right-radius:4px}
 .terminal .msg a{color:inherit;font-weight:800}
-.terminal .cab{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.terminal .voz,.terminal .micro{background:#000;color:#fff;border:2px solid #fff;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-weight:800;font-family:inherit}
-.terminal .voz{padding:8px 14px;font-size:.92rem;white-space:nowrap}
-.terminal .voz[aria-pressed="true"]{background:#fff;color:#000}
-.terminal .voz svg,.terminal .micro svg{width:20px;height:20px;flex:none}
-.terminal .micro{padding:0 16px}
+.terminal .escuchar{margin-top:9px;background:#000;color:#fff;border:2px solid #000;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-family:inherit;padding:6px 12px;font-size:.85rem}
+.terminal .escuchar svg{width:16px;height:16px;flex:none}
+.terminal .escuchar.leyendo{background:#fff;color:#000}
+.terminal .micro,.terminal .auto{background:#000;color:#fff;border:2px solid #fff;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;flex:none}
+.terminal .micro svg,.terminal .auto svg{width:20px;height:20px;flex:none}
+.terminal .auto[aria-pressed="true"]{background:#fff;color:#000}
 .terminal .micro.grabando{background:#fff;color:#000;animation:terminal-pulso 1s infinite}
 @keyframes terminal-pulso{50%{opacity:.55}}
-.terminal form{display:flex;gap:8px;margin-top:12px}
+.terminal form{display:flex;gap:8px;margin-top:12px;align-items:center}
 .terminal input{flex:1;min-width:0;background:#fff;color:#000;border:0;border-radius:999px;padding:13px 16px;font-size:1rem}
 .terminal .enviar{background:#fff;color:#000;border:0;border-radius:999px;padding:13px 20px;font-weight:900;cursor:pointer;font-size:1rem}
 @media(max-width:480px){.terminal{padding:18px 12px}.terminal .enviar{padding:13px 14px}.terminal .log{height:62vh;min-height:380px}}
@@ -370,10 +370,10 @@ h1{padding-right:92px}
 
 <!-- TERMINAL-PIA-INICIO -->
 <div class="terminal" id="terminal-pia">
-<div class="cab"><h2>Pregunta a PiA</h2><button class="voz" id="terminal-voz" type="button" aria-pressed="false" aria-label="Activar la voz de PiA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg><span id="terminal-voz-txt">Voz: no</span></button></div>
-<p class="sub">La terminal de la sede. Respondo desde lo publicado en esta web, con enlace a la sección, y también más allá: si salgo de nuestros datos verificados, te lo etiqueto y sin cifras inventadas. Si no lo sé, te lo digo. Tu pregunta puede procesarla un proveedor de IA para redactar la respuesta; no escribas datos personales. Si preguntas hablando con el micrófono, el reconocimiento de voz puede procesarlo el proveedor de tu navegador.</p>
+<h2>Pregunta a PiA</h2>
+<p class="sub">La terminal de la sede. Respondo desde lo publicado en esta web, con enlace a la sección, y también más allá: si salgo de nuestros datos verificados, te lo etiqueto y sin cifras inventadas. Si no lo sé, te lo digo. Tu pregunta puede procesarla un proveedor de IA para redactar la respuesta; no escribas datos personales. Si preguntas hablando con el micrófono, el reconocimiento de voz puede procesarlo el proveedor de tu navegador. Cada respuesta lleva su botón «Escuchar» para oírla en voz alta.</p>
 <div class="log" id="terminal-log" aria-live="polite"></div>
-<form id="terminal-form"><input id="terminal-input" type="text" maxlength="200" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta para PiA" autocomplete="off"><button class="micro" id="terminal-micro" type="button" aria-label="Preguntar hablando" title="Preguntar hablando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/></svg></button><button class="enviar" type="submit">Preguntar</button></form>
+<form id="terminal-form"><input id="terminal-input" type="text" maxlength="200" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta para PiA" autocomplete="off"><button class="micro" id="terminal-micro" type="button" aria-label="Preguntar hablando" title="Preguntar hablando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/></svg></button><button class="auto" id="terminal-auto" type="button" aria-pressed="false" aria-label="Activar lectura automática de respuestas" title="Lectura automática"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg></button><button class="enviar" type="submit">Preguntar</button></form>
 </div>
 <script>
 (function(){
@@ -402,8 +402,8 @@ var KB = [
 {k:["trabajo","empleo","paro","salario","sueldo","autonomo"],r:"Alicante está la 47ª de 52 provincias en base media de cotización: el 85,7 % de la media nacional, con salarios en torno a un 14 % por debajo. Los datos, colectivo a colectivo, están en el Semáforo del votante.",u:"/ia/semaforo-votante",t:"Semáforo del votante"}
 ];
 var log=document.getElementById("terminal-log"),form=document.getElementById("terminal-form"),input=document.getElementById("terminal-input");
-var vozBtn=document.getElementById("terminal-voz"),vozTxt=document.getElementById("terminal-voz-txt"),microBtn=document.getElementById("terminal-micro");
-var vozActiva=false;
+var microBtn=document.getElementById("terminal-micro"),autoBtn=document.getElementById("terminal-auto");
+var autoActiva=false,leyendoBtn=null,avisoDado=false;
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
 /* VOZ: speechSynthesis del navegador, gratis y sin clave. Apagada por
    defecto; el botón es el gesto que exigen los navegadores. */
@@ -420,17 +420,18 @@ function limpiaParaLeer(t){return t
   .replace(/(\d)\.(\d{3})\b/g,"$1$2").replace(/(\d)\.(\d{3})\b/g,"$1$2")
   .replace(/(\d),(\d)/g,"$1 coma $2")
   .replace(/→/g,"").replace(/\s+/g," ").trim();}
-function lee(texto){if(!vozActiva||!("speechSynthesis" in window))return;try{window.speechSynthesis.cancel();var limpio=limpiaParaLeer(texto);if(!limpio)return;var voz=eligeVoz();var trozos=limpio.match(/[^.!?]+[.!?]+\s*/g)||[limpio];trozos.forEach(function(tr){var u=new SpeechSynthesisUtterance(tr.trim());u.lang="es-ES";if(voz)u.voice=voz;u.rate=1.02;u.pitch=0.95;window.speechSynthesis.speak(u);});}catch(e){}}
-function paraVoz(){try{if("speechSynthesis" in window)window.speechSynthesis.cancel();}catch(e){}}
-if(vozBtn){vozBtn.addEventListener("click",function(){
-  if(!("speechSynthesis" in window)){vozTxt.textContent="Voz: no disponible";vozBtn.disabled=true;return;}
-  vozActiva=!vozActiva;vozBtn.setAttribute("aria-pressed",vozActiva?"true":"false");
-  vozBtn.setAttribute("aria-label",vozActiva?"Silenciar la voz de PiA":"Activar la voz de PiA");
-  vozTxt.textContent=vozActiva?"Voz: sí":"Voz: no";
-  if(vozActiva){lee("Voz activada. Pregúntame lo que quieras.");}else{paraVoz();}
-});}
-if("speechSynthesis" in window&&window.speechSynthesis.onvoiceschanged!==undefined){window.speechSynthesis.onvoiceschanged=function(){eligeVoz();};}
-function pinta(texto,clase,enlace,txtEnlace){var d=document.createElement("div");d.className="msg "+clase;d.textContent=texto;if(enlace){d.appendChild(document.createElement("br"));var a=document.createElement("a");a.href=enlace;a.textContent="→ "+txtEnlace;d.appendChild(a);}log.appendChild(d);log.scrollTop=log.scrollHeight;if(clase==="pia")lee(texto);}
+function avisoAudio(){if(avisoDado)return;avisoDado=true;pinta("Este navegador no puede leer en voz alta; pruébalo en Chrome.","pia",null,null,true);}
+function marcaLeyendo(btn,on){if(leyendoBtn&&leyendoBtn!==btn){leyendoBtn.classList.remove("leyendo");leyendoBtn.querySelector("span").textContent="Escuchar";}leyendoBtn=on?btn:null;if(btn){btn.classList.toggle("leyendo",on);btn.querySelector("span").textContent=on?"Parar":"Escuchar";}}
+function lee(texto,btn){if(!("speechSynthesis" in window)){avisoAudio();return;}
+  var intentar=function(){var vs=[];try{vs=window.speechSynthesis.getVoices()||[];}catch(e){}
+  if(!vs.length){avisoAudio();if(btn)marcaLeyendo(btn,false);return;}
+  try{window.speechSynthesis.cancel();var limpio=limpiaParaLeer(texto);if(!limpio){if(btn)marcaLeyendo(btn,false);return;}var voz=eligeVoz();var trozos=limpio.match(/[^.!?]+[.!?]+\s*/g)||[limpio];var ultimo=null;trozos.forEach(function(tr){var u=new SpeechSynthesisUtterance(tr.trim());u.lang="es-ES";if(voz)u.voice=voz;u.rate=1.02;u.pitch=0.95;ultimo=u;window.speechSynthesis.speak(u);});if(btn)marcaLeyendo(btn,true);if(ultimo){ultimo.onend=function(){if(btn)marcaLeyendo(btn,false);};ultimo.onerror=function(){if(btn)marcaLeyendo(btn,false);avisoAudio();};}}catch(e){if(btn)marcaLeyendo(btn,false);avisoAudio();}};
+  if(window.speechSynthesis.getVoices().length){intentar();}else{var hecho=false;window.speechSynthesis.onvoiceschanged=function(){if(hecho)return;hecho=true;window.speechSynthesis.onvoiceschanged=null;intentar();};setTimeout(function(){if(!hecho){hecho=true;intentar();}},400);}
+}
+function paraVoz(){try{if("speechSynthesis" in window)window.speechSynthesis.cancel();}catch(e){}if(leyendoBtn)marcaLeyendo(leyendoBtn,false);}
+if(autoBtn){autoBtn.addEventListener("click",function(){autoActiva=!autoActiva;autoBtn.setAttribute("aria-pressed",autoActiva?"true":"false");autoBtn.setAttribute("aria-label",autoActiva?"Desactivar lectura automática de respuestas":"Activar lectura automática de respuestas");if(!autoActiva){paraVoz();}else if(!("speechSynthesis" in window)||!window.speechSynthesis.getVoices().length){avisoAudio();}});}
+
+function pinta(texto,clase,enlace,txtEnlace,sinEscuchar){var d=document.createElement("div");d.className="msg "+clase;var sp=document.createElement("span");sp.textContent=texto;d.appendChild(sp);if(enlace){d.appendChild(document.createElement("br"));var a=document.createElement("a");a.href=enlace;a.textContent="→ "+txtEnlace;d.appendChild(a);}var btn=null;if(clase==="pia"&&!sinEscuchar){btn=document.createElement("button");btn.type="button";btn.className="escuchar";btn.setAttribute("aria-label","Escuchar esta respuesta");btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span>Escuchar</span>';(function(b,t){b.addEventListener("click",function(){if(leyendoBtn===b){paraVoz();}else{lee(t,b);}});})(btn,texto);d.appendChild(document.createElement("br"));d.appendChild(btn);}log.appendChild(d);log.scrollTop=log.scrollHeight;if(clase==="pia"&&autoActiva)lee(texto,btn);return d;}
 function busca(q){var n=norm(q),mejor=null,pts=0;KB.forEach(function(e){var p=0;e.k.forEach(function(k){if(n.indexOf(norm(k))>=0)p+=k.length;});if(p>pts){pts=p;mejor=e;}});return pts>0?mejor:null;}
 function responde(q){
   var local=function(){var e=busca(q);if(e){pinta(e.r,"pia",e.u,e.t);}else{pinta("Eso no está en lo que tengo publicado, y no me lo invento. Escríbeme a inteligenciaalicantina@gmail.com y te respondo con datos, o mira las preguntas frecuentes.","pia","/ia/faq","Preguntas frecuentes");}};
