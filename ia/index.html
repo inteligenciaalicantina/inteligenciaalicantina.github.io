@@ -238,8 +238,8 @@ header{background:#fff!important;z-index:50}
 @keyframes piaFlota{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-8px) rotate(1.6deg)}}
 .pia-robot .ojos{transform-box:fill-box;transform-origin:center;animation:piaParpadeo 4.6s infinite}
 @keyframes piaParpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
-.pia-manos{position:fixed;left:0;top:0;z-index:60;pointer-events:none;opacity:0;will-change:transform;width:96px;height:32px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
-.pia-manos .mano{position:absolute;top:0;width:38px;height:32px}
+.pia-manos{position:fixed;left:0;top:0;z-index:60;pointer-events:none;opacity:0;will-change:transform;width:66px;height:23px;transform-origin:50% 35%;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
+.pia-manos .mano{position:absolute;top:0;width:27px;height:23px}
 .pia-manos .mano.izq{left:0}
 .pia-manos .mano.der{right:0;transform:scaleX(-1)}
 .pia-manos svg{width:100%;height:100%;display:block;overflow:visible}
@@ -641,7 +641,7 @@ function actualizar(){
     La cabeza se resiste: al principio casi no sube (flota mientras la
     página se mueve) y al final se escapa hacia arriba de golpe. */
  var s=window.scrollY||0;
- var top0=lr.top+s-rh*0.34;
+ var top0=lr.top+s-rh*0.16;
  var recorrido=Math.max(60,(top0+rh)-hb);
  var p=clamp(s/(recorrido*2.2),0,1);
  var top=top0+((hb-rh)-top0)*(p*p);
@@ -658,9 +658,9 @@ function actualizar(){
  brazoIzq.setAttribute('transform','rotate('+(48*(1-brazoP)).toFixed(2)+' 38 78)');
  brazoDer.setAttribute('transform','rotate('+(-48*(1-brazoP)).toFixed(2)+' 102 78)');
  var agarre=suave((p-0.36)/0.36);
- var gripCx=clamp(cx,56,vw-56);
+ var gripCx=clamp(cx,40,vw-40);
  manos.style.opacity=agarre.toFixed(3);
- manos.style.transform='translate('+(gripCx-48)+'px,'+(hb-11+(1-agarre)*30)+'px) scale('+(0.55+0.45*agarre).toFixed(3)+')';
+ manos.style.transform='translate('+(gripCx-33)+'px,'+(hb-8+(1-agarre)*24)+'px) scale('+(0.55+0.45*agarre).toFixed(3)+')';
  manos.classList.toggle('agarradas',p>=0.98);
 }
 function pedir(){if(!pendiente){pendiente=true;requestAnimationFrame(actualizar);}}
