@@ -184,7 +184,7 @@ header{background:#fff!important;z-index:50}
 @media print{.pia-robot,.pia-manos,.pia-bocadillo{display:none}}
 h1{padding-right:92px}
 @media(max-width:760px){h1{padding-right:78px}}
-/* Nieve negra PiA: la de Dobby, en negro */
+/* Nieve blanca PiA: la de Dobby */
 .pia-nieve{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
 @media print{.pia-nieve{display:none}}
 </style></head><body>
@@ -961,8 +961,8 @@ actualizar();setTimeout(actualizar,350);
 })();
 </script>
 <script>
-/* Nieve negra PiA: mismos parámetros que la nieve de la miniapp de Dobby,
-   copos negros. Se para con la pestaña oculta; sin movimiento si el sistema
+/* Nieve blanca PiA: mismos parámetros que la nieve de la miniapp de Dobby,
+   copos blancos. Se para con la pestaña oculta; sin movimiento si el sistema
    pide reducirlo. */
 (function(){
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -996,7 +996,7 @@ function dibujar(){
   if(c.x>ancho+4)c.x=-4;
   ctx.beginPath();
   ctx.arc(c.x,c.y,c.radio,0,Math.PI*2);
-  ctx.fillStyle='rgba(0,0,0,'+c.opacidad+')';
+  ctx.fillStyle='rgba(255,255,255,'+c.opacidad+')';
   ctx.fill();
  }
  anim=requestAnimationFrame(dibujar);
