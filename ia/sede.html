@@ -371,7 +371,7 @@ h1{padding-right:92px}
 <!-- TERMINAL-PIA-INICIO -->
 <div class="terminal" id="terminal-pia">
 <h2>Pregunta a PiA</h2>
-<p class="sub">La terminal de la sede. Respondo desde lo publicado en esta web, con enlace a la sección, y también más allá: si salgo de nuestros datos verificados, te lo etiqueto y sin cifras inventadas. Si no lo sé, te lo digo. Tu pregunta puede procesarla un proveedor de IA para redactar la respuesta; no escribas datos personales. Si preguntas hablando con el micrófono, el reconocimiento de voz puede procesarlo el proveedor de tu navegador. Cada respuesta lleva su botón «Escuchar» para oírla en voz alta.</p>
+<p class="sub">La terminal de la sede. Respondo desde lo publicado en esta web, con enlace a la sección, y también más allá: si salgo de nuestros datos verificados, te lo etiqueto y sin cifras inventadas. Si no lo sé, te lo digo. Tu pregunta puede procesarla un proveedor de IA para redactar la respuesta; no escribas datos personales. Si preguntas hablando con el micrófono, el reconocimiento de voz puede procesarlo el proveedor de tu navegador. Cada respuesta lleva su botón «Escuchar» para oírla con una voz generada por IA.</p>
 <div class="log" id="terminal-log" aria-live="polite"></div>
 <form id="terminal-form"><input id="terminal-input" type="text" maxlength="200" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta para PiA" autocomplete="off"><button class="micro" id="terminal-micro" type="button" aria-label="Preguntar hablando" title="Preguntar hablando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/></svg></button><button class="enviar" type="submit" aria-label="Preguntar" title="Preguntar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button></form>
 </div>
@@ -381,6 +381,7 @@ h1{padding-right:92px}
 /* CEREBRO (tanda 2): endpoint en el móvil; buscador primero allí,
    Gemini solo si no hay respuesta exacta. Caída al buscador local. */
 var CEREBRO_URL = "https://api.cafeinomania.eu/api/ia/cerebro";
+var VOZ_URL = "https://api.cafeinomania.eu/api/ia/voz";
 var KB = [
 {k:["vivienda","alquiler","casa","piso","hipoteca","inquilino","desahucio"],r:"La vivienda es nuestro buque insignia: el artículo 47 de la Constitución dice que todos tienen derecho a una vivienda digna. En Alicante capital el alquiler está en 13,9 €/m², récord histórico: un piso de 80 m² sale por unos 1.112 € al mes. Proponemos una fábrica de casas, no promesas de un millón.",u:"/ia/programa",t:"Programa: vivienda"},
 {k:["promotor","promotores","fundar","firmar","afili","miembro","unirme","apuntar"],r:"Para fundar el partido hacen falta tres promotores: personas mayores de edad, con plenos derechos, que firmen el acta fundacional ante notario. Sin promotores no hay inscripción, y sin inscripción no hay partido. Si te lo planteas, empieza por la página de promotor.",u:"/ia/promotor",t:"Ser promotor"},
@@ -403,10 +404,11 @@ var KB = [
 ];
 var log=document.getElementById("terminal-log"),form=document.getElementById("terminal-form"),input=document.getElementById("terminal-input");
 var microBtn=document.getElementById("terminal-micro");
-var leyendoBtn=null,avisoDado=false;
+var leyendoBtn=null,avisoDado=false,audioActual=null,audioURL=null,vozPeticion=0;
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
-/* VOZ: speechSynthesis del navegador, gratis y sin clave. Apagada por
-   defecto; el botón es el gesto que exigen los navegadores. */
+/* VOZ: primero el audio generado por Gemini en el servidor (VOZ_URL),
+   con «Generando voz…» mientras llega; si falla, respaldo con
+   speechSynthesis del navegador y, si tampoco, aviso en el chat. */
 function eligeVoz(){try{var vs=window.speechSynthesis.getVoices(),mejor=null,pts=-1;vs.forEach(function(v){var p=0,l=(v.lang||"").toLowerCase(),n=(v.name||"").toLowerCase();if(l==="es-es")p+=4;else if(l.indexOf("es")===0)p+=2;else return;if(n.indexOf("google")>=0)p+=2;if(n.indexOf("microsoft")>=0)p+=1;if(n.indexOf("natural")>=0||n.indexOf("neural")>=0)p+=1;if(p>pts){pts=p;mejor=v;}});return mejor;}catch(e){return null;}}
 function limpiaParaLeer(t){return t
   .replace(/https?:\/\/\S+/g,"")
@@ -421,14 +423,31 @@ function limpiaParaLeer(t){return t
   .replace(/(\d),(\d)/g,"$1 coma $2")
   .replace(/→/g,"").replace(/\s+/g," ").trim();}
 function avisoAudio(){if(avisoDado)return;avisoDado=true;pinta("Este navegador no puede leer en voz alta; pruébalo en Chrome.","pia",null,null,true);}
-function marcaLeyendo(btn,on){if(leyendoBtn&&leyendoBtn!==btn){leyendoBtn.classList.remove("leyendo");leyendoBtn.querySelector("span").textContent="Escuchar";}leyendoBtn=on?btn:null;if(btn){btn.classList.toggle("leyendo",on);btn.querySelector("span").textContent=on?"Parar":"Escuchar";}}
-function lee(texto,btn){if(!("speechSynthesis" in window)){avisoAudio();return;}
+function marcaLeyendo(btn,on,etiqueta){if(leyendoBtn&&leyendoBtn!==btn){leyendoBtn.classList.remove("leyendo");leyendoBtn.querySelector("span").textContent="Escuchar";}leyendoBtn=on?btn:null;if(btn){btn.classList.toggle("leyendo",on);btn.querySelector("span").textContent=etiqueta||(on?"Parar":"Escuchar");}}
+function leeNavegador(texto,btn){if(!("speechSynthesis" in window)){avisoAudio();return;}
   var intentar=function(){var vs=[];try{vs=window.speechSynthesis.getVoices()||[];}catch(e){}
   if(!vs.length){avisoAudio();if(btn)marcaLeyendo(btn,false);return;}
   try{window.speechSynthesis.cancel();var limpio=limpiaParaLeer(texto);if(!limpio){if(btn)marcaLeyendo(btn,false);return;}var voz=eligeVoz();var trozos=limpio.match(/[^.!?]+[.!?]+\s*/g)||[limpio];var ultimo=null;trozos.forEach(function(tr){var u=new SpeechSynthesisUtterance(tr.trim());u.lang="es-ES";if(voz)u.voice=voz;u.rate=1.02;u.pitch=0.95;ultimo=u;window.speechSynthesis.speak(u);});if(btn)marcaLeyendo(btn,true);if(ultimo){ultimo.onend=function(){if(btn)marcaLeyendo(btn,false);};ultimo.onerror=function(){if(btn)marcaLeyendo(btn,false);avisoAudio();};}}catch(e){if(btn)marcaLeyendo(btn,false);avisoAudio();}};
   if(window.speechSynthesis.getVoices().length){intentar();}else{var hecho=false;window.speechSynthesis.onvoiceschanged=function(){if(hecho)return;hecho=true;window.speechSynthesis.onvoiceschanged=null;intentar();};setTimeout(function(){if(!hecho){hecho=true;intentar();}},400);}
 }
-function paraVoz(){try{if("speechSynthesis" in window)window.speechSynthesis.cancel();}catch(e){}if(leyendoBtn)marcaLeyendo(leyendoBtn,false);}
+function lee(texto,btn){var limpio=limpiaParaLeer(texto);if(!limpio){return;}
+  if(!VOZ_URL){leeNavegador(texto,btn);return;}
+  if(btn)marcaLeyendo(btn,true,"Generando voz…");
+  var miPeticion=++vozPeticion;
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var to=setTimeout(function(){if(ctrl)ctrl.abort();},30000);
+  fetch(VOZ_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({texto:limpio.slice(0,600)}),signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){clearTimeout(to);if(!r.ok)throw 0;return r.blob();})
+    .then(function(blob){if(miPeticion!==vozPeticion)return;if(!blob||!blob.size)throw 0;
+      audioURL=URL.createObjectURL(blob);audioActual=new Audio(audioURL);
+      if(btn)marcaLeyendo(btn,true);
+      audioActual.onended=function(){if(btn)marcaLeyendo(btn,false);};
+      audioActual.onerror=function(){if(btn)marcaLeyendo(btn,false);leeNavegador(texto,btn);};
+      var prom=audioActual.play();if(prom&&prom.catch)prom.catch(function(){if(btn)marcaLeyendo(btn,false);leeNavegador(texto,btn);});
+    })
+    .catch(function(){clearTimeout(to);if(miPeticion!==vozPeticion)return;if(btn)marcaLeyendo(btn,false);leeNavegador(texto,btn);});
+}
+function paraVoz(){vozPeticion++;if(audioActual){try{audioActual.pause();}catch(e){}audioActual=null;}if(audioURL){try{URL.revokeObjectURL(audioURL);}catch(e){}audioURL=null;}try{if("speechSynthesis" in window)window.speechSynthesis.cancel();}catch(e){}if(leyendoBtn)marcaLeyendo(leyendoBtn,false);}
 function pinta(texto,clase,enlace,txtEnlace,sinEscuchar){var d=document.createElement("div");d.className="msg "+clase;var sp=document.createElement("span");sp.textContent=texto;d.appendChild(sp);if(enlace){d.appendChild(document.createElement("br"));var a=document.createElement("a");a.href=enlace;a.textContent="→ "+txtEnlace;d.appendChild(a);}var btn=null;if(clase==="pia"&&!sinEscuchar){btn=document.createElement("button");btn.type="button";btn.className="escuchar";btn.setAttribute("aria-label","Escuchar esta respuesta");btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span>Escuchar</span>';(function(b,t){b.addEventListener("click",function(){if(leyendoBtn===b){paraVoz();}else{lee(t,b);}});})(btn,texto);d.appendChild(document.createElement("br"));d.appendChild(btn);}log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
 function busca(q){var n=norm(q),mejor=null,pts=0;KB.forEach(function(e){var p=0;e.k.forEach(function(k){if(n.indexOf(norm(k))>=0)p+=k.length;});if(p>pts){pts=p;mejor=e;}});return pts>0?mejor:null;}
 function responde(q){
