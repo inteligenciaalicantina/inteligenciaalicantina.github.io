@@ -343,7 +343,7 @@ h1{padding-right:92px}
 <div class="sede-contador"><div class="cifra">0 €</div><div class="que-es">dietas por entrar</div></div>
 <div class="sede-contador"><div class="cifra">0 €</div><div class="que-es">cuentas del PiA</div></div>
 <div class="sede-contador"><div class="cifra">∞</div><div class="que-es">debates en la sede</div></div>
-<div class="sede-contador"><div class="cifra">24 h</div><div class="que-es">abierta, con siesta</div></div><div class="sede-contador"><div class="cifra">1</div><div class="que-es">siesta sagrada, 15:00–17:00</div></div>
+<div class="sede-contador"><div class="cifra">24 h</div><div class="que-es">abierta, con siesta</div></div><div class="sede-contador"><div class="cifra" id="sede-siestas">1</div><div class="que-es">siestas sagradas, 15:00–17:00</div></div>
 </div>
 
 <h2 class="sec">Qué es esto, sin humo</h2>
@@ -538,6 +538,11 @@ var DIALOGOS_NOCHE=[
  ['Transparencia','A estas horas la caja sigue a 0 €. La constancia es nuestra virtud.'],
  ['Atención','¿Tú tampoco duermes? Pregúntame lo que quieras. 100 % contesto.']
 ];
+/* siestas contadas desde la apertura de la sede, 21-12-2026: hoy 1, manana 2 */
+(function(){var el=document.getElementById('sede-siestas');if(!el)return;
+try{var hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
+var dias=Math.floor((Date.parse(hoy)-Date.parse('2026-12-21'))/86400000);
+el.textContent=String(Math.max(1,dias+1));}catch(e){}})();
 function horaAlicante(){
  try{
   var p=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
