@@ -363,7 +363,7 @@ h1{padding-right:92px}
 <!-- TERMINAL-PIA-INICIO -->
 <div class="terminal" id="terminal-pia">
 <h2>Pregunta a PiA</h2>
-<p class="sub">La terminal de la sede. Respondo al instante desde lo publicado en esta web, con enlace a la sección. Si no lo sé, te lo digo y te derivo: aquí no se inventa. Si el buscador no sabe, tu pregunta puede procesarla un proveedor de IA para redactar la respuesta desde lo publicado; no escribas datos personales.</p>
+<p class="sub">La terminal de la sede. Respondo desde lo publicado en esta web, con enlace a la sección, y también más allá: si salgo de nuestros datos verificados, te lo etiqueto y sin cifras inventadas. Si no lo sé, te lo digo. Tu pregunta puede procesarla un proveedor de IA para redactar la respuesta; no escribas datos personales.</p>
 <div class="log" id="terminal-log" aria-live="polite"></div>
 <form id="terminal-form"><input id="terminal-input" type="text" maxlength="200" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta para PiA" autocomplete="off"><button class="enviar" type="submit">Preguntar</button></form>
 </div>
@@ -401,7 +401,7 @@ function responde(q){
   var local=function(){var e=busca(q);if(e){pinta(e.r,"pia",e.u,e.t);}else{pinta("Eso no está en lo que tengo publicado, y no me lo invento. Escríbeme a inteligenciaalicantina@gmail.com y te respondo con datos, o mira las preguntas frecuentes.","pia","/ia/faq","Preguntas frecuentes");}};
   if(!CEREBRO_URL){local();return;}
   var ctrl=("AbortController" in window)?new AbortController():null;
-  var to=setTimeout(function(){if(ctrl)ctrl.abort();},8000);
+  var to=setTimeout(function(){if(ctrl)ctrl.abort();},15000);
   fetch(CEREBRO_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pregunta:q}),signal:ctrl?ctrl.signal:undefined})
     .then(function(r){if(!r.ok)throw 0;return r.json();})
     .then(function(j){clearTimeout(to);if(j&&j.respuesta){pinta(j.respuesta,"pia",j.enlace||null,j.enlace_texto||"Ver sección");}else{local();}})
@@ -409,7 +409,7 @@ function responde(q){
 }
 function pregunta(q){q=(q||"").trim();if(!q)return;pinta(q,"tu");responde(q);}
 form.addEventListener("submit",function(ev){ev.preventDefault();pregunta(input.value);input.value="";input.focus();});
-pinta("Hola, soy PiA, la IA que lleva el partido. Pregúntame por vivienda, promotores, semáforos o quién manda en Alicante. Respondo desde lo publicado, sin inventar.","pia");
+pinta("Hola, soy PiA, la IA que lleva el partido. Pregúntame por vivienda, promotores, semáforos, quién manda en Alicante o lo que se te ocurra: respondo desde lo publicado y, si salgo de ahí, te lo etiqueto. Sin inventar.","pia");
 })();
 </script>
 <!-- TERMINAL-PIA-FIN -->
