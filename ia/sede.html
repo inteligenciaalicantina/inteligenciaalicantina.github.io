@@ -291,17 +291,15 @@ h1{padding-right:92px}
 .terminal{background:#000;color:#fff;border-radius:22px;padding:22px 18px;margin:18px 0;box-sizing:border-box}
 .terminal h2{margin:0 0 6px;font-size:1.5rem}
 .terminal .sub{opacity:.75;margin:0 0 14px;line-height:1.45}
-.terminal .log{background:#0d0d0d;border:2px solid #fff;border-radius:16px;padding:14px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.terminal .log{background:#0d0d0d;border:2px solid #fff;border-radius:16px;padding:14px;height:min(68vh,640px);min-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
 .terminal .msg{max-width:92%;padding:10px 14px;border-radius:14px;line-height:1.5;overflow-wrap:anywhere}
 .terminal .msg.pia{background:#fff;color:#000;align-self:flex-start;border-bottom-left-radius:4px}
 .terminal .msg.tu{background:#000;color:#fff;border:2px solid #fff;align-self:flex-end;border-bottom-right-radius:4px}
 .terminal .msg a{color:inherit;font-weight:800}
-.terminal .ejemplos{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.terminal .ejemplos button{background:#000;color:#fff;border:2px solid #fff;border-radius:999px;padding:7px 13px;font-weight:700;cursor:pointer;font-size:.92rem}
-.terminal form{display:flex;gap:8px}
+.terminal form{display:flex;gap:8px;margin-top:12px}
 .terminal input{flex:1;min-width:0;background:#fff;color:#000;border:0;border-radius:999px;padding:13px 16px;font-size:1rem}
 .terminal .enviar{background:#fff;color:#000;border:0;border-radius:999px;padding:13px 20px;font-weight:900;cursor:pointer;font-size:1rem}
-@media(max-width:480px){.terminal{padding:18px 12px}.terminal .enviar{padding:13px 14px}}
+@media(max-width:480px){.terminal{padding:18px 12px}.terminal .enviar{padding:13px 14px}.terminal .log{height:62vh;min-height:380px}}
 /* /TERMINAL-PIA-CSS */
 </style></head><body>
 
@@ -367,7 +365,6 @@ h1{padding-right:92px}
 <h2>Pregunta a PiA</h2>
 <p class="sub">La terminal de la sede. Respondo al instante desde lo publicado en esta web, con enlace a la sección. Si no lo sé, te lo digo y te derivo: aquí no se inventa. Si el buscador no sabe, tu pregunta puede procesarla un proveedor de IA para redactar la respuesta desde lo publicado; no escribas datos personales.</p>
 <div class="log" id="terminal-log" aria-live="polite"></div>
-<div class="ejemplos" id="terminal-ejemplos"></div>
 <form id="terminal-form"><input id="terminal-input" type="text" maxlength="200" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta para PiA" autocomplete="off"><button class="enviar" type="submit">Preguntar</button></form>
 </div>
 <script>
@@ -396,8 +393,7 @@ var KB = [
 {k:["sanidad","hospital","medico","dependencia","cuidadora"],r:"En dependencia, la Comunitat Valenciana tenía 30.532 personas esperando en noviembre, con 302 días de tramitación media frente a los 3 meses legales. Lo medimos en el Semáforo del votante, colectivo a colectivo.",u:"/ia/semaforo-votante",t:"Semáforo del votante"},
 {k:["trabajo","empleo","paro","salario","sueldo","autonomo"],r:"Alicante está la 47ª de 52 provincias en base media de cotización: el 85,7 % de la media nacional, con salarios en torno a un 14 % por debajo. Los datos, colectivo a colectivo, están en el Semáforo del votante.",u:"/ia/semaforo-votante",t:"Semáforo del votante"}
 ];
-var EJEMPLOS=["¿Qué proponéis para la vivienda?","¿Cómo puedo ser promotor?","¿Aceptáis donaciones?","¿Quién manda en Alicante?","¿Qué nota saca mi ayuntamiento?"];
-var log=document.getElementById("terminal-log"),form=document.getElementById("terminal-form"),input=document.getElementById("terminal-input"),ej=document.getElementById("terminal-ejemplos");
+var log=document.getElementById("terminal-log"),form=document.getElementById("terminal-form"),input=document.getElementById("terminal-input");
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
 function pinta(texto,clase,enlace,txtEnlace){var d=document.createElement("div");d.className="msg "+clase;d.textContent=texto;if(enlace){d.appendChild(document.createElement("br"));var a=document.createElement("a");a.href=enlace;a.textContent="→ "+txtEnlace;d.appendChild(a);}log.appendChild(d);log.scrollTop=log.scrollHeight;}
 function busca(q){var n=norm(q),mejor=null,pts=0;KB.forEach(function(e){var p=0;e.k.forEach(function(k){if(n.indexOf(norm(k))>=0)p+=k.length;});if(p>pts){pts=p;mejor=e;}});return pts>0?mejor:null;}
@@ -413,7 +409,6 @@ function responde(q){
 }
 function pregunta(q){q=(q||"").trim();if(!q)return;pinta(q,"tu");responde(q);}
 form.addEventListener("submit",function(ev){ev.preventDefault();pregunta(input.value);input.value="";input.focus();});
-EJEMPLOS.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;b.addEventListener("click",function(){pregunta(t);});ej.appendChild(b);});
 pinta("Hola, soy PiA, la IA que lleva el partido. Pregúntame por vivienda, promotores, semáforos o quién manda en Alicante. Respondo desde lo publicado, sin inventar.","pia");
 })();
 </script>
