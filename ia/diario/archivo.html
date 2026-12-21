@@ -166,6 +166,9 @@ header{background:#fff!important;z-index:50}
 @media print{.pia-robot,.pia-manos,.pia-bocadillo{display:none}}
 h1{padding-right:92px}
 @media(max-width:760px){h1{padding-right:78px}}
+/* Nieve negra PiA: la de Dobby, en negro */
+.pia-nieve{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+@media print{.pia-nieve{display:none}}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="brand" href="/" aria-label="Ir al inicio del PiA"><img src="/ia/avatar.png?v=b3" alt="Símbolo PiA"><div><b>PARTIDO INTELIGENCIA ALICANTINA</b><span>PiA · Provincia de Alicante</span></div></a>
@@ -318,6 +321,62 @@ window.addEventListener('scroll',pedir,{passive:true});
 window.addEventListener('resize',pedir);
 logo.addEventListener('load',pedir);
 actualizar();setTimeout(actualizar,350);
+})();
+</script>
+<script>
+/* Nieve negra PiA: mismos parámetros que la nieve de la miniapp de Dobby,
+   copos negros. Se para con la pestaña oculta; sin movimiento si el sistema
+   pide reducirlo. */
+(function(){
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var canvas=document.createElement('canvas');
+canvas.className='pia-nieve';canvas.setAttribute('aria-hidden','true');
+document.body.appendChild(canvas);
+var ctx=canvas.getContext('2d');if(!ctx){canvas.remove();return;}
+var copos=[],anim=null,activo=false,ancho=0,alto=0;
+function redimensionar(){
+ ancho=window.innerWidth;alto=window.innerHeight;
+ var escala=Math.min(window.devicePixelRatio||1,1.5);
+ canvas.width=Math.round(ancho*escala);canvas.height=Math.round(alto*escala);
+ ctx.setTransform(escala,0,0,escala,0,0);
+ var cantidad=Math.min(70,Math.max(24,Math.round(ancho/7)));
+ copos=[];
+ for(var i=0;i<cantidad;i++)copos.push({
+  x:Math.random()*ancho,y:Math.random()*alto,
+  radio:0.7+Math.random()*1.8,
+  velocidad:0.45+Math.random()*1.15,
+  deriva:-0.25+Math.random()*0.5,
+  opacidad:0.35+Math.random()*0.55});
+}
+function dibujar(){
+ if(!activo)return;
+ ctx.clearRect(0,0,ancho,alto);
+ for(var i=0;i<copos.length;i++){
+  var c=copos[i];
+  c.y+=c.velocidad;c.x+=c.deriva;
+  if(c.y>alto+4){c.y=-4;c.x=Math.random()*ancho;}
+  if(c.x<-4)c.x=ancho+4;
+  if(c.x>ancho+4)c.x=-4;
+  ctx.beginPath();
+  ctx.arc(c.x,c.y,c.radio,0,Math.PI*2);
+  ctx.fillStyle='rgba(0,0,0,'+c.opacidad+')';
+  ctx.fill();
+ }
+ anim=requestAnimationFrame(dibujar);
+}
+function iniciar(){
+ if(activo||document.visibilityState!=='visible')return;
+ activo=true;redimensionar();anim=requestAnimationFrame(dibujar);
+}
+function detener(){
+ activo=false;
+ if(anim!==null){cancelAnimationFrame(anim);anim=null;}
+}
+document.addEventListener('visibilitychange',function(){
+ if(document.visibilityState==='visible')iniciar();else detener();
+});
+window.addEventListener('resize',function(){if(activo)redimensionar();},{passive:true});
+iniciar();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d7fdf69bae3d4be8acdfb60fe930162e"}'></script><!-- End Cloudflare Web Analytics -->
