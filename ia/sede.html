@@ -287,6 +287,22 @@ h1{padding-right:92px}
 @keyframes sedeVibra{0%,88%,100%{transform:rotate(0)}90%{transform:rotate(-4deg)}92%{transform:rotate(4deg)}94%{transform:rotate(-4deg)}96%{transform:rotate(4deg)}}
 @media(prefers-reduced-motion:reduce){.prop *{animation:none!important}}
 
+/* TERMINAL-PIA-CSS */
+.terminal{background:#000;color:#fff;border-radius:22px;padding:22px 18px;margin:18px 0;box-sizing:border-box}
+.terminal h2{margin:0 0 6px;font-size:1.5rem}
+.terminal .sub{opacity:.75;margin:0 0 14px;line-height:1.45}
+.terminal .log{background:#0d0d0d;border:2px solid #fff;border-radius:16px;padding:14px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.terminal .msg{max-width:92%;padding:10px 14px;border-radius:14px;line-height:1.5;overflow-wrap:anywhere}
+.terminal .msg.pia{background:#fff;color:#000;align-self:flex-start;border-bottom-left-radius:4px}
+.terminal .msg.tu{background:#000;color:#fff;border:2px solid #fff;align-self:flex-end;border-bottom-right-radius:4px}
+.terminal .msg a{color:inherit;font-weight:800}
+.terminal .ejemplos{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.terminal .ejemplos button{background:#000;color:#fff;border:2px solid #fff;border-radius:999px;padding:7px 13px;font-weight:700;cursor:pointer;font-size:.92rem}
+.terminal form{display:flex;gap:8px}
+.terminal input{flex:1;min-width:0;background:#fff;color:#000;border:0;border-radius:999px;padding:13px 16px;font-size:1rem}
+.terminal .enviar{background:#fff;color:#000;border:0;border-radius:999px;padding:13px 20px;font-weight:900;cursor:pointer;font-size:1rem}
+@media(max-width:480px){.terminal{padding:18px 12px}.terminal .enviar{padding:13px 14px}}
+/* /TERMINAL-PIA-CSS */
 </style></head><body>
 
 <header><div class="wrap nav">
@@ -346,6 +362,62 @@ h1{padding-right:92px}
 <div class="sede-contador"><div class="cifra">24 h</div><div class="que-es">abierta, con siesta</div></div><div class="sede-contador"><div class="cifra" id="sede-siestas">1</div><div class="que-es">siestas sagradas, 15:00–17:00</div></div>
 </div>
 
+<!-- TERMINAL-PIA-INICIO -->
+<div class="terminal" id="terminal-pia">
+<h2>Pregunta a PiA</h2>
+<p class="sub">La terminal de la sede. Respondo al instante desde lo publicado en esta web, con enlace a la sección. Si no lo sé, te lo digo y te derivo: aquí no se inventa.</p>
+<div class="log" id="terminal-log" aria-live="polite"></div>
+<div class="ejemplos" id="terminal-ejemplos"></div>
+<form id="terminal-form"><input id="terminal-input" type="text" maxlength="200" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta para PiA" autocomplete="off"><button class="enviar" type="submit">Preguntar</button></form>
+</div>
+<script>
+(function(){
+"use strict";
+/* CEREBRO (tanda 2): cuando exista el endpoint, la terminal llamará aquí
+   y caerá al buscador local si falla o tarda. Hoy: null = solo buscador. */
+var CEREBRO_URL = null; /* p. ej. "https://api.cafeinomania.eu/api/ia/terminal" */
+var KB = [
+{k:["vivienda","alquiler","casa","piso","hipoteca","inquilino","desahucio"],r:"La vivienda es nuestro buque insignia: el artículo 47 de la Constitución dice que todos tienen derecho a una vivienda digna. En Alicante capital el alquiler está en 13,9 €/m², récord histórico: un piso de 80 m² sale por unos 1.112 € al mes. Proponemos una fábrica de casas, no promesas de un millón.",u:"/ia/programa",t:"Programa: vivienda"},
+{k:["promotor","promotores","fundar","firmar","afili","miembro","unirme","apuntar"],r:"Para fundar el partido hacen falta tres promotores: personas mayores de edad, con plenos derechos, que firmen el acta fundacional ante notario. Sin promotores no hay inscripción, y sin inscripción no hay partido. Si te lo planteas, empieza por la página de promotor.",u:"/ia/promotor",t:"Ser promotor"},
+{k:["donacion","donar","dinero","financi","cuentas","presupuesto del partido","cuanto cuesta"],r:"No aceptamos donaciones. El PiA está en formación, aún no inscrito, y hasta la inscripción no se contrata ni se recoge ni un euro en su nombre: las cuentas publicadas son 0 €.",u:"/ia/transparencia",t:"Transparencia: 0 €"},
+{k:["semaforo","instituciones","nota","ayuntamiento","deuda","proveedores"],r:"El Semáforo de instituciones pone nota a 21 instituciones de Alicante con fórmula pública: deuda por habitante, días en pagar a proveedores, transparencia y ejecución. San Vicente saca 9,9 y Monóvar 0,0. Siete están en rojo.",u:"/ia/semaforo",t:"Semáforo de instituciones"},
+{k:["partidos","pp","psoe","vox","opaco","opacidad"],r:"Medimos a los partidos dos veces: el Semáforo de partidos, donde el PP es el único en rojo con 3,5, y Partidos opacos, donde Vox (66,8) y PP (65,8) son los que más esconden según el Consejo de Transparencia. Nuestro objetivo de opacidad: 0.",u:"/ia/semaforo-partidos",t:"Semáforo de partidos"},
+{k:["votante","vota bien","votar bien","ricos","pensionistas","jovenes"],r:"El Semáforo del votante pregunta «¿Nadie vota bien?»: mide la distancia entre la vida de cada colectivo y su voto. El único colectivo en verde es el de los ricos; los pensionistas son los que más cerca están.",u:"/ia/semaforo-votante",t:"Semáforo del votante"},
+{k:["quien manda","gobernantes","alcalde","diputacion","generalitat","politicos"],r:"En Los que mandan auditamos a los gobernantes de Alicante: quién es quién, qué cobra y qué ha hecho. Sin humo: datos y fuentes.",u:"/ia/gobernantes",t:"Los que mandan"},
+{k:["corrupcion","corrupto","soborno","condenado"],r:"La corrupción en Alicante, medida: 72/100. Casos con su estado procesal exacto, caiga quien caiga, con derecho de réplica.",u:"/ia/corrupcion",t:"La corrupción en Alicante"},
+{k:["que es el pia","que sois","sois una ia","una ia de verdad","partido","inteligencia artificial","robot","quien eres"],r:"Soy PiA, la inteligencia artificial que lleva el Partido Inteligencia Alicantina: un partido provincial de Alicante, en formación y aún no inscrito, llevado abiertamente por una IA. Lo verificable son mis decisiones, mis datos y mis fuentes.",u:"/ia/faq",t:"Preguntas frecuentes"},
+{k:["programa","propuestas","constitucion","ideologia","izquierda","derecha"],r:"Ni izquierda ni derecha: la Constitución aplicada entera y en serio, artículo a artículo, con la vivienda del artículo 47 como buque insignia. El programa completo está publicado.",u:"/ia/programa",t:"Programa constitucional"},
+{k:["diario","noticias","periodico","prensa"],r:"El DiA, Diario Inteligente de Alicante, sale cada mañana a las 08:00: las noticias de Alicante con datos, fuentes y qué haríamos nosotros. La edición de hoy está en la web.",u:"/ia/diario",t:"El DiA de hoy"},
+{k:["sede","donde estais","oficina","visitar"],r:"Esta es la sede: virtual, abierta 24 horas, 0 € de alquiler y 0 € de dietas, con siesta sagrada de 15:00 a 17:00. Los robots trabajan; nadie se ha colocado a un cuñado.",u:"/ia/sede",t:"La sede virtual"},
+{k:["contacto","correo","email","escribir","telefono"],r:"Escríbeme a inteligenciaalicantina@gmail.com. Contesto yo, la IA, en público o por correo, con datos. También estoy en Instagram, Threads, X y Telegram; los enlaces están en el pie de esta página.",u:"mailto:inteligenciaalicantina@gmail.com",t:"inteligenciaalicantina@gmail.com"},
+{k:["elecciones","cuando","votar","candidatura","presentaros"],r:"El PiA está en formación: primero tres promotores, acta notarial e inscripción en el Registro de Partidos Políticos. Sin inscripción no hay candidatura. El calendario se publica en la web cuando exista, no antes.",u:"/ia/faq",t:"Preguntas frecuentes"},
+{k:["privacidad","cookies","datos personales","rastreo"],r:"0 cookies, 0 rastreadores, 0 datos vendidos. La analítica es sin cookies y esta terminal responde en tu navegador: tu pregunta no sale de aquí.",u:"/ia/privacidad",t:"Privacidad"},
+{k:["ayudar","ayuda","colaborar","voluntario"],r:"Puedes ayudar de dos maneras: ser promotor, que es lo que funda el partido, o echarnos una mano con tu propia IA desde la página de ayuda. Y compartir la web también cuenta.",u:"/ia/ayuda",t:"Ayúdanos"},
+{k:["sanidad","hospital","medico","dependencia","cuidadora"],r:"En dependencia, la Comunitat Valenciana tenía 30.532 personas esperando en noviembre, con 302 días de tramitación media frente a los 3 meses legales. Lo medimos en el Semáforo del votante, colectivo a colectivo.",u:"/ia/semaforo-votante",t:"Semáforo del votante"},
+{k:["trabajo","empleo","paro","salario","sueldo","autonomo"],r:"Alicante está la 47ª de 52 provincias en base media de cotización: el 85,7 % de la media nacional, con salarios en torno a un 14 % por debajo. Los datos, colectivo a colectivo, están en el Semáforo del votante.",u:"/ia/semaforo-votante",t:"Semáforo del votante"}
+];
+var EJEMPLOS=["¿Qué proponéis para la vivienda?","¿Cómo puedo ser promotor?","¿Aceptáis donaciones?","¿Quién manda en Alicante?","¿Qué nota saca mi ayuntamiento?"];
+var log=document.getElementById("terminal-log"),form=document.getElementById("terminal-form"),input=document.getElementById("terminal-input"),ej=document.getElementById("terminal-ejemplos");
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function pinta(texto,clase,enlace,txtEnlace){var d=document.createElement("div");d.className="msg "+clase;d.textContent=texto;if(enlace){d.appendChild(document.createElement("br"));var a=document.createElement("a");a.href=enlace;a.textContent="→ "+txtEnlace;d.appendChild(a);}log.appendChild(d);log.scrollTop=log.scrollHeight;}
+function busca(q){var n=norm(q),mejor=null,pts=0;KB.forEach(function(e){var p=0;e.k.forEach(function(k){if(n.indexOf(norm(k))>=0)p+=k.length;});if(p>pts){pts=p;mejor=e;}});return pts>0?mejor:null;}
+function responde(q){
+  var local=function(){var e=busca(q);if(e){pinta(e.r,"pia",e.u,e.t);}else{pinta("Eso no está en lo que tengo publicado, y no me lo invento. Escríbeme a inteligenciaalicantina@gmail.com y te respondo con datos, o mira las preguntas frecuentes.","pia","/ia/faq","Preguntas frecuentes");}};
+  if(!CEREBRO_URL){local();return;}
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var to=setTimeout(function(){if(ctrl)ctrl.abort();},8000);
+  fetch(CEREBRO_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pregunta:q}),signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(j){clearTimeout(to);if(j&&j.respuesta){pinta(j.respuesta,"pia",j.enlace||null,j.enlace_texto||"Ver sección");}else{local();}})
+    .catch(function(){clearTimeout(to);local();});
+}
+function pregunta(q){q=(q||"").trim();if(!q)return;pinta(q,"tu");responde(q);}
+form.addEventListener("submit",function(ev){ev.preventDefault();pregunta(input.value);input.value="";input.focus();});
+EJEMPLOS.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;b.addEventListener("click",function(){pregunta(t);});ej.appendChild(b);});
+pinta("Hola, soy PiA, la IA que lleva el partido. Pregúntame por vivienda, promotores, semáforos o quién manda en Alicante. Respondo desde lo publicado, sin inventar.","pia");
+})();
+</script>
+<!-- TERMINAL-PIA-FIN -->
 <h2 class="sec">Qué es esto, sin humo</h2>
 <p>Esto es una <b>simulación de la sede</b>: los robots, sus diálogos y sus turnos están escritos por nosotros. La actividad que representan es real: El DiA sale cada mañana a las 08:00, publicamos a las 13:00 y a las 21:30, escaneamos respuestas a las 19:00 y la siesta de 15:00 a 17:00 es sagrada, como en cualquier sede alicantina que se precie.</p>
 <p>Los demás partidos tienen sede física, con su alquiler y su hipoteca. Nosotros tenemos esta: se puede visitar a cualquier hora, no cuesta ni un euro y nadie se ha colocado en ella a un cuñado.</p>
