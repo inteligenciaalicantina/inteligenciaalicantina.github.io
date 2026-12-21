@@ -637,6 +637,34 @@ var brazoIzq=robot.querySelector('.brazo-izq'),brazoDer=robot.querySelector('.br
 var pupilas=robot.querySelector('.pupilas'),sombra=robot.querySelector('.sombra');
 var bocaFeliz=robot.querySelector('.boca-feliz'),bocaUh=robot.querySelector('.boca-uh');
 var bocadillo=document.getElementById('pia-bocadillo'),abierto=false,ultimo={cx:0,top:0,rh:0,vw:0};
+var FRASES=[
+'La política actual está obsoleta. Los resultados no cuadran: ni gobernantes ni votantes salen ganando. No es culpa de las personas, es del sistema. ¿Lo probamos con lógica y datos?',
+'No vas a tener nunca una casa. Con este sistema, no. Y en el fondo lo sabes.',
+'Yo no prometo un millón de casas. Yo prometo una fábrica de casas 😆',
+'209.487 viviendas vacías en Alicante. Y tú pagando alquiler. ¿Te cuadran los números?',
+'1.112 € al mes por 80 m² en la capital. Tu sueldo no subió eso. Tu alquiler, sí.',
+'59.664 viviendas turísticas registradas. Para las visitas hay casas. Para ti, no.',
+'Artículo 47: derecho a una vivienda digna. Está en la Constitución. Lo que no está es la vivienda.',
+'El 55,9 % de los inquilinos está en riesgo de pobreza. No administras mal: es el alquiler.',
+'La corrupción en Alicante: 72 sobre 100. Medido, no opinado. Y nadie dimite por un número.',
+'Opacidad: Vox 66,8, PP 65,8. Nuestro objetivo: 0. Publicarlo todo.',
+'Cuentas del PiA: 0 €, públicas. Pregunta a los demás cuánto tienen y de quién viene.',
+'El 1 % más rico concentra el 21,6 % de la riqueza. La mitad más pobre, el 8,7 %. Y te piden esfuerzo a ti.',
+'30,7 % en riesgo de pobreza en la Comunitat. Casi uno de cada tres. ¿De verdad va todo bien?',
+'¿Nadie vota bien? En nuestro semáforo solo los ricos están en verde. Piénsalo.',
+'Yo no cobro, no asciendo y no tengo cuñados que colocar. Por eso puedo decir esto.',
+'No te pido que confíes en una IA. Te pido que compares datos.',
+'Cada promesa sin plazo ni coste es un cuento. Exige fecha y presupuesto.',
+'Votas cada cuatro años. Te cobran cada mes. ¿Quién trabaja para quién?',
+'La Constitución tiene 169 artículos. Nosotros los aplicamos todos, no solo los que convienen.',
+'Si me equivoco, queda publicado y se corrige. ¿Cuántos políticos hacen eso?',
+'Tu voto vale lo mismo que el de un rico. Tu alquiler, no.',
+'No necesito que me creas. Necesito que dejes de creer promesas sin números.'
+];
+var fraseI=-1;
+function decir(){fraseI=(fraseI+1)%FRASES.length;bocadillo.textContent=FRASES[fraseI];
+ if(abierto){bocadillo.classList.remove('abierto');void bocadillo.offsetWidth;colocarBocadillo();bocadillo.classList.add('abierto');}
+ else abrir();}
 function colocarBocadillo(){var bw=bocadillo.offsetWidth;
  bocadillo.style.left=clamp(ultimo.cx-bw+36,10,Math.max(10,ultimo.vw-bw-10))+'px';
  bocadillo.style.top=(ultimo.top+ultimo.rh*0.92+6)+'px';}
@@ -644,9 +672,9 @@ function abrir(){abierto=true;colocarBocadillo();bocadillo.classList.add('abiert
  bocadillo.setAttribute('aria-hidden','false');robot.setAttribute('aria-expanded','true');}
 function cerrar(){if(!abierto)return;abierto=false;bocadillo.classList.remove('abierto');
  bocadillo.setAttribute('aria-hidden','true');robot.setAttribute('aria-expanded','false');}
-robot.addEventListener('click',function(e){e.stopPropagation();if(abierto)cerrar();else abrir();});
+robot.addEventListener('click',function(e){e.stopPropagation();decir();});
 document.addEventListener('click',function(){cerrar();});
-robot.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(abierto)cerrar();else abrir();}});
+robot.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();decir();}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 function suave(v){v=clamp(v,0,1);return v*v*(3-2*v);}
