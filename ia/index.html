@@ -631,8 +631,8 @@ show(0);restart();
    Quedan las manos enganchadas. Al volver arriba, todo al revés. */
 (function(){
 var robot=document.getElementById('pia-robot'),manos=document.getElementById('pia-manos');
-var logo=document.querySelector('.hero img.logo'),cabecera=document.querySelector('header');
-if(!robot||!manos||!logo||!cabecera)return;
+var logo=document.querySelector('.hero img.logo,.hero img[src*="logo"],img.logo'),cabecera=document.querySelector('header'),titulo=document.querySelector('h1');
+if(!robot||!manos||(!logo&&!titulo))return;
 var brazoIzq=robot.querySelector('.brazo-izq'),brazoDer=robot.querySelector('.brazo-der');
 var pupilas=robot.querySelector('.pupilas'),sombra=robot.querySelector('.sombra');
 var bocaFeliz=robot.querySelector('.boca-feliz'),bocaUh=robot.querySelector('.boca-uh');
@@ -683,15 +683,17 @@ var pendiente=false;
 function actualizar(){
  pendiente=false;
  var vw=window.innerWidth;
- var lr=logo.getBoundingClientRect(),hb=cabecera.getBoundingClientRect().bottom;
+ var hb=cabecera?cabecera.getBoundingClientRect().bottom:4;
  var rw=vw<=760?96:118,rh=rw*118/140;
  robot.style.width=rw+'px';robot.style.height=rh+'px';
- var cx=clamp(lr.right-rw*0.30,rw*0.55,vw-rw*0.42);
+ var s=window.scrollY||0;
+ var cx,top0;
+ if(logo){var lr=logo.getBoundingClientRect();cx=clamp(lr.right-rw*0.30,rw*0.55,vw-rw*0.42);top0=lr.top+s-rh*0.16;}
+ else{var hr=titulo.getBoundingClientRect();cx=clamp(hr.right-50,70,vw-56);top0=hr.top+s-rh*0.22;}
  /* p: 0 flotando junto al logo, 1 cabeza ya tras la cabecera.
     La cabeza se resiste: al principio casi no sube (flota mientras la
     página se mueve) y al final se escapa hacia arriba de golpe. */
- var s=window.scrollY||0;
- var top0=lr.top+s-rh*0.16;
+
  var recorrido=Math.max(60,(top0+rh)-hb);
  var p=clamp(s/(recorrido*2.2),0,1);
  var top=top0+((hb-rh)-top0)*(p*p);
