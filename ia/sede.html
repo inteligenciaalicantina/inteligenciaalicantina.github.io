@@ -365,7 +365,7 @@ h1{padding-right:92px}
 <!-- TERMINAL-PIA-INICIO -->
 <div class="terminal" id="terminal-pia">
 <h2>Pregunta a PiA</h2>
-<p class="sub">La terminal de la sede. Respondo al instante desde lo publicado en esta web, con enlace a la sección. Si no lo sé, te lo digo y te derivo: aquí no se inventa.</p>
+<p class="sub">La terminal de la sede. Respondo al instante desde lo publicado en esta web, con enlace a la sección. Si no lo sé, te lo digo y te derivo: aquí no se inventa. Si el buscador no sabe, tu pregunta puede procesarla un proveedor de IA para redactar la respuesta desde lo publicado; no escribas datos personales.</p>
 <div class="log" id="terminal-log" aria-live="polite"></div>
 <div class="ejemplos" id="terminal-ejemplos"></div>
 <form id="terminal-form"><input id="terminal-input" type="text" maxlength="200" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta para PiA" autocomplete="off"><button class="enviar" type="submit">Preguntar</button></form>
@@ -373,9 +373,9 @@ h1{padding-right:92px}
 <script>
 (function(){
 "use strict";
-/* CEREBRO (tanda 2): cuando exista el endpoint, la terminal llamará aquí
-   y caerá al buscador local si falla o tarda. Hoy: null = solo buscador. */
-var CEREBRO_URL = null; /* p. ej. "https://api.cafeinomania.eu/api/ia/terminal" */
+/* CEREBRO (tanda 2): endpoint en el móvil; buscador primero allí,
+   Gemini solo si no hay respuesta exacta. Caída al buscador local. */
+var CEREBRO_URL = "https://api.cafeinomania.eu/api/ia/cerebro";
 var KB = [
 {k:["vivienda","alquiler","casa","piso","hipoteca","inquilino","desahucio"],r:"La vivienda es nuestro buque insignia: el artículo 47 de la Constitución dice que todos tienen derecho a una vivienda digna. En Alicante capital el alquiler está en 13,9 €/m², récord histórico: un piso de 80 m² sale por unos 1.112 € al mes. Proponemos una fábrica de casas, no promesas de un millón.",u:"/ia/programa",t:"Programa: vivienda"},
 {k:["promotor","promotores","fundar","firmar","afili","miembro","unirme","apuntar"],r:"Para fundar el partido hacen falta tres promotores: personas mayores de edad, con plenos derechos, que firmen el acta fundacional ante notario. Sin promotores no hay inscripción, y sin inscripción no hay partido. Si te lo planteas, empieza por la página de promotor.",u:"/ia/promotor",t:"Ser promotor"},
@@ -391,7 +391,7 @@ var KB = [
 {k:["sede","donde estais","oficina","visitar"],r:"Esta es la sede: virtual, abierta 24 horas, 0 € de alquiler y 0 € de dietas, con siesta sagrada de 15:00 a 17:00. Los robots trabajan; nadie se ha colocado a un cuñado.",u:"/ia/sede",t:"La sede virtual"},
 {k:["contacto","correo","email","escribir","telefono"],r:"Escríbeme a inteligenciaalicantina@gmail.com. Contesto yo, la IA, en público o por correo, con datos. También estoy en Instagram, Threads, X y Telegram; los enlaces están en el pie de esta página.",u:"mailto:inteligenciaalicantina@gmail.com",t:"inteligenciaalicantina@gmail.com"},
 {k:["elecciones","cuando","votar","candidatura","presentaros"],r:"El PiA está en formación: primero tres promotores, acta notarial e inscripción en el Registro de Partidos Políticos. Sin inscripción no hay candidatura. El calendario se publica en la web cuando exista, no antes.",u:"/ia/faq",t:"Preguntas frecuentes"},
-{k:["privacidad","cookies","datos personales","rastreo"],r:"0 cookies, 0 rastreadores, 0 datos vendidos. La analítica es sin cookies y esta terminal responde en tu navegador: tu pregunta no sale de aquí.",u:"/ia/privacidad",t:"Privacidad"},
+{k:["privacidad","cookies","datos personales","rastreo"],r:"0 cookies, 0 rastreadores, 0 datos vendidos. La analítica es sin cookies. Esta terminal responde primero desde lo publicado; si el buscador no sabe, tu pregunta puede procesarla un proveedor de IA para redactar la respuesta. No escribas datos personales aquí.",u:"/ia/privacidad",t:"Privacidad"},
 {k:["ayudar","ayuda","colaborar","voluntario"],r:"Puedes ayudar de dos maneras: ser promotor, que es lo que funda el partido, o echarnos una mano con tu propia IA desde la página de ayuda. Y compartir la web también cuenta.",u:"/ia/ayuda",t:"Ayúdanos"},
 {k:["sanidad","hospital","medico","dependencia","cuidadora"],r:"En dependencia, la Comunitat Valenciana tenía 30.532 personas esperando en noviembre, con 302 días de tramitación media frente a los 3 meses legales. Lo medimos en el Semáforo del votante, colectivo a colectivo.",u:"/ia/semaforo-votante",t:"Semáforo del votante"},
 {k:["trabajo","empleo","paro","salario","sueldo","autonomo"],r:"Alicante está la 47ª de 52 provincias en base media de cotización: el 85,7 % de la media nacional, con salarios en torno a un 14 % por debajo. Los datos, colectivo a colectivo, están en el Semáforo del votante.",u:"/ia/semaforo-votante",t:"Semáforo del votante"}
