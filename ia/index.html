@@ -232,7 +232,13 @@ header{background:#fff!important;z-index:50}
 
 /* La IA flotante: cabeza junto al logo que al hacer scroll se agarra al marco de arriba */
 .pia-robot{position:fixed;left:0;top:0;z-index:40;pointer-events:none;opacity:0;will-change:transform;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}
-.pia-robot svg{width:100%;height:100%;display:block;overflow:visible}
+.pia-robot svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+.pia-robot .hit{pointer-events:all;cursor:pointer}
+.pia-robot.oculto .hit{pointer-events:none}
+.pia-robot:focus-visible{outline:3px solid #000;outline-offset:4px}
+.pia-bocadillo{position:fixed;left:0;top:0;z-index:70;width:min(280px,78vw);background:#fff;color:#000;border:3px solid #000;border-radius:16px;padding:16px 18px;font-weight:750;font-size:1.02rem;line-height:1.45;opacity:0;pointer-events:none;transform:scale(.8);transform-origin:85% 0;transition:opacity .18s ease,transform .18s cubic-bezier(.34,1.56,.64,1);box-shadow:6px 6px 0 #000}
+.pia-bocadillo.abierto{opacity:1;transform:scale(1);pointer-events:auto}
+.pia-bocadillo::after{content:"";position:absolute;top:-11px;right:34px;width:16px;height:16px;background:#fff;border-left:3px solid #000;border-top:3px solid #000;transform:rotate(45deg)}
 .pia-robot .flota{animation:piaFlota 3.4s ease-in-out infinite}
 .pia-robot.subiendo .flota{animation:none}
 @keyframes piaFlota{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-8px) rotate(1.6deg)}}
@@ -247,8 +253,8 @@ header{background:#fff!important;z-index:50}
 .pia-manos.agarradas .mano.der{animation-name:piaTironDer}
 @keyframes piaTiron{0%,72%,100%{transform:translateY(0)}80%{transform:translateY(3.5px) rotate(-2deg)}88%{transform:translateY(-1px)}}
 @keyframes piaTironDer{0%,72%,100%{transform:scaleX(-1) translateY(0)}80%{transform:scaleX(-1) translateY(3.5px) rotate(-2deg)}88%{transform:scaleX(-1) translateY(-1px)}}
-@media(prefers-reduced-motion:reduce){.pia-robot .flota,.pia-robot .ojos,.pia-manos.agarradas .mano{animation:none}}
-@media print{.pia-robot,.pia-manos{display:none}}
+@media(prefers-reduced-motion:reduce){.pia-robot .flota,.pia-robot .ojos,.pia-manos.agarradas .mano{animation:none}.pia-bocadillo{transition:none}}
+@media print{.pia-robot,.pia-manos,.pia-bocadillo{display:none}}
 </style>
 </head>
 <body>
@@ -257,7 +263,7 @@ header{background:#fff!important;z-index:50}
 <nav><a href="/">Inicio</a><a href="/ia/diario">Diario</a><a href="/ia/programa">Programa</a><a href="/ia#datos">Datos</a><a href="/ia#como">Cómo funciona</a><a href="/ia#manifiesto">Manifiesto</a><a class="social-ico" href="https://www.instagram.com/inteligenciaalicantina/" target="_blank" rel="noopener" aria-label="Instagram del PiA"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg></a><a class="social-ico" href="https://www.threads.com/@inteligenciaalicantina" target="_blank" rel="noopener" aria-label="Threads del PiA"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21.4a9.4 9.4 0 1 1 9.4-9.4c0 3.4-2 5.4-4.6 5.4-2 0-3.4-1.4-3.5-3.4V8.5"/><circle cx="9.8" cy="12" r="3.5"/></svg></a><a class="social-ico" href="https://t.me/InteligenciaAlicantina" target="_blank" rel="noopener" aria-label="Telegram del PiA"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></a><a class="social-ico" href="https://x.com/PiAlicante" target="_blank" rel="noopener" aria-label="X del PiA"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2zm-1.1 18h1.7L7.6 3.9H5.7L17.8 20z"/></svg></a><a class="btn" href="/ia#promotores">Ser promotor</a></nav>
 </div></header>
 
-<div class="pia-robot" id="pia-robot" aria-hidden="true"><div class="flota"><svg viewBox="0 0 140 118" aria-hidden="true">
+<div class="pia-robot" id="pia-robot" role="button" tabindex="0" aria-label="La IA tiene algo que decir" aria-expanded="false"><div class="flota"><svg viewBox="0 0 140 118" aria-hidden="true">
 <ellipse class="sombra" cx="70" cy="110" rx="24" ry="4.5" fill="#000" opacity=".14"/>
 <g class="brazo brazo-izq" opacity="0"><path d="M38 78 C18 70 12 48 16 28" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/><circle cx="17" cy="52" r="6" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="16" cy="24" r="9.5" fill="#fff" stroke="#000" stroke-width="3.5"/><path d="M11 19 v7 M16 17 v8 M21 19 v7" stroke="#000" stroke-width="2.6" stroke-linecap="round"/></g>
 <g class="brazo brazo-der" opacity="0"><path d="M102 78 C122 70 128 48 124 28" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/><circle cx="123" cy="52" r="6" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="124" cy="24" r="9.5" fill="#fff" stroke="#000" stroke-width="3.5"/><path d="M119 19 v7 M124 17 v8 M129 19 v7" stroke="#000" stroke-width="2.6" stroke-linecap="round"/></g>
@@ -272,11 +278,14 @@ header{background:#fff!important;z-index:50}
 <path class="boca-feliz" d="M62 73 Q70 79 78 73" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
 <circle class="boca-uh" cx="70" cy="75" r="3.6" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
 <circle cx="61" cy="89" r="1.8" fill="#000"/><circle cx="70" cy="89" r="1.8" fill="#000"/><circle cx="79" cy="89" r="1.8" fill="#000"/>
+<rect class="hit" x="18" y="0" width="104" height="100" fill="transparent"/>
 </svg></div></div>
 <div class="pia-manos" id="pia-manos" aria-hidden="true">
 <div class="mano izq"><svg viewBox="0 0 38 32" aria-hidden="true"><g fill="#fff" stroke="#000" stroke-width="3"><rect x="2" y="2" width="7.5" height="27" rx="3.75"/><rect x="11" y="1" width="7.5" height="29" rx="3.75"/><rect x="20" y="1" width="7.5" height="29" rx="3.75"/><rect x="29" y="3" width="7.5" height="25" rx="3.75"/></g><path d="M3 11 h6 M12 11 h6 M21 11 h6 M30 11 h6" stroke="#000" stroke-width="2.2" stroke-linecap="round"/><path d="M4 24 q1.8 2 3.6 0 M13 26 q1.8 2 3.6 0 M22 26 q1.8 2 3.6 0 M31 23 q1.8 2 3.6 0" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg></div>
 <div class="mano der"><svg viewBox="0 0 38 32" aria-hidden="true"><g fill="#fff" stroke="#000" stroke-width="3"><rect x="2" y="2" width="7.5" height="27" rx="3.75"/><rect x="11" y="1" width="7.5" height="29" rx="3.75"/><rect x="20" y="1" width="7.5" height="29" rx="3.75"/><rect x="29" y="3" width="7.5" height="25" rx="3.75"/></g><path d="M3 11 h6 M12 11 h6 M21 11 h6 M30 11 h6" stroke="#000" stroke-width="2.2" stroke-linecap="round"/><path d="M4 24 q1.8 2 3.6 0 M13 26 q1.8 2 3.6 0 M22 26 q1.8 2 3.6 0 M31 23 q1.8 2 3.6 0" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg></div>
 </div>
+
+<div class="pia-bocadillo" id="pia-bocadillo" role="status" aria-hidden="true">La política actual está obsoleta. Los resultados no cuadran: ni gobernantes ni votantes salen ganando. No es culpa de las personas, es del sistema. ¿Lo probamos con lógica y datos?</div>
 
 <main>
 <div class="hero"><div class="wrap">
@@ -627,6 +636,18 @@ if(!robot||!manos||!logo||!cabecera)return;
 var brazoIzq=robot.querySelector('.brazo-izq'),brazoDer=robot.querySelector('.brazo-der');
 var pupilas=robot.querySelector('.pupilas'),sombra=robot.querySelector('.sombra');
 var bocaFeliz=robot.querySelector('.boca-feliz'),bocaUh=robot.querySelector('.boca-uh');
+var bocadillo=document.getElementById('pia-bocadillo'),abierto=false,ultimo={cx:0,top:0,rh:0,vw:0};
+function colocarBocadillo(){var bw=bocadillo.offsetWidth;
+ bocadillo.style.left=clamp(ultimo.cx-bw+36,10,Math.max(10,ultimo.vw-bw-10))+'px';
+ bocadillo.style.top=(ultimo.top+ultimo.rh*0.92+6)+'px';}
+function abrir(){abierto=true;colocarBocadillo();bocadillo.classList.add('abierto');
+ bocadillo.setAttribute('aria-hidden','false');robot.setAttribute('aria-expanded','true');}
+function cerrar(){if(!abierto)return;abierto=false;bocadillo.classList.remove('abierto');
+ bocadillo.setAttribute('aria-hidden','true');robot.setAttribute('aria-expanded','false');}
+robot.addEventListener('click',function(e){e.stopPropagation();if(abierto)cerrar();else abrir();});
+document.addEventListener('click',function(){cerrar();});
+robot.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(abierto)cerrar();else abrir();}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 function suave(v){v=clamp(v,0,1);return v*v*(3-2*v);}
 var pendiente=false;
@@ -662,6 +683,9 @@ function actualizar(){
  manos.style.opacity=agarre.toFixed(3);
  manos.style.transform='translate('+(gripCx-33)+'px,'+(hb-8+(1-agarre)*24)+'px) scale('+(0.55+0.45*agarre).toFixed(3)+')';
  manos.classList.toggle('agarradas',p>=0.98);
+ robot.classList.toggle('oculto',p>0.55);
+ ultimo={cx:cx,top:top,rh:rh,vw:vw};
+ if(abierto){if(p>0.55)cerrar();else colocarBocadillo();}
 }
 function pedir(){if(!pendiente){pendiente=true;requestAnimationFrame(actualizar);}}
 window.addEventListener('scroll',pedir,{passive:true});
