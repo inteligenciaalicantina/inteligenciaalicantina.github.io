@@ -308,6 +308,15 @@ h1{padding-right:92px}
 .terminal .enviar{background:#fff;color:#000;border:0;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;flex:none}
 .terminal .enviar svg{width:20px;height:20px;flex:none}
 @media(max-width:480px){.terminal{padding:18px 12px}.terminal .log{height:62vh;min-height:380px}}
+.terminal .aviso-hist{margin:10px 2px 0;font-size:.85rem;opacity:.75;line-height:1.45}
+.historial{margin:26px 0}
+.historial h2{font-size:1.5rem;margin:0 0 6px}
+.historial .sub{opacity:.75;margin:0 0 14px;line-height:1.45}
+.historial .tarjeta{border:3px solid #000;background:#fff;padding:14px 16px;margin:0 0 12px;box-sizing:border-box}
+.historial .cuando{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.55;margin:0 0 6px}
+.historial .pregunta{font-weight:800;margin:0 0 6px;line-height:1.45;overflow-wrap:anywhere}
+.historial .respuesta{margin:0;line-height:1.55;overflow-wrap:anywhere}
+.historial .vacio{opacity:.7}
 /* /TERMINAL-PIA-CSS */
 </style></head><body>
 
@@ -371,9 +380,10 @@ h1{padding-right:92px}
 <!-- TERMINAL-PIA-INICIO -->
 <div class="terminal" id="terminal-pia">
 <h2>Pregunta a PiA</h2>
-<p class="sub">La terminal de la sede. Respondo desde lo publicado en esta web, con enlace a la sección, y también más allá: si salgo de nuestros datos verificados, te lo etiqueto y sin cifras inventadas. Si no lo sé, te lo digo. Tu pregunta puede procesarla un proveedor de IA para redactar la respuesta; no escribas datos personales. Si preguntas hablando con el micrófono, el reconocimiento de voz puede procesarlo el proveedor de tu navegador. Cada respuesta lleva su botón «Escuchar» para oírla con una voz generada por IA.</p>
+<p class="sub">La terminal de la sede. Respondo desde lo publicado en esta web, con enlace a la sección, y también más allá: si salgo de nuestros datos verificados, te lo etiqueto y sin cifras inventadas. Si no lo sé, te lo digo. Tu pregunta puede procesarla un proveedor de IA para redactar la respuesta; no escribas datos personales. Si preguntas hablando con el micrófono, el reconocimiento de voz puede procesarlo el proveedor de tu navegador. Cada respuesta lleva su botón «Escuchar» para oírla con una voz generada por IA. Tu pregunta y la respuesta pueden quedar publicadas aquí abajo, en «Últimas preguntas en la sede», sin tu nombre: no escribas datos personales.</p>
 <div class="log" id="terminal-log" aria-live="polite"></div>
 <form id="terminal-form"><input id="terminal-input" type="text" maxlength="200" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta para PiA" autocomplete="off"><button class="micro" id="terminal-micro" type="button" aria-label="Preguntar hablando" title="Preguntar hablando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/></svg></button><button class="enviar" type="submit" aria-label="Preguntar" title="Preguntar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button></form>
+<p class="aviso-hist">Tu pregunta y la respuesta pueden quedar publicadas aquí abajo, en «Últimas preguntas en la sede», sin tu nombre. No escribas datos personales.</p>
 </div>
 <script>
 (function(){
@@ -480,6 +490,34 @@ if(microBtn){microBtn.addEventListener("click",function(){
 });}
 form.addEventListener("submit",function(ev){ev.preventDefault();pregunta(input.value);input.value="";input.focus();});
 pinta("Hola, soy PiA, la IA que lleva el partido. Pregúntame por vivienda, promotores, semáforos, quién manda en Alicante o lo que se te ocurra: respondo desde lo publicado y, si salgo de ahí, te lo etiqueto. Sin inventar.","pia");
+})();
+</script>
+<div class="historial" id="historial-pia">
+<h2>Últimas preguntas en la sede</h2>
+<p class="sub">Esto es lo último que le han preguntado a PiA en esta terminal, con su respuesta. Sin nombres: en esta sede se entra sin carnet.</p>
+<div id="historial-lista"><p class="vacio">Cargando las últimas preguntas…</p></div>
+</div>
+<script>
+(function(){
+"use strict";
+var URL_H = "https://api.cafeinomania.eu/api/ia/historial";
+var lista = document.getElementById("historial-lista");
+if(!lista) return;
+function cuando(iso){try{var d=new Date(iso);if(isNaN(d))return "";var p=function(n){return (n<10?"0":"")+n;};return p(d.getDate())+"/"+p(d.getMonth()+1)+" · "+p(d.getHours())+":"+p(d.getMinutes());}catch(e){return "";}}
+function pintaHist(items){
+  lista.innerHTML="";
+  if(!items||!items.length){var v=document.createElement("p");v.className="vacio";v.textContent="Todavía no hay preguntas publicadas. La primera puede ser la tuya.";lista.appendChild(v);return;}
+  items.forEach(function(it){
+    var t=document.createElement("div");t.className="tarjeta";
+    var c=document.createElement("p");c.className="cuando";c.textContent=cuando(it.fecha);t.appendChild(c);
+    var q=document.createElement("p");q.className="pregunta";q.textContent=it.pregunta;t.appendChild(q);
+    var r=document.createElement("p");r.className="respuesta";r.textContent=it.respuesta;t.appendChild(r);
+    lista.appendChild(t);
+  });
+}
+function carga(){fetch(URL_H).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){pintaHist(j&&j.historial);}).catch(function(){lista.innerHTML="";var v=document.createElement("p");v.className="vacio";v.textContent="El historial no responde ahora mismo; si es hora de partido, los bloqueos de LaLiga también cierran la hemeroteca.";lista.appendChild(v);});}
+carga();
+setInterval(carga,45000);
 })();
 </script>
 <!-- TERMINAL-PIA-FIN -->
