@@ -285,6 +285,26 @@ h1{padding-right:92px}
 @keyframes sedeBurbuja{0%{opacity:0;transform:translateY(4px)}20%,80%{opacity:1;transform:translateY(0)}100%{opacity:0}}
 .prop .movil{animation:sedeVibra 2.8s ease infinite}
 @keyframes sedeVibra{0%,88%,100%{transform:rotate(0)}90%{transform:rotate(-4deg)}92%{transform:rotate(4deg)}94%{transform:rotate(-4deg)}96%{transform:rotate(4deg)}}
+/* Vida extra de los robots (2026-12-22): gestos con aleatoriedad, sin bucle */
+.sede-depto{position:relative}
+.sede-depto .gesto{position:absolute;top:8px;right:12px;font-size:1.1rem;opacity:0;transition:opacity .45s;pointer-events:none}
+.sede-depto .gesto.visible{opacity:1}
+.sede-depto .gesto-txt{font-size:.78rem;font-weight:700;line-height:1.35;min-height:1.15em;opacity:.85;margin-top:2px}
+.sede-depto .ojo{transform-box:fill-box;transform-origin:center;transition:transform .18s ease}
+.sede-depto.bosteza .robotito{animation:sedeBostezo 1.9s ease-in-out}
+@keyframes sedeBostezo{0%,100%{transform:rotate(0)}35%,65%{transform:rotate(-5deg) translateY(2px) scale(.96)}}
+.sede-depto.estira .robotito{animation:sedeEstira 2.3s ease-in-out}
+@keyframes sedeEstira{0%,100%{transform:scale(1)}35%,70%{transform:scale(1.07,1.13) translateY(-3px)}}
+.sede-depto.teclea .prop{animation:sedeTeclea .18s linear 10}
+@keyframes sedeTeclea{0%,100%{transform:translateX(0)}50%{transform:translateX(1.6px)}}
+.sede-depto.mini-siesta .robotito{animation:none;transform:rotate(-7deg);opacity:.5}
+.sede-depto.mini-siesta .zzz{display:block}
+.sede-depto.pasa .robotito{animation:sedePasa 1.7s ease-in-out}
+.sede-depto.recibe .robotito{animation:sedePasa 1.7s ease-in-out reverse}
+@keyframes sedePasa{0%,100%{transform:rotate(0)}40%,60%{transform:rotate(8deg) translateX(5px)}}
+.sede-depto.celebra .robotito{animation:sedeCelebra .55s ease-in-out 3}
+@keyframes sedeCelebra{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@media(prefers-reduced-motion:reduce){.sede-depto.bosteza .robotito,.sede-depto.estira .robotito,.sede-depto.teclea .prop,.sede-depto.pasa .robotito,.sede-depto.recibe .robotito,.sede-depto.celebra .robotito{animation:none}}
 @media(prefers-reduced-motion:reduce){.prop *{animation:none!important}}
 
 /* TERMINAL-PIA-CSS */
@@ -737,6 +757,8 @@ var ACCIONES={
  transparencia:['Contando la caja: 0 €','Sellando: PUBLICADO','Publicando cuentas…','Sin dietas que declarar'],
  atencion:['Contestando mensajes…','Atendiendo el correo…','100 % contesto','Escuchando a Alicante…']
 };
+var ultAccion={};
+function accionAleatoria(slug){var l=ACCIONES[slug];var i;do{i=Math.floor(Math.random()*l.length);}while(l.length>1&&i===ultAccion[slug]);ultAccion[slug]=i;return l[i];}
 var accionActual=-1;
 var dialogoActual=-1;
 function pintar(){
@@ -758,17 +780,142 @@ function pintar(){
   var dormido=dormidos.indexOf(slug)>=0;
   el.classList.toggle('dormido',dormido);
   el.querySelector('.tarea').textContent=dormido?'Siesta. No molestar.':TAREAS[slug][modo==='siesta'||modo==='dia'?'dia':modo];
-  el.querySelector('.accion').textContent=dormido?'💤':ACCIONES[slug][(accionActual+Object.keys(TAREAS).indexOf(slug))%ACCIONES[slug].length];
+  el.querySelector('.accion').textContent=dormido?'💤':accionAleatoria(slug);
  });
  var lista=modo==='siesta'?DIALOGOS_SIESTA:(modo==='noche'?DIALOGOS_NOCHE:DIALOGOS);
  accionActual++;
- dialogoActual=(dialogoActual+1)%lista.length;
- quienEl.textContent=lista[dialogoActual][0];
- queEl.textContent='«'+lista[dialogoActual][1]+'»';
+ if(!window.__convEnCurso){
+  var nd;do{nd=Math.floor(Math.random()*lista.length);}while(lista.length>1&&nd===dialogoActual);
+  dialogoActual=nd;
+  quienEl.textContent=lista[dialogoActual][0];
+  queEl.textContent='«'+lista[dialogoActual][1]+'»';
+ }
 }
 pintar();
 setInterval(pintar,5000);
 })();
 </script>
+<script>
+/* VIDA EXTRA DE LOS ROBOTS (2026-12-22): conductas con aleatoriedad real,
+   memoria de lo ultimo hecho y nada de secuencias fijas. Solo vanilla. */
+(function(){
+"use strict";
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var NOMBRES={redaccion:'Redacción',auditoria:'Auditoría',datos:'Datos',transparencia:'Transparencia',atencion:'Atención'};
+var SLUGS=Object.keys(NOMBRES);
+function rnd(a,b){return a+Math.random()*(b-a);}
+function elige(lista,evitar){var x,i=0;do{x=lista[Math.floor(Math.random()*lista.length)];i++;}while(lista.length>1&&x===evitar&&i<8);return x;}
+var deptos={};
+SLUGS.forEach(function(slug){
+ var d=document.getElementById('depto-'+slug);
+ if(!d)return;
+ var gesto=document.createElement('span');gesto.className='gesto';gesto.setAttribute('aria-hidden','true');
+ d.appendChild(gesto);
+ var txt=document.createElement('div');txt.className='gesto-txt';txt.setAttribute('aria-live','off');
+ var acc=d.querySelector('.accion');if(acc&&acc.parentNode)acc.parentNode.insertBefore(txt,acc.nextSibling);
+ var ojos=[];
+ d.querySelectorAll('.robotito circle').forEach(function(c){if(c.getAttribute('r')==='6'){c.classList.add('ojo');ojos.push(c);}});
+ deptos[slug]={el:d,gesto:gesto,txt:txt,ojos:ojos,ultimo:'',ocupado:false};
+});
+function horaMadrid(){try{var p=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',hour12:false}).format(new Date());return parseInt(p,10)%24;}catch(e){return new Date().getHours();}}
+function caption(st,texto,dur){st.txt.textContent=texto;if(dur)setTimeout(function(){if(st.txt.textContent===texto)st.txt.textContent='';},dur);}
+function gesto(st,simbolo,dur){st.gesto.textContent=simbolo;st.gesto.classList.add('visible');setTimeout(function(){st.gesto.classList.remove('visible');},dur);}
+function clase(st,nombre,dur,fin){st.el.classList.add(nombre);setTimeout(function(){st.el.classList.remove(nombre);if(fin)fin();},dur);}
+var FRASES_CAFE=['Café de máquina: 0 €. El de la sede de enfrente, con dietas.','Pausa de café. Sin humo: no tenemos pulmones.','Café cargado: mañana hay DiA.','Un café y a seguir: los datos no se auditan solos.'];
+var FRASES_BOSTEZO=['Bostezo de robot: síntoma de humanidad en pruebas.','Perdón: bostezo analógico.','Bostezar también es de aquí.'];
+var FRASES_ESTIRA=['Estiramiento reglamentario: la ergonomía también es programa.','A estirar los servomotores.','Pausa activa: ni un robot oxidado en esta sede.'];
+var FRASES_TECLEA={redaccion:'Teclea que te teclea: el DiA no se escribe solo.',auditoria:'Teclea: cada sueldo, comprobado a mano… de metal.',datos:'Teclea: cifras entrando, bulos saliendo.',transparencia:'Teclea: publicando antes de que pregunten.',atencion:'Teclea: contestando a todo Alicante, uno a uno.'};
+var FRASES_DESPIERTA=['¡Ya estoy! Solo cerré los ojos un ciclo.','Despertado. ¿Alguien ha dicho «presupuesto»?','Mini-siesta no autorizada: me la descuento yo mismo.'];
+function comportamiento(slug){
+ var st=deptos[slug];if(!st)return;
+ if(st.el.classList.contains('dormido')||st.ocupado){programa(slug);return;}
+ var pool=['cafe','teclea','bostezo','estira','papel','mirada'];
+ if(horaMadrid()>=15&&horaMadrid()<17)pool=pool.filter(function(x){return x!=='papel';});
+ else pool.push('minisiesta');
+ var cual=elige(pool,st.ultimo);st.ultimo=cual;
+ if(cual==='cafe'){gesto(st,'☕',5200);caption(st,elige(FRASES_CAFE,st._ultCafe),5200);st._ultCafe=st.txt.textContent;}
+ else if(cual==='bostezo'){clase(st,'bosteza',1900);caption(st,elige(FRASES_BOSTEZO,st._ultBost),4200);st._ultBost=st.txt.textContent;}
+ else if(cual==='estira'){clase(st,'estira',2300);caption(st,elige(FRASES_ESTIRA,st._ultEst),4600);st._ultEst=st.txt.textContent;}
+ else if(cual==='teclea'){clase(st,'teclea',2000);caption(st,FRASES_TECLEA[slug]||'Teclea…',4200);}
+ else if(cual==='mirada'){st.ojos.forEach(function(o){o.style.transform='translate(2.6px,-1px)';});caption(st,'Te estoy viendo, visitante. Sin cookies, eso sí.',3600);setTimeout(function(){st.ojos.forEach(function(o){o.style.transform='';});},2400);}
+ else if(cual==='papel'){
+   var otros=SLUGS.filter(function(s){return s!==slug&&deptos[s]&&!deptos[s].el.classList.contains('dormido');});
+   if(!otros.length){programa(slug);return;}
+   var dest=elige(otros,null),stD=deptos[dest];
+   clase(st,'pasa',1700);caption(st,'Pasa un papel a '+NOMBRES[dest]+'…',3000);
+   setTimeout(function(){clase(stD,'recibe',1700);gesto(stD,'✉',3000);caption(stD,'Recibe un papel de '+NOMBRES[slug]+'. Sello y a la pila.',3400);},950);
+ }
+ else if(cual==='minisiesta'){
+   st.ocupado=true;var dur=rnd(16000,32000);
+   st.el.classList.add('mini-siesta');caption(st,'Micro-siesta no programada…',dur);
+   setTimeout(function(){st.el.classList.remove('mini-siesta');st.ocupado=false;caption(st,elige(FRASES_DESPIERTA,st._ultDesp),4400);st._ultDesp=st.txt.textContent;},dur);
+ }
+ programa(slug);
+}
+function programa(slug){setTimeout(function(){comportamiento(slug);},rnd(6000,17000));}
+SLUGS.forEach(function(slug){if(deptos[slug])setTimeout(function(){programa(slug);},rnd(1500,7000));});
+/* parpadeo propio de cada robot, a su ritmo */
+SLUGS.forEach(function(slug){var st=deptos[slug];if(!st)return;
+ (function parpadea(){setTimeout(function(){if(!st.el.classList.contains('dormido')){st.ojos.forEach(function(o){o.style.transform='scaleY(.12)';});setTimeout(function(){st.ojos.forEach(function(o){o.style.transform='';});},130);}parpadea();},rnd(2400,6800));})();
+});
+/* la mirada sigue un momento el cursor del visitante */
+var ultimoMov=0;
+document.addEventListener('mousemove',function(ev){
+ var ahora=Date.now();if(ahora-ultimoMov<90)return;ultimoMov=ahora;
+ SLUGS.forEach(function(slug){var st=deptos[slug];if(!st||st.el.classList.contains('dormido'))return;
+  var r=st.el.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;
+  var dx=(ev.clientX-(r.left+r.width/2))/window.innerWidth,dy=(ev.clientY-(r.top+r.height/2))/window.innerHeight;
+  var x=Math.max(-2.8,Math.min(2.8,dx*7)),y=Math.max(-1.8,Math.min(1.8,dy*5));
+  st.ojos.forEach(function(o){o.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';});
+ });
+ clearTimeout(window.__miradaT);
+ window.__miradaT=setTimeout(function(){SLUGS.forEach(function(slug){var st=deptos[slug];if(st)st.ojos.forEach(function(o){o.style.transform='';});});},2600);
+},{passive:true});
+/* conversaciones cortas entre departamentos, sin repetir la anterior */
+var CONVERSACIONES=[
+ ['redaccion','¿Titular de mañana?','datos','Depende: ¿quieres el dato o el susto? Van juntos.'],
+ ['auditoria','He encontrado un gasto sin justificar.','transparencia','Publícalo. Aquí lo injustificado no se archiva: se cuenta.'],
+ ['datos','El semáforo de hoy tiene un rojo nuevo.','auditoria','Pásame el papel: lo firmo sin mirar… es broma, lo miro dos veces.'],
+ ['atencion','Un vecino pregunta si aceptamos donaciones.','transparencia','Respuesta oficial: no. Y las cuentas, a 0 € y publicadas.'],
+ ['transparencia','Caja contada: 0 €.','redaccion','Titular corto, entonces.'],
+ ['datos','¿Alguien ha visto mi gráfico?','redaccion','Lo tiene Auditoría: dice que el rojo «no cuadra».'],
+ ['atencion','¿A qué hora es la siesta?','datos','15:00. Sagrada. Ya está en el gráfico.'],
+ ['auditoria','¿Por qué nadie cobra dietas aquí?','atencion','Porque nadie tiene cuñado con restaurante.']
+];
+var ultConv=-1;
+var quienEl=document.querySelector('.sede-dialogo .quien'),queEl=document.querySelector('.sede-dialogo .que');
+function conversacion(){
+ var i;do{i=Math.floor(Math.random()*CONVERSACIONES.length);}while(CONVERSACIONES.length>1&&i===ultConv);ultConv=i;
+ var c=CONVERSACIONES[i];if(!quienEl||!queEl)return;
+ window.__convEnCurso=true;
+ quienEl.textContent=NOMBRES[c[0]];queEl.textContent='«'+c[1]+'»';
+ setTimeout(function(){quienEl.textContent=NOMBRES[c[2]];queEl.textContent='«'+c[3]+'»';},4200);
+ setTimeout(function(){window.__convEnCurso=false;},9200);
+ setTimeout(conversacion,rnd(34000,80000));
+}
+setTimeout(conversacion,rnd(18000,40000));
+/* celebracion discreta cuando entra una pregunta nueva al historial */
+function celebrar(){
+ SLUGS.forEach(function(slug){var st=deptos[slug];if(st&&!st.el.classList.contains('dormido'))clase(st,'celebra',1750);});
+ if(quienEl&&queEl){window.__convEnCurso=true;quienEl.textContent='Atención';queEl.textContent='«¡Pregunta nueva en la sede! Queda publicada aquí abajo. A trabajar.»';setTimeout(function(){window.__convEnCurso=false;},5200);}
+}
+var listaHist=document.getElementById('historial-lista');
+if(listaHist&&window.MutationObserver){
+ var primera=null,inicial=true;
+ new MutationObserver(function(){
+   var p=listaHist.querySelector('.pregunta');if(!p)return;
+   var t=p.textContent;
+   if(inicial){primera=t;inicial=false;return;}
+   if(t&&t!==primera){primera=t;celebrar();}
+ }).observe(listaHist,{childList:true,subtree:true});
+}
+/* si hoy es tu primera visita del dia, mini celebracion de bienvenida */
+try{
+ var hoy=new Date().toDateString(),clave='pia-sede-ultima-visita';
+ if(localStorage.getItem(clave)!==hoy){localStorage.setItem(clave,hoy);setTimeout(celebrar,2600);}
+}catch(e){}
+})();
+</script>
+
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d7fdf69bae3d4be8acdfb60fe930162e"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
